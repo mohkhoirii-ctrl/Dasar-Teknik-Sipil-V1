@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Glosarium Teknik Sipil Indonesia Inggris China</title>
+<style>
+:root {
+  --bg:#f4f7fb;--card:#fff;--ink:#1f2d3a;--muted:#657586;--line:#d9e2ec;
+  --accent:#245b8f;--accent2:#c9782d;--accent3:#2f7462;--soft:#eaf2fb;
+  --shadow:0 10px 25px rgba(25,45,70,.10);--radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 8% 4%,rgba(36,91,143,.16),transparent 30%),radial-gradient(circle at 92% 2%,rgba(199,120,45,.15),transparent 28%),var(--bg);color:var(--ink);line-height:1.55}
+header{padding:44px 22px 34px;color:#fff;background:linear-gradient(135deg,#17314c,#245b8f 55%,#2f7462);position:relative;overflow:hidden}
+header:before{content:"";position:absolute;right:-120px;top:-170px;width:430px;height:430px;border-radius:50%;border:58px solid rgba(255,255,255,.10)}
+.hero{max-width:1250px;margin:auto;position:relative;z-index:2}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:13px;font-weight:800;opacity:.9}
+h1{margin:10px 0 12px;font-size:clamp(30px,5vw,52px);line-height:1.05}
+.subtitle{font-size:18px;max-width:1050px;opacity:.96}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:8px 12px;border-radius:999px;font-weight:750;font-size:14px}
+main{max-width:1250px;margin:auto;padding:24px 16px 60px}
+.panel{margin-top:-24px;background:var(--card);box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.05);border-radius:var(--radius);padding:16px;position:sticky;top:0;z-index:10}
+.controls{display:grid;grid-template-columns:1.4fr .8fr .8fr;gap:10px}
+input,select{width:100%;padding:12px 13px;border:1px solid #cbd8e4;border-radius:12px;font-size:15px;color:var(--ink);background:#fff}
+button{border:none;border-radius:999px;padding:6px 10px;font-weight:800;cursor:pointer;background:#e8f2fa;color:#17476f;margin-left:6px;font-size:12px;white-space:nowrap}
+button:hover{filter:brightness(.94)}
+.info{margin-top:10px;color:var(--muted);font-size:13px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.05);padding:14px;margin-top:22px;overflow:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:980px}
+th,td{border-bottom:1px solid var(--line);padding:11px 10px;text-align:left;vertical-align:top;font-size:14px}
+th{position:sticky;top:92px;background:#eaf2fb;color:#17476f;z-index:5;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+tr:hover td{background:#fbfdff}
+.no{width:52px;text-align:center;color:var(--muted);font-weight:800}
+.term{min-width:170px}
+.term b{display:inline-block;margin-bottom:4px}
+mark{background:#fff0bf;border-radius:5px;padding:0 2px}
+.alpha{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.alpha button{margin:0;background:#f0f4f8;color:#234;padding:7px 10px}
+.alpha button.active{background:var(--accent);color:#fff}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.stat{background:#f7fafc;border:1px solid #d9e2ec;border-radius:12px;padding:9px 11px;font-size:13px;color:var(--muted)}
+.note{background:#fff7e7;border:1px solid #ead8b7;border-radius:14px;padding:12px;margin-top:16px;color:#6b552e;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:28px 10px}
+@media(max-width:780px){
+  .controls{grid-template-columns:1fr}
+  .panel{position:relative;top:auto}
+  th{position:static}
+  header{padding:34px 18px 30px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+  <div class="eyebrow">Teknik Sipil • Glosarium Trilingual</div>
+  <h1>Daftar Istilah Teknik Sipil<br>Indonesia – Inggris – China</h1>
+  <p class="subtitle">Glosarium istilah yang sering muncul di dunia teknik sipil. Istilah diurutkan berdasarkan abjad bahasa Indonesia, dilengkapi padanan bahasa Inggris dan China, penjelasan ringkas dalam bahasa Indonesia, serta tombol suara untuk melatih pelafalan.</p>
+  <div class="toolbar"><span class="chip">Indonesia</span><span class="chip">English</span><span class="chip">中文</span><span class="chip">Text-to-Speech</span><span class="chip">Pencarian Cepat</span></div>
+</div>
+</header>
+
+<main>
+<section class="panel">
+  <div class="controls">
+    <input id="search" placeholder="Cari istilah Indonesia, English, 中文, atau kata dalam penjelasan..." oninput="filterRows()">
+    <select id="langFilter" onchange="filterRows()">
+      <option value="all">Semua kolom</option>
+      <option value="id">Istilah Indonesia</option>
+      <option value="en">Istilah Inggris</option>
+      <option value="zh">Istilah China</option>
+      <option value="desc">Penjelasan</option>
+    </select>
+    <select id="voiceRate" onchange="saveRate()">
+      <option value="0.75">Pelan</option>
+      <option value="0.9" selected>Normal</option>
+      <option value="1.05">Agak cepat</option>
+      <option value="1.2">Cepat</option>
+    </select>
+  </div>
+  <div class="alpha" id="alpha"></div>
+  <div class="stats">
+    <div class="stat">Jumlah istilah: <b id="totalCount">112</b></div>
+    <div class="stat">Tampil: <b id="shownCount">112</b></div>
+    <div class="stat">Urutan: <b>Abjad istilah Indonesia</b></div>
+  </div>
+  <div class="info">Gunakan tombol 🔊 pada setiap istilah. Fitur suara menggunakan kemampuan browser/perangkat, sehingga ketersediaan suara Mandarin, Inggris, dan Indonesia bergantung pada sistem yang digunakan.</div>
+</section>
+
+<section class="card">
+<table id="glossary">
+<thead>
+<tr>
+<th>No.</th>
+<th>Istilah Indonesia</th>
+<th>English Term</th>
+<th>中文术语</th>
+<th>Penjelasan dalam Bahasa Indonesia</th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+<td class="no">1</td>
+<td class="term"><b>Abutmen</b><button onclick="speak('Abutmen','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Abutment</b><button onclick="speak('Abutment','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>桥台</b><button onclick="speak('桥台','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Struktur penopang di ujung jembatan yang menerima beban dari bangunan atas jembatan dan menyalurkannya ke fondasi serta tanah pendukung.</td>
+</tr>
+<tr>
+<td class="no">2</td>
+<td class="term"><b>Agregat</b><button onclick="speak('Agregat','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Aggregate</b><button onclick="speak('Aggregate','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>骨料</b><button onclick="speak('骨料','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Material granular seperti pasir, kerikil, batu pecah, atau slag yang digunakan sebagai bahan penyusun beton, aspal, dan lapisan perkerasan.</td>
+</tr>
+<tr>
+<td class="no">3</td>
+<td class="term"><b>Air semen</b><button onclick="speak('Air semen','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Mixing water</b><button onclick="speak('Mixing water','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>拌合水</b><button onclick="speak('拌合水','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Air yang digunakan untuk mencampur semen dan agregat sehingga terjadi reaksi hidrasi serta campuran beton memiliki kelecakan yang cukup.</td>
+</tr>
+<tr>
+<td class="no">4</td>
+<td class="term"><b>Alinyemen horizontal</b><button onclick="speak('Alinyemen horizontal','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Horizontal alignment</b><button onclick="speak('Horizontal alignment','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>平面线形</b><button onclick="speak('平面线形','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Geometri jalan dalam arah mendatar yang mencakup ruas lurus, tikungan, radius, dan lengkung peralihan.</td>
+</tr>
+<tr>
+<td class="no">5</td>
+<td class="term"><b>Alinyemen vertikal</b><button onclick="speak('Alinyemen vertikal','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Vertical alignment</b><button onclick="speak('Vertical alignment','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>纵断线形</b><button onclick="speak('纵断线形','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Geometri jalan dalam arah memanjang vertikal yang mencakup kelandaian, lengkung vertikal cembung, dan lengkung vertikal cekung.</td>
+</tr>
+<tr>
+<td class="no">6</td>
+<td class="term"><b>Angkur</b><button onclick="speak('Angkur','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Anchor</b><button onclick="speak('Anchor','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>锚固件</b><button onclick="speak('锚固件','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Elemen yang digunakan untuk mengikat, menahan, atau menyalurkan gaya tarik dari satu komponen struktur ke komponen lain atau ke tanah.</td>
+</tr>
+<tr>
+<td class="no">7</td>
+<td class="term"><b>Aspal</b><button onclick="speak('Aspal','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Asphalt</b><button onclick="speak('Asphalt','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>沥青</b><button onclick="speak('沥青','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Material pengikat berwarna hitam yang berasal dari minyak bumi dan digunakan pada campuran perkerasan jalan lentur.</td>
+</tr>
+<tr>
+<td class="no">8</td>
+<td class="term"><b>Bahu jalan</b><button onclick="speak('Bahu jalan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Road shoulder</b><button onclick="speak('Road shoulder','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>路肩</b><button onclick="speak('路肩','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Bagian jalan di sisi luar lajur lalu lintas yang berfungsi untuk keadaan darurat, perlindungan tepi perkerasan, dan ruang lateral kendaraan.</td>
+</tr>
+<tr>
+<td class="no">9</td>
+<td class="term"><b>Baja tulangan</b><button onclick="speak('Baja tulangan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Reinforcing steel</b><button onclick="speak('Reinforcing steel','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>钢筋</b><button onclick="speak('钢筋','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Batang baja yang ditanam di dalam beton untuk menahan gaya tarik, meningkatkan daktilitas, dan mengontrol retak.</td>
+</tr>
+<tr>
+<td class="no">10</td>
+<td class="term"><b>Balok</b><button onclick="speak('Balok','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Beam</b><button onclick="speak('Beam','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>梁</b><button onclick="speak('梁','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Elemen struktur horizontal atau miring yang terutama menahan beban lentur dan geser, lalu menyalurkannya ke kolom, dinding, atau tumpuan.</td>
+</tr>
+<tr>
+<td class="no">11</td>
+<td class="term"><b>Beban hidup</b><button onclick="speak('Beban hidup','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Live load</b><button onclick="speak('Live load','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>活荷载</b><button onclick="speak('活荷载','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Beban yang dapat berubah besar dan posisinya selama umur bangunan, seperti manusia, kendaraan, furnitur, atau beban operasional.</td>
+</tr>
+<tr>
+<td class="no">12</td>
+<td class="term"><b>Beban mati</b><button onclick="speak('Beban mati','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Dead load</b><button onclick="speak('Dead load','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>恒荷载</b><button onclick="speak('恒荷载','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Beban tetap akibat berat sendiri struktur dan komponen permanen yang melekat pada bangunan.</td>
+</tr>
+<tr>
+<td class="no">13</td>
+<td class="term"><b>Bendung</b><button onclick="speak('Bendung','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Weir</b><button onclick="speak('Weir','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>堰</b><button onclick="speak('堰','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Bangunan melintang sungai atau saluran yang berfungsi menaikkan muka air, mengukur debit, atau mengatur aliran.</td>
+</tr>
+<tr>
+<td class="no">14</td>
+<td class="term"><b>Bendungan</b><button onclick="speak('Bendungan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Dam</b><button onclick="speak('Dam','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>大坝</b><button onclick="speak('大坝','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Bangunan besar yang menahan aliran air untuk membentuk tampungan, pengendalian banjir, irigasi, air baku, atau pembangkit listrik.</td>
+</tr>
+<tr>
+<td class="no">15</td>
+<td class="term"><b>Beton</b><button onclick="speak('Beton','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Concrete</b><button onclick="speak('Concrete','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>混凝土</b><button onclick="speak('混凝土','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Material komposit yang terdiri dari semen, air, agregat halus, agregat kasar, dan dapat ditambah bahan tambah.</td>
+</tr>
+<tr>
+<td class="no">16</td>
+<td class="term"><b>Beton bertulang</b><button onclick="speak('Beton bertulang','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Reinforced concrete</b><button onclick="speak('Reinforced concrete','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>钢筋混凝土</b><button onclick="speak('钢筋混凝土','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Beton yang diberi tulangan baja agar mampu menahan gaya tarik dan memiliki perilaku struktur yang lebih kuat dan daktil.</td>
+</tr>
+<tr>
+<td class="no">17</td>
+<td class="term"><b>Bored pile</b><button onclick="speak('Bored pile','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Bored pile</b><button onclick="speak('Bored pile','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>钻孔灌注桩</b><button onclick="speak('钻孔灌注桩','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Pondasi tiang yang dibuat dengan mengebor tanah terlebih dahulu, kemudian memasang tulangan dan mengecor beton di dalam lubang bor.</td>
+</tr>
+<tr>
+<td class="no">18</td>
+<td class="term"><b>Box culvert</b><button onclick="speak('Box culvert','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Box culvert</b><button onclick="speak('Box culvert','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>箱涵</b><button onclick="speak('箱涵','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Gorong-gorong berbentuk kotak dari beton bertulang yang digunakan untuk mengalirkan air atau sebagai lintasan utilitas/akses kecil.</td>
+</tr>
+<tr>
+<td class="no">19</td>
+<td class="term"><b>Bronjong</b><button onclick="speak('Bronjong','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Gabion</b><button onclick="speak('Gabion','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>石笼</b><button onclick="speak('石笼','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Anyaman kawat berisi batu yang digunakan untuk perlindungan tebing, dinding penahan, pengendalian erosi, dan pekerjaan sungai.</td>
+</tr>
+<tr>
+<td class="no">20</td>
+<td class="term"><b>Campuran aspal</b><button onclick="speak('Campuran aspal','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Asphalt mixture</b><button onclick="speak('Asphalt mixture','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>沥青混合料</b><button onclick="speak('沥青混合料','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Campuran agregat dan aspal dengan gradasi serta kadar aspal tertentu untuk membentuk lapisan perkerasan jalan.</td>
+</tr>
+<tr>
+<td class="no">21</td>
+<td class="term"><b>Capping beam</b><button onclick="speak('Capping beam','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Capping beam</b><button onclick="speak('Capping beam','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>冠梁</b><button onclick="speak('冠梁','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Balok pengikat di atas deretan tiang, soldier pile, atau dinding penahan yang membantu menyatukan dan mendistribusikan gaya.</td>
+</tr>
+<tr>
+<td class="no">22</td>
+<td class="term"><b>Catchment area</b><button onclick="speak('Catchment area','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Catchment area</b><button onclick="speak('Catchment area','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>集水区</b><button onclick="speak('集水区','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Daerah tangkapan air hujan yang alirannya terkumpul menuju sungai, saluran, waduk, atau titik keluaran tertentu.</td>
+</tr>
+<tr>
+<td class="no">23</td>
+<td class="term"><b>Cement treated base</b><button onclick="speak('Cement treated base','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Cement treated base</b><button onclick="speak('Cement treated base','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>水泥稳定基层</b><button onclick="speak('水泥稳定基层','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Lapisan pondasi perkerasan yang distabilisasi dengan semen untuk meningkatkan kekuatan dan kekakuan.</td>
+</tr>
+<tr>
+<td class="no">24</td>
+<td class="term"><b>Core drill</b><button onclick="speak('Core drill','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Core drilling</b><button onclick="speak('Core drilling','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>取芯钻孔</b><button onclick="speak('取芯钻孔','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Metode pengambilan sampel berbentuk silinder dari beton, aspal, atau batuan untuk pengujian mutu dan kondisi material.</td>
+</tr>
+<tr>
+<td class="no">25</td>
+<td class="term"><b>Crossfall</b><button onclick="speak('Crossfall','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Crossfall</b><button onclick="speak('Crossfall','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>横坡</b><button onclick="speak('横坡','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kemiringan melintang permukaan jalan yang berfungsi mengalirkan air ke tepi jalan atau saluran drainase.</td>
+</tr>
+<tr>
+<td class="no">26</td>
+<td class="term"><b>Cut and fill</b><button onclick="speak('Cut and fill','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Cut and fill</b><button onclick="speak('Cut and fill','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>挖填方</b><button onclick="speak('挖填方','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Pekerjaan galian dan timbunan untuk membentuk elevasi rencana tanah, jalan, atau platform bangunan.</td>
+</tr>
+<tr>
+<td class="no">27</td>
+<td class="term"><b>Daya dukung tanah</b><button onclick="speak('Daya dukung tanah','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Soil bearing capacity</b><button onclick="speak('Soil bearing capacity','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>地基承载力</b><button onclick="speak('地基承载力','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kemampuan tanah menahan beban dari pondasi tanpa mengalami keruntuhan geser atau penurunan berlebihan.</td>
+</tr>
+<tr>
+<td class="no">28</td>
+<td class="term"><b>Defleksi</b><button onclick="speak('Defleksi','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Deflection</b><button onclick="speak('Deflection','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>挠度</b><button onclick="speak('挠度','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Perpindahan atau lendutan elemen struktur akibat beban, perubahan temperatur, susut, atau pengaruh lainnya.</td>
+</tr>
+<tr>
+<td class="no">29</td>
+<td class="term"><b>Dinding geser</b><button onclick="speak('Dinding geser','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Shear wall</b><button onclick="speak('Shear wall','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>剪力墙</b><button onclick="speak('剪力墙','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Elemen dinding struktur yang dirancang untuk menahan gaya lateral akibat gempa atau angin.</td>
+</tr>
+<tr>
+<td class="no">30</td>
+<td class="term"><b>Dinding penahan tanah</b><button onclick="speak('Dinding penahan tanah','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Retaining wall</b><button onclick="speak('Retaining wall','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>挡土墙</b><button onclick="speak('挡土墙','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Struktur yang berfungsi menahan massa tanah agar tidak longsor atau bergerak lateral.</td>
+</tr>
+<tr>
+<td class="no">31</td>
+<td class="term"><b>Drainase</b><button onclick="speak('Drainase','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Drainage</b><button onclick="speak('Drainage','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>排水</b><button onclick="speak('排水','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Sistem pengaliran air permukaan atau air tanah untuk mencegah genangan, kerusakan struktur, dan ketidakstabilan tanah.</td>
+</tr>
+<tr>
+<td class="no">32</td>
+<td class="term"><b>Durabilitas</b><button onclick="speak('Durabilitas','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Durability</b><button onclick="speak('Durability','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>耐久性</b><button onclick="speak('耐久性','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kemampuan material atau struktur mempertahankan kinerja selama umur rencana terhadap lingkungan, beban, dan proses degradasi.</td>
+</tr>
+<tr>
+<td class="no">33</td>
+<td class="term"><b>Elevasi</b><button onclick="speak('Elevasi','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Elevation</b><button onclick="speak('Elevation','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>标高</b><button onclick="speak('标高','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Ketinggian suatu titik terhadap datum atau acuan tertentu, misalnya muka laut rata-rata atau titik referensi proyek.</td>
+</tr>
+<tr>
+<td class="no">34</td>
+<td class="term"><b>Erosi</b><button onclick="speak('Erosi','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Erosion</b><button onclick="speak('Erosion','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>侵蚀</b><button onclick="speak('侵蚀','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Proses pengikisan tanah atau batuan oleh air, angin, gelombang, atau aktivitas manusia.</td>
+</tr>
+<tr>
+<td class="no">35</td>
+<td class="term"><b>Faktor keamanan</b><button onclick="speak('Faktor keamanan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Factor of safety</b><button onclick="speak('Factor of safety','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>安全系数</b><button onclick="speak('安全系数','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Rasio antara kapasitas atau tahanan terhadap beban atau gaya yang bekerja, digunakan untuk memberi margin keamanan.</td>
+</tr>
+<tr>
+<td class="no">36</td>
+<td class="term"><b>Fondasi</b><button onclick="speak('Fondasi','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Foundation</b><button onclick="speak('Foundation','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>基础</b><button onclick="speak('基础','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Elemen struktur bawah yang menyalurkan beban bangunan ke tanah atau batuan pendukung.</td>
+</tr>
+<tr>
+<td class="no">37</td>
+<td class="term"><b>Fondasi dalam</b><button onclick="speak('Fondasi dalam','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Deep foundation</b><button onclick="speak('Deep foundation','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>深基础</b><button onclick="speak('深基础','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Fondasi yang menyalurkan beban ke lapisan tanah keras atau batuan pada kedalaman besar, seperti tiang pancang dan bored pile.</td>
+</tr>
+<tr>
+<td class="no">38</td>
+<td class="term"><b>Fondasi dangkal</b><button onclick="speak('Fondasi dangkal','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Shallow foundation</b><button onclick="speak('Shallow foundation','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>浅基础</b><button onclick="speak('浅基础','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Fondasi yang menyalurkan beban pada kedalaman relatif kecil, seperti pondasi telapak, lajur, dan rakit.</td>
+</tr>
+<tr>
+<td class="no">39</td>
+<td class="term"><b>Galian</b><button onclick="speak('Galian','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Excavation</b><button onclick="speak('Excavation','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>开挖</b><button onclick="speak('开挖','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Pekerjaan pengambilan tanah atau material dari lokasi untuk mencapai elevasi, bentuk, atau ruang konstruksi yang direncanakan.</td>
+</tr>
+<tr>
+<td class="no">40</td>
+<td class="term"><b>Geoteknik</b><button onclick="speak('Geoteknik','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Geotechnical engineering</b><button onclick="speak('Geotechnical engineering','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>岩土工程</b><button onclick="speak('岩土工程','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Cabang teknik sipil yang mempelajari perilaku tanah dan batuan serta interaksinya dengan struktur.</td>
+</tr>
+<tr>
+<td class="no">41</td>
+<td class="term"><b>Gorong-gorong</b><button onclick="speak('Gorong-gorong','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Culvert</b><button onclick="speak('Culvert','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>涵洞</b><button onclick="speak('涵洞','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Bangunan saluran tertutup di bawah jalan, rel, atau timbunan untuk mengalirkan air.</td>
+</tr>
+<tr>
+<td class="no">42</td>
+<td class="term"><b>Gradasi agregat</b><button onclick="speak('Gradasi agregat','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Aggregate gradation</b><button onclick="speak('Aggregate gradation','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>骨料级配</b><button onclick="speak('骨料级配','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Distribusi ukuran butiran agregat yang memengaruhi kepadatan, workability, kekuatan, dan stabilitas campuran.</td>
+</tr>
+<tr>
+<td class="no">43</td>
+<td class="term"><b>Hidrolika</b><button onclick="speak('Hidrolika','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Hydraulics</b><button onclick="speak('Hydraulics','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>水力学</b><button onclick="speak('水力学','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Ilmu yang mempelajari perilaku air atau fluida dalam keadaan diam maupun bergerak, terutama aliran dalam saluran, pipa, dan bangunan air.</td>
+</tr>
+<tr>
+<td class="no">44</td>
+<td class="term"><b>Hidrologi</b><button onclick="speak('Hidrologi','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Hydrology</b><button onclick="speak('Hydrology','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>水文学</b><button onclick="speak('水文学','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Ilmu tentang siklus air, hujan, limpasan, infiltrasi, banjir, dan ketersediaan air di permukaan maupun bawah tanah.</td>
+</tr>
+<tr>
+<td class="no">45</td>
+<td class="term"><b>Infiltrasi</b><button onclick="speak('Infiltrasi','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Infiltration</b><button onclick="speak('Infiltration','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>入渗</b><button onclick="speak('入渗','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Proses masuknya air dari permukaan tanah ke dalam pori-pori tanah.</td>
+</tr>
+<tr>
+<td class="no">46</td>
+<td class="term"><b>Jembatan</b><button onclick="speak('Jembatan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Bridge</b><button onclick="speak('Bridge','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>桥梁</b><button onclick="speak('桥梁','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Struktur yang menghubungkan dua tempat yang terpisah oleh sungai, jalan, lembah, rel, atau hambatan lainnya.</td>
+</tr>
+<tr>
+<td class="no">47</td>
+<td class="term"><b>Kadar air</b><button onclick="speak('Kadar air','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Water content</b><button onclick="speak('Water content','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>含水率</b><button onclick="speak('含水率','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Perbandingan massa air terhadap massa kering tanah atau material, biasanya dinyatakan dalam persen.</td>
+</tr>
+<tr>
+<td class="no">48</td>
+<td class="term"><b>Kapasitas</b><button onclick="speak('Kapasitas','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Capacity</b><button onclick="speak('Capacity','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>承载能力</b><button onclick="speak('承载能力','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kemampuan suatu elemen, sistem, atau material dalam menahan beban atau melayani fungsi tertentu.</td>
+</tr>
+<tr>
+<td class="no">49</td>
+<td class="term"><b>Kekakuan</b><button onclick="speak('Kekakuan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Stiffness</b><button onclick="speak('Stiffness','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>刚度</b><button onclick="speak('刚度','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kemampuan elemen atau struktur menahan deformasi akibat beban.</td>
+</tr>
+<tr>
+<td class="no">50</td>
+<td class="term"><b>Kekuatan tarik</b><button onclick="speak('Kekuatan tarik','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Tensile strength</b><button onclick="speak('Tensile strength','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>抗拉强度</b><button onclick="speak('抗拉强度','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kemampuan material menahan gaya tarik maksimum sebelum putus atau retak.</td>
+</tr>
+<tr>
+<td class="no">51</td>
+<td class="term"><b>Kekuatan tekan</b><button onclick="speak('Kekuatan tekan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Compressive strength</b><button onclick="speak('Compressive strength','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>抗压强度</b><button onclick="speak('抗压强度','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kemampuan material menahan gaya tekan maksimum sebelum mengalami kerusakan atau runtuh.</td>
+</tr>
+<tr>
+<td class="no">52</td>
+<td class="term"><b>Kemiringan</b><button onclick="speak('Kemiringan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Slope</b><button onclick="speak('Slope','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>坡度</b><button onclick="speak('坡度','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Perbandingan beda tinggi terhadap jarak horizontal, dapat dinyatakan dalam persen, derajat, atau rasio.</td>
+</tr>
+<tr>
+<td class="no">53</td>
+<td class="term"><b>Kepadatan tanah</b><button onclick="speak('Kepadatan tanah','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Soil density</b><button onclick="speak('Soil density','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>土体密度</b><button onclick="speak('土体密度','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Ukuran massa tanah per volume yang memengaruhi kekuatan, stabilitas, dan penurunan.</td>
+</tr>
+<tr>
+<td class="no">54</td>
+<td class="term"><b>Kolom</b><button onclick="speak('Kolom','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Column</b><button onclick="speak('Column','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>柱</b><button onclick="speak('柱','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Elemen struktur vertikal yang terutama menahan beban aksial dan momen, lalu menyalurkannya ke fondasi.</td>
+</tr>
+<tr>
+<td class="no">55</td>
+<td class="term"><b>Konsolidasi</b><button onclick="speak('Konsolidasi','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Consolidation</b><button onclick="speak('Consolidation','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>固结</b><button onclick="speak('固结','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Proses berkurangnya volume tanah jenuh akibat keluarnya air pori di bawah beban.</td>
+</tr>
+<tr>
+<td class="no">56</td>
+<td class="term"><b>Kontur</b><button onclick="speak('Kontur','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Contour</b><button onclick="speak('Contour','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>等高线</b><button onclick="speak('等高线','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Garis pada peta yang menghubungkan titik-titik dengan elevasi yang sama.</td>
+</tr>
+<tr>
+<td class="no">57</td>
+<td class="term"><b>Korosi</b><button onclick="speak('Korosi','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Corrosion</b><button onclick="speak('Corrosion','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>腐蚀</b><button onclick="speak('腐蚀','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kerusakan logam akibat reaksi kimia atau elektrokimia dengan lingkungan, misalnya karat pada baja tulangan.</td>
+</tr>
+<tr>
+<td class="no">58</td>
+<td class="term"><b>Kuat geser tanah</b><button onclick="speak('Kuat geser tanah','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Soil shear strength</b><button onclick="speak('Soil shear strength','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>土的抗剪强度</b><button onclick="speak('土的抗剪强度','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kemampuan tanah menahan gaya geser sebelum mengalami keruntuhan.</td>
+</tr>
+<tr>
+<td class="no">59</td>
+<td class="term"><b>Lajur lalu lintas</b><button onclick="speak('Lajur lalu lintas','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Traffic lane</b><button onclick="speak('Traffic lane','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>车道</b><button onclick="speak('车道','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Bagian perkerasan jalan yang disediakan untuk satu baris kendaraan bergerak.</td>
+</tr>
+<tr>
+<td class="no">60</td>
+<td class="term"><b>Lapis permukaan</b><button onclick="speak('Lapis permukaan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Surface course</b><button onclick="speak('Surface course','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>面层</b><button onclick="speak('面层','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Lapisan paling atas perkerasan jalan yang bersentuhan langsung dengan roda kendaraan dan lingkungan.</td>
+</tr>
+<tr>
+<td class="no">61</td>
+<td class="term"><b>Lapis pondasi atas</b><button onclick="speak('Lapis pondasi atas','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Base course</b><button onclick="speak('Base course','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>基层</b><button onclick="speak('基层','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Lapisan perkerasan di bawah lapis permukaan yang berfungsi menyebarkan beban kendaraan ke lapisan di bawahnya.</td>
+</tr>
+<tr>
+<td class="no">62</td>
+<td class="term"><b>Lapis pondasi bawah</b><button onclick="speak('Lapis pondasi bawah','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Subbase course</b><button onclick="speak('Subbase course','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>底基层</b><button onclick="speak('底基层','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Lapisan perkerasan di bawah lapis pondasi atas yang mendukung struktur perkerasan dan membantu distribusi beban.</td>
+</tr>
+<tr>
+<td class="no">63</td>
+<td class="term"><b>Lendutan</b><button onclick="speak('Lendutan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Deflection</b><button onclick="speak('Deflection','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>挠度</b><button onclick="speak('挠度','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Perubahan bentuk berupa turunnya atau bergesernya elemen struktur akibat beban.</td>
+</tr>
+<tr>
+<td class="no">64</td>
+<td class="term"><b>Likuifaksi</b><button onclick="speak('Likuifaksi','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Liquefaction</b><button onclick="speak('Liquefaction','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>液化</b><button onclick="speak('液化','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kondisi tanah jenuh, terutama pasir lepas, yang kehilangan kekuatan akibat peningkatan tekanan air pori saat gempa.</td>
+</tr>
+<tr>
+<td class="no">65</td>
+<td class="term"><b>Matriks kekakuan</b><button onclick="speak('Matriks kekakuan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Stiffness matrix</b><button onclick="speak('Stiffness matrix','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>刚度矩阵</b><button onclick="speak('刚度矩阵','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Matriks yang menyatakan hubungan antara gaya dan perpindahan pada metode analisis struktur.</td>
+</tr>
+<tr>
+<td class="no">66</td>
+<td class="term"><b>Mekanika bahan</b><button onclick="speak('Mekanika bahan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Mechanics of materials</b><button onclick="speak('Mechanics of materials','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>材料力学</b><button onclick="speak('材料力学','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Ilmu yang mempelajari tegangan, regangan, deformasi, dan kekuatan material akibat beban.</td>
+</tr>
+<tr>
+<td class="no">67</td>
+<td class="term"><b>Mekanika tanah</b><button onclick="speak('Mekanika tanah','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Soil mechanics</b><button onclick="speak('Soil mechanics','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>土力学</b><button onclick="speak('土力学','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Ilmu yang mempelajari sifat fisik dan mekanik tanah untuk keperluan rekayasa.</td>
+</tr>
+<tr>
+<td class="no">68</td>
+<td class="term"><b>Momen lentur</b><button onclick="speak('Momen lentur','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Bending moment</b><button onclick="speak('Bending moment','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>弯矩</b><button onclick="speak('弯矩','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Efek gaya internal yang menyebabkan elemen struktur melengkung atau mengalami lentur.</td>
+</tr>
+<tr>
+<td class="no">69</td>
+<td class="term"><b>Mutu beton</b><button onclick="speak('Mutu beton','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Concrete grade</b><button onclick="speak('Concrete grade','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>混凝土强度等级</b><button onclick="speak('混凝土强度等级','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kelas kualitas beton yang biasanya ditentukan berdasarkan kuat tekan karakteristik pada umur tertentu.</td>
+</tr>
+<tr>
+<td class="no">70</td>
+<td class="term"><b>Pancang</b><button onclick="speak('Pancang','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Pile driving</b><button onclick="speak('Pile driving','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>打桩</b><button onclick="speak('打桩','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Proses pemasangan tiang ke dalam tanah dengan pukulan, getaran, atau tekanan.</td>
+</tr>
+<tr>
+<td class="no">71</td>
+<td class="term"><b>Panjang penyaluran</b><button onclick="speak('Panjang penyaluran','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Development length</b><button onclick="speak('Development length','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>锚固长度</b><button onclick="speak('锚固长度','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Panjang minimum tulangan yang diperlukan agar gaya dalam baja dapat tersalurkan ke beton melalui lekatan.</td>
+</tr>
+<tr>
+<td class="no">72</td>
+<td class="term"><b>Pelat</b><button onclick="speak('Pelat','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Slab</b><button onclick="speak('Slab','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>板</b><button onclick="speak('板','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Elemen struktur bidang datar yang menahan beban lantai atau atap dan menyalurkannya ke balok, dinding, atau kolom.</td>
+</tr>
+<tr>
+<td class="no">73</td>
+<td class="term"><b>Pelebaran tikungan</b><button onclick="speak('Pelebaran tikungan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Curve widening</b><button onclick="speak('Curve widening','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>弯道加宽</b><button onclick="speak('弯道加宽','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Tambahan lebar jalan pada tikungan untuk mengakomodasi sapuan kendaraan dan kenyamanan berkendara.</td>
+</tr>
+<tr>
+<td class="no">74</td>
+<td class="term"><b>Pemadatan</b><button onclick="speak('Pemadatan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Compaction</b><button onclick="speak('Compaction','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>压实</b><button onclick="speak('压实','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Proses meningkatkan kepadatan tanah, agregat, atau aspal dengan energi mekanis untuk mengurangi rongga.</td>
+</tr>
+<tr>
+<td class="no">75</td>
+<td class="term"><b>Pembesian</b><button onclick="speak('Pembesian','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Rebar installation</b><button onclick="speak('Rebar installation','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>钢筋安装</b><button onclick="speak('钢筋安装','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Pekerjaan pemasangan tulangan baja sesuai gambar kerja sebelum pengecoran beton.</td>
+</tr>
+<tr>
+<td class="no">76</td>
+<td class="term"><b>Penampang</b><button onclick="speak('Penampang','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Cross section</b><button onclick="speak('Cross section','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>横断面</b><button onclick="speak('横断面','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Potongan melintang suatu elemen, saluran, jalan, atau struktur yang menunjukkan bentuk dan dimensi.</td>
+</tr>
+<tr>
+<td class="no">77</td>
+<td class="term"><b>Pengecoran</b><button onclick="speak('Pengecoran','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Concrete casting</b><button onclick="speak('Concrete casting','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>混凝土浇筑</b><button onclick="speak('混凝土浇筑','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Proses menempatkan beton segar ke dalam bekisting atau cetakan sampai membentuk elemen struktur.</td>
+</tr>
+<tr>
+<td class="no">78</td>
+<td class="term"><b>Penurunan</b><button onclick="speak('Penurunan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Settlement</b><button onclick="speak('Settlement','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>沉降</b><button onclick="speak('沉降','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Perpindahan vertikal tanah atau pondasi akibat beban, konsolidasi, atau perubahan kondisi tanah.</td>
+</tr>
+<tr>
+<td class="no">79</td>
+<td class="term"><b>Perkerasan jalan</b><button onclick="speak('Perkerasan jalan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Road pavement</b><button onclick="speak('Road pavement','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>路面结构</b><button onclick="speak('路面结构','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Struktur berlapis pada jalan yang berfungsi menerima dan menyebarkan beban lalu lintas ke tanah dasar.</td>
+</tr>
+<tr>
+<td class="no">80</td>
+<td class="term"><b>Permeabilitas</b><button onclick="speak('Permeabilitas','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Permeability</b><button onclick="speak('Permeability','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>渗透性</b><button onclick="speak('渗透性','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kemampuan tanah atau material berpori untuk meloloskan air atau fluida.</td>
+</tr>
+<tr>
+<td class="no">81</td>
+<td class="term"><b>Peta topografi</b><button onclick="speak('Peta topografi','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Topographic map</b><button onclick="speak('Topographic map','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>地形图</b><button onclick="speak('地形图','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Peta yang menunjukkan bentuk permukaan bumi melalui kontur, elevasi, sungai, jalan, dan unsur fisik lainnya.</td>
+</tr>
+<tr>
+<td class="no">82</td>
+<td class="term"><b>Pile cap</b><button onclick="speak('Pile cap','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Pile cap</b><button onclick="speak('Pile cap','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>桩承台</b><button onclick="speak('桩承台','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Elemen beton bertulang yang mengikat beberapa tiang pondasi dan mendistribusikan beban kolom ke tiang-tiang tersebut.</td>
+</tr>
+<tr>
+<td class="no">83</td>
+<td class="term"><b>Plastisitas tanah</b><button onclick="speak('Plastisitas tanah','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Soil plasticity</b><button onclick="speak('Soil plasticity','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>土的塑性</b><button onclick="speak('土的塑性','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kemampuan tanah berbutir halus berubah bentuk tanpa retak pada rentang kadar air tertentu.</td>
+</tr>
+<tr>
+<td class="no">84</td>
+<td class="term"><b>Pondasi rakit</b><button onclick="speak('Pondasi rakit','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Raft foundation</b><button onclick="speak('Raft foundation','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>筏板基础</b><button onclick="speak('筏板基础','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Pondasi dangkal berbentuk pelat besar yang menyebarkan beban bangunan ke area tanah yang luas.</td>
+</tr>
+<tr>
+<td class="no">85</td>
+<td class="term"><b>Pondasi telapak</b><button onclick="speak('Pondasi telapak','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Spread footing</b><button onclick="speak('Spread footing','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>独立基础</b><button onclick="speak('独立基础','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Pondasi dangkal individual yang biasanya menopang satu kolom atau titik beban.</td>
+</tr>
+<tr>
+<td class="no">86</td>
+<td class="term"><b>Prategang</b><button onclick="speak('Prategang','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Prestressing</b><button onclick="speak('Prestressing','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>预应力</b><button onclick="speak('预应力','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Pemberian gaya tekan awal pada beton menggunakan tendon untuk mengurangi tarik akibat beban layanan.</td>
+</tr>
+<tr>
+<td class="no">87</td>
+<td class="term"><b>Produktivitas</b><button onclick="speak('Produktivitas','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Productivity</b><button onclick="speak('Productivity','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>生产率</b><button onclick="speak('生产率','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Perbandingan output pekerjaan terhadap sumber daya atau waktu yang digunakan.</td>
+</tr>
+<tr>
+<td class="no">88</td>
+<td class="term"><b>Retaining system</b><button onclick="speak('Retaining system','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Retaining system</b><button onclick="speak('Retaining system','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>支护体系</b><button onclick="speak('支护体系','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Sistem penahan tanah yang dapat berupa dinding, angkur, strut, sheet pile, atau kombinasi untuk menjaga stabilitas galian.</td>
+</tr>
+<tr>
+<td class="no">89</td>
+<td class="term"><b>Retak</b><button onclick="speak('Retak','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Crack</b><button onclick="speak('Crack','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>裂缝</b><button onclick="speak('裂缝','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Celah atau kerusakan pada material akibat tarik, susut, temperatur, beban, korosi, atau proses degradasi.</td>
+</tr>
+<tr>
+<td class="no">90</td>
+<td class="term"><b>Rigid pavement</b><button onclick="speak('Rigid pavement','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Rigid pavement</b><button onclick="speak('Rigid pavement','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>刚性路面</b><button onclick="speak('刚性路面','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Perkerasan jalan yang menggunakan pelat beton semen sebagai lapisan utama penahan beban.</td>
+</tr>
+<tr>
+<td class="no">91</td>
+<td class="term"><b>Saluran terbuka</b><button onclick="speak('Saluran terbuka','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Open channel</b><button onclick="speak('Open channel','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>明渠</b><button onclick="speak('明渠','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Saluran dengan permukaan air bebas seperti sungai, drainase, irigasi, dan kanal.</td>
+</tr>
+<tr>
+<td class="no">92</td>
+<td class="term"><b>Sambungan</b><button onclick="speak('Sambungan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Joint</b><button onclick="speak('Joint','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>接缝</b><button onclick="speak('接缝','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Pertemuan antar elemen konstruksi yang dirancang untuk menyalurkan gaya, mengakomodasi gerakan, atau membagi segmen.</td>
+</tr>
+<tr>
+<td class="no">93</td>
+<td class="term"><b>Sedimentasi</b><button onclick="speak('Sedimentasi','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Sedimentation</b><button onclick="speak('Sedimentation','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>沉积</b><button onclick="speak('沉积','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Proses pengendapan partikel padat yang terbawa air atau angin.</td>
+</tr>
+<tr>
+<td class="no">94</td>
+<td class="term"><b>Selimut beton</b><button onclick="speak('Selimut beton','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Concrete cover</b><button onclick="speak('Concrete cover','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>混凝土保护层</b><button onclick="speak('混凝土保护层','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Jarak antara permukaan beton terluar dengan tulangan terluar untuk perlindungan terhadap korosi, api, dan lekatan.</td>
+</tr>
+<tr>
+<td class="no">95</td>
+<td class="term"><b>Sengkang</b><button onclick="speak('Sengkang','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Stirrup</b><button onclick="speak('Stirrup','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>箍筋</b><button onclick="speak('箍筋','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Tulangan melintang pada balok atau kolom yang menahan geser, mengikat tulangan utama, dan memberi pengekangan.</td>
+</tr>
+<tr>
+<td class="no">96</td>
+<td class="term"><b>Stabilitas lereng</b><button onclick="speak('Stabilitas lereng','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Slope stability</b><button onclick="speak('Slope stability','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>边坡稳定</b><button onclick="speak('边坡稳定','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kemampuan lereng tanah atau batuan untuk tetap stabil terhadap longsor.</td>
+</tr>
+<tr>
+<td class="no">97</td>
+<td class="term"><b>Struktur atas</b><button onclick="speak('Struktur atas','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Superstructure</b><button onclick="speak('Superstructure','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>上部结构</b><button onclick="speak('上部结构','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Bagian struktur di atas fondasi, seperti balok, kolom, pelat, rangka, dan lantai jembatan.</td>
+</tr>
+<tr>
+<td class="no">98</td>
+<td class="term"><b>Struktur bawah</b><button onclick="speak('Struktur bawah','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Substructure</b><button onclick="speak('Substructure','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>下部结构</b><button onclick="speak('下部结构','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Bagian struktur yang mendukung bangunan atas dan menyalurkan beban ke tanah, termasuk fondasi, pile cap, abutmen, dan pier.</td>
+</tr>
+<tr>
+<td class="no">99</td>
+<td class="term"><b>Subgrade</b><button onclick="speak('Subgrade','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Subgrade</b><button onclick="speak('Subgrade','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>路基</b><button onclick="speak('路基','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Tanah dasar yang menjadi lapisan pendukung paling bawah dalam struktur perkerasan jalan.</td>
+</tr>
+<tr>
+<td class="no">100</td>
+<td class="term"><b>Superelevasi</b><button onclick="speak('Superelevasi','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Superelevation</b><button onclick="speak('Superelevation','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>超高</b><button onclick="speak('超高','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kemiringan melintang pada tikungan jalan untuk membantu menahan gaya sentrifugal kendaraan.</td>
+</tr>
+<tr>
+<td class="no">101</td>
+<td class="term"><b>Survei topografi</b><button onclick="speak('Survei topografi','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Topographic survey</b><button onclick="speak('Topographic survey','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>地形测量</b><button onclick="speak('地形测量','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kegiatan pengukuran posisi, elevasi, dan bentuk permukaan tanah untuk keperluan perencanaan dan konstruksi.</td>
+</tr>
+<tr>
+<td class="no">102</td>
+<td class="term"><b>Tegangan</b><button onclick="speak('Tegangan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Stress</b><button onclick="speak('Stress','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>应力</b><button onclick="speak('应力','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Gaya internal per satuan luas dalam material akibat beban luar, temperatur, susut, atau efek lainnya.</td>
+</tr>
+<tr>
+<td class="no">103</td>
+<td class="term"><b>Tegangan efektif</b><button onclick="speak('Tegangan efektif','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Effective stress</b><button onclick="speak('Effective stress','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>有效应力</b><button onclick="speak('有效应力','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Tegangan yang benar-benar dipikul kerangka butiran tanah, dihitung sebagai tegangan total dikurangi tekanan air pori.</td>
+</tr>
+<tr>
+<td class="no">104</td>
+<td class="term"><b>Tekanan air pori</b><button onclick="speak('Tekanan air pori','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Pore water pressure</b><button onclick="speak('Pore water pressure','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>孔隙水压力</b><button onclick="speak('孔隙水压力','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Tekanan air yang berada dalam pori-pori tanah, berpengaruh terhadap tegangan efektif dan stabilitas tanah.</td>
+</tr>
+<tr>
+<td class="no">105</td>
+<td class="term"><b>Tekanan tanah lateral</b><button onclick="speak('Tekanan tanah lateral','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Lateral earth pressure</b><button onclick="speak('Lateral earth pressure','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>侧向土压力</b><button onclick="speak('侧向土压力','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Tekanan tanah mendatar yang bekerja pada dinding penahan, basement, sheet pile, atau struktur bawah tanah.</td>
+</tr>
+<tr>
+<td class="no">106</td>
+<td class="term"><b>Tiang pancang</b><button onclick="speak('Tiang pancang','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Driven pile</b><button onclick="speak('Driven pile','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>预制桩</b><button onclick="speak('预制桩','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Pondasi dalam yang dipasang dengan cara dipancang ke dalam tanah untuk menyalurkan beban ke lapisan yang lebih kuat.</td>
+</tr>
+<tr>
+<td class="no">107</td>
+<td class="term"><b>Timbunan</b><button onclick="speak('Timbunan','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Embankment</b><button onclick="speak('Embankment','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>填方</b><button onclick="speak('填方','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Material tanah atau agregat yang ditimbun dan dipadatkan untuk membentuk elevasi atau struktur tanah buatan.</td>
+</tr>
+<tr>
+<td class="no">108</td>
+<td class="term"><b>Torsi</b><button onclick="speak('Torsi','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Torsion</b><button onclick="speak('Torsion','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>扭矩</b><button onclick="speak('扭矩','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Efek puntir pada elemen struktur akibat momen yang bekerja terhadap sumbu memanjang.</td>
+</tr>
+<tr>
+<td class="no">109</td>
+<td class="term"><b>Tulangan utama</b><button onclick="speak('Tulangan utama','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Main reinforcement</b><button onclick="speak('Main reinforcement','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>主筋</b><button onclick="speak('主筋','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Tulangan yang dirancang untuk menahan gaya utama seperti tarik akibat lentur pada balok atau pelat.</td>
+</tr>
+<tr>
+<td class="no">110</td>
+<td class="term"><b>Uji slump</b><button onclick="speak('Uji slump','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Slump test</b><button onclick="speak('Slump test','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>坍落度试验</b><button onclick="speak('坍落度试验','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Pengujian sederhana untuk mengukur kelecakan atau workability beton segar.</td>
+</tr>
+<tr>
+<td class="no">111</td>
+<td class="term"><b>Waterproofing</b><button onclick="speak('Waterproofing','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Waterproofing</b><button onclick="speak('Waterproofing','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>防水层</b><button onclick="speak('防水层','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Sistem atau material pelindung yang mencegah air masuk ke elemen bangunan atau struktur.</td>
+</tr>
+<tr>
+<td class="no">112</td>
+<td class="term"><b>Workability</b><button onclick="speak('Workability','id-ID')" title="Dengarkan Indonesia">🔊 ID</button></td>
+<td class="term"><b>Workability</b><button onclick="speak('Workability','en-US')" title="Listen English">🔊 EN</button></td>
+<td class="term"><b>和易性</b><button onclick="speak('和易性','zh-CN')" title="听中文">🔊 中文</button></td>
+<td>Kemudahan beton segar untuk dicampur, diangkut, ditempatkan, dipadatkan, dan diratakan tanpa segregasi berlebihan.</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<div class="note"><b>Tips penggunaan:</b> buka file ini di Chrome/Edge agar fitur suara lebih stabil. Pada beberapa perangkat, suara bahasa China atau Indonesia perlu diaktifkan melalui pengaturan bahasa sistem.</div>
+<footer>Glosarium ini dapat dikembangkan lagi menjadi bank istilah untuk mata kuliah: Struktur, Geoteknik, Transportasi, Hidrologi-Hidrolika, Manajemen Konstruksi, dan Material Konstruksi.</footer>
+</main>
+
+<script>
+let activeLetter = 'ALL';
+const rows = Array.from(document.querySelectorAll('#glossary tbody tr'));
+const alphabet = ['ALL', ...Array.from(new Set(rows.map(r => r.cells[1].innerText.trim()[0].toUpperCase()).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'id'))];
+
+function buildAlpha(){
+  const box=document.getElementById('alpha');
+  box.innerHTML='';
+  alphabet.forEach(l=>{
+    const btn=document.createElement('button');
+    btn.textContent=l==='ALL'?'Semua':l;
+    btn.className=l===activeLetter?'active':'';
+    btn.onclick=()=>{activeLetter=l;buildAlpha();filterRows();};
+    box.appendChild(btn);
+  });
+}
+function normalize(s){return (s||'').toString().toLowerCase();}
+function filterRows(){
+  const q=normalize(document.getElementById('search').value);
+  const mode=document.getElementById('langFilter').value;
+  let shown=0;
+  rows.forEach(r=>{
+    const id=r.cells[1].innerText, en=r.cells[2].innerText, zh=r.cells[3].innerText, desc=r.cells[4].innerText;
+    const letter=id.trim()[0].toUpperCase();
+    let hay = mode==='id'?id:mode==='en'?en:mode==='zh'?zh:mode==='desc'?desc:[id,en,zh,desc].join(' ');
+    const okQ = normalize(hay).includes(q);
+    const okL = activeLetter==='ALL' || letter===activeLetter;
+    r.style.display = okQ && okL ? '' : 'none';
+    if(okQ && okL) shown++;
+  });
+  document.getElementById('shownCount').textContent=shown;
+}
+function saveRate(){ localStorage.setItem('glossaryRate', document.getElementById('voiceRate').value); }
+function speak(text, lang){
+  if(!('speechSynthesis' in window)){
+    alert('Browser ini belum mendukung fitur suara / speech synthesis.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang;
+  u.rate = parseFloat(document.getElementById('voiceRate').value || '0.9');
+  u.pitch = 1;
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.toLowerCase().slice(0,2)));
+  if(preferred) u.voice = preferred;
+  window.speechSynthesis.speak(u);
+}
+function init(){
+  const saved=localStorage.getItem('glossaryRate');
+  if(saved) document.getElementById('voiceRate').value=saved;
+  buildAlpha();
+  filterRows();
+}
+if('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+init();
+</script>
+</body>
+</html>

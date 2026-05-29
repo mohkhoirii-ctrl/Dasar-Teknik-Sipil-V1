@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ilmu Dasar Teknik Sipil | Dashboard V-1 2026</title>
+<style>
+:root{
+  --bg:#f4f7fb;--card:#fff;--ink:#172636;--muted:#617284;--line:#dbe5ef;
+  --blue:#194f8f;--blue2:#1f78b4;--green:#2f7462;--orange:#d1842d;--soft:#eaf2fb;
+  --shadow:0 16px 42px rgba(22,46,75,.12);--radius:22px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 8% 0%,rgba(31,120,180,.16),transparent 30%),radial-gradient(circle at 95% 4%,rgba(209,132,45,.18),transparent 28%),linear-gradient(180deg,#f4f7fb 0,#fff 70%);color:var(--ink);line-height:1.58}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#0f2f55,#194f8f 48%,#2f7462);color:#fff;padding:48px 20px 34px}
+header:before{content:"";position:absolute;right:-150px;top:-220px;width:520px;height:520px;border-radius:50%;border:64px solid rgba(255,255,255,.10)} header:after{content:"";position:absolute;left:-90px;bottom:-140px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.08)}
+.wrap{max-width:1240px;margin:auto;position:relative;z-index:2} .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.92} h1{font-size:clamp(34px,5vw,62px);line-height:1.03;margin:10px 0 14px;letter-spacing:-.8px} .subtitle{font-size:clamp(16px,2vw,20px);max-width:1060px;opacity:.96;margin:0}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:start} .meta-card{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);border-radius:24px;padding:18px;box-shadow:0 16px 50px rgba(0,0,0,.12);backdrop-filter:blur(10px)} .meta-card b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;opacity:.86;margin-bottom:8px} .meta-card p{margin:6px 0;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px} .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:8px 12px;border-radius:999px;font-size:14px;font-weight:750}
+.stickybar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)} .bar-inner{max-width:1240px;margin:auto;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center} .search{width:100%;border:1px solid #cddbea;border-radius:999px;padding:13px 16px;font-size:15px;background:#fff;color:var(--ink);box-shadow:0 4px 18px rgba(22,46,75,.06)} .navlinks{display:flex;gap:8px;overflow:auto} .navlinks a{white-space:nowrap;text-decoration:none;color:var(--blue);font-weight:800;background:var(--soft);padding:9px 12px;border-radius:999px;border:1px solid #d5e5f4;font-size:13px}
+main{max-width:1240px;margin:auto;padding:26px 16px 80px} .intro{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:0 0 24px} .intro h2,.panel h2{margin:0 0 10px;font-size:clamp(24px,3vw,36px)} .intro p{margin:10px 0;color:#314356}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px} .stat{background:#f7fbff;border:1px solid var(--line);border-radius:18px;padding:14px} .stat strong{display:block;font-size:28px;color:var(--blue)} .stat span{color:var(--muted);font-size:13px;font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px} button.filter,.open-btn{border:0;border-radius:999px;padding:10px 14px;font-weight:850;cursor:pointer;background:#eaf2fb;color:#17476f} button.filter.active{background:var(--blue);color:#fff} .open-btn{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(22,46,75,.08);padding:18px;display:flex;flex-direction:column;min-height:230px;transition:.18s transform,.18s box-shadow} .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)} .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px} .icon{width:46px;height:46px;display:grid;place-items:center;background:linear-gradient(135deg,#eef7ff,#fff4e8);border-radius:16px;font-size:24px} .pill{font-size:12px;font-weight:850;color:#1d5b82;background:#eef7ff;border:1px solid #d6eafa;border-radius:999px;padding:6px 9px;text-align:right} .card h3{font-size:20px;line-height:1.2;margin:16px 0 8px} .card p{color:var(--muted);font-size:14px;margin:0 0 18px;flex:1} .card-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center} .card-actions a{text-decoration:none;border-radius:999px;padding:9px 12px;background:#f3f6f9;color:#234;font-size:13px;font-weight:800;border:1px solid #e1e8ef}
+.panel{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px} .road{display:grid;grid-template-columns:repeat(2,1fr);gap:14px} .road-section{background:#fbfdff;border:1px solid var(--line);border-radius:18px;padding:16px} .road-section h3{margin:0 0 8px;color:#164b78} .road-section ol{margin:0;padding-left:22px} .road-section li{margin:5px 0} .road-section a{color:#1c5f9b;font-weight:750;text-decoration:none}
+.viewer{display:none;position:fixed;inset:0;background:rgba(8,18,31,.72);z-index:100;backdrop-filter:blur(4px);padding:18px} .viewer.active{display:grid;grid-template-rows:auto 1fr;gap:10px} .viewer-head{background:#fff;border-radius:16px;padding:10px 12px;display:flex;gap:10px;justify-content:space-between;align-items:center} .viewer-title{font-weight:900;color:#123} .viewer-actions{display:flex;gap:8px} .viewer-actions button,.viewer-actions a{border:0;border-radius:999px;background:#eaf2fb;color:#17476f;padding:9px 12px;font-weight:850;text-decoration:none;cursor:pointer} iframe{width:100%;height:100%;border:0;border-radius:18px;background:#fff;box-shadow:var(--shadow)} footer{max-width:1240px;margin:auto;padding:0 16px 36px;color:var(--muted);font-size:13px}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.road{grid-template-columns:1fr}.bar-inner{grid-template-columns:1fr}}
+@media(max-width:620px){header{padding:38px 16px 28px}main{padding-left:12px;padding-right:12px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.card{min-height:auto}.viewer{padding:6px}.viewer-head{border-radius:12px;align-items:flex-start;flex-direction:column}}
+@media print{.stickybar,.card-actions,.viewer{display:none!important}body{background:#fff}.card,.intro,.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Dashboard pembelajaran interaktif</div>
+      <h1>Ilmu Dasar Teknik Sipil</h1>
+      <p class="subtitle">Kumpulan konten ilmu dasar teknik sipil sebagai alternatif media pembelajaran mahasiswa sarjana/sarjana terapan teknik sipil tingkat dasar, sekaligus pengingat kembali untuk mahasiswa tingkat akhir.</p>
+      <div class="chips"><span class="chip">Versi-1 · 2026</span><span class="chip">Responsif komputer & HP</span><span class="chip">19 modul konten</span><span class="chip">Dibantu AI</span></div>
+    </div>
+    <aside class="meta-card">
+      <b>Identitas Media</b>
+      <p><strong>Dibuat oleh:</strong><br>Mohamad Khoiri</p>
+      <p><strong>Institusi:</strong><br>Dosen Teknik Infrastruktur Sipil, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember (ITS)</p>
+      <p><strong>Status:</strong><br>Media pembelajaran eksperimental, Versi-1, 2026.</p>
+    </aside>
+  </div>
+</header>
+<div class="stickybar">
+  <div class="bar-inner">
+    <input id="search" class="search" type="search" placeholder="Cari materi, misal: beton, pondasi, hidrolika, aspal, gambar teknik..." />
+    <nav class="navlinks"><a href="#konten">Konten</a><a href="#alur">Alur Belajar</a><a href="#panduan">Panduan Online</a></nav>
+  </div>
+</div>
+<main>
+<section class="intro">
+  <h2>Kata Pengantar</h2>
+  <p>Dashboard ini disusun sebagai pintu masuk tunggal untuk mengakses berbagai materi dasar teknik sipil. Konten diurutkan secara logis mulai dari fondasi numerik dan sains dasar, komunikasi teknik, mekanika dan material, geoteknik, keairan, transportasi, manajemen konstruksi, hingga glosarium istilah.</p>
+  <p>Media ini tidak dimaksudkan menggantikan kuliah, buku ajar, standar teknis, atau bimbingan dosen, tetapi menjadi alternatif media belajar mandiri, penguatan konsep awal, dan pengingat cepat bagi mahasiswa tingkat akhir saat menghadapi tugas besar, kerja praktik, tugas akhir, atau diskusi teknis.</p>
+  <div class="stats"><div class="stat"><strong>19</strong><span>Modul HTML</span></div><div class="stat"><strong>9</strong><span>Kelompok Materi</span></div><div class="stat"><strong>1</strong><span>Dashboard Utama</span></div><div class="stat"><strong>V-1</strong><span>Eksperimental 2026</span></div></div>
+</section>
+<section id="konten" class="panel">
+  <h2>Daftar Konten</h2>
+  <p style="color:var(--muted);margin-top:0">Gunakan pencarian atau filter kelompok materi. Tombol “Buka di Dashboard” menampilkan materi di dalam halaman ini, sedangkan “Buka Tab Baru” membuka file konten secara penuh.</p>
+  <div class="filters"><button class="filter active" data-filter="all">Semua</button><button class="filter" data-filter="Fondasi Numerik">Fondasi Numerik</button>
+<button class="filter" data-filter="Fondasi Sains">Fondasi Sains</button>
+<button class="filter" data-filter="Komunikasi &amp; Representasi">Komunikasi &amp; Representasi</button>
+<button class="filter" data-filter="Material &amp; Struktur">Material &amp; Struktur</button>
+<button class="filter" data-filter="Geoteknik &amp; Fondasi">Geoteknik &amp; Fondasi</button>
+<button class="filter" data-filter="Keairan &amp; Lingkungan">Keairan &amp; Lingkungan</button>
+<button class="filter" data-filter="Transportasi &amp; Jalan">Transportasi &amp; Jalan</button>
+<button class="filter" data-filter="Manajemen Proyek">Manajemen Proyek</button>
+<button class="filter" data-filter="Referensi Cepat">Referensi Cepat</button></div>
+  <div class="grid" id="cards">
+<article class="card" data-title="unit dan satuan" data-category="Fondasi Numerik" data-keywords="unit dan satuan fondasi numerik dasar besaran, satuan si, konversi, dan notasi teknis.">
+  <div class="card-top"><span class="icon">📏</span><span class="pill">Fondasi Numerik</span></div>
+  <h3>Unit dan Satuan</h3>
+  <p>Dasar besaran, satuan SI, konversi, dan notasi teknis.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/fondasi-00-unit-satuan.html" data-title="Unit dan Satuan">Buka di Dashboard</button>
+    <a href="konten/fondasi-00-unit-satuan.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="matematika teknik dasar" data-category="Fondasi Numerik" data-keywords="matematika teknik dasar fondasi numerik aljabar, fungsi, trigonometri, kalkulus dasar, matriks, dan statistik untuk teknik sipil.">
+  <div class="card-top"><span class="icon">∑</span><span class="pill">Fondasi Numerik</span></div>
+  <h3>Matematika Teknik Dasar</h3>
+  <p>Aljabar, fungsi, trigonometri, kalkulus dasar, matriks, dan statistik untuk teknik sipil.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/fondasi-01-matematika.html" data-title="Matematika Teknik Dasar">Buka di Dashboard</button>
+    <a href="konten/fondasi-01-matematika.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="fisika dasar" data-category="Fondasi Sains" data-keywords="fisika dasar fondasi sains konsep mekanika, energi, fluida, gelombang, listrik, dan fisika yang relevan untuk rekayasa.">
+  <div class="card-top"><span class="icon">⚙️</span><span class="pill">Fondasi Sains</span></div>
+  <h3>Fisika Dasar</h3>
+  <p>Konsep mekanika, energi, fluida, gelombang, listrik, dan fisika yang relevan untuk rekayasa.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/fondasi-02-fisika.html" data-title="Fisika Dasar">Buka di Dashboard</button>
+    <a href="konten/fondasi-02-fisika.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="kimia dasar" data-category="Fondasi Sains" data-keywords="kimia dasar fondasi sains struktur materi, ikatan, reaksi, larutan, korosi, semen, dan kimia bahan konstruksi.">
+  <div class="card-top"><span class="icon">⚗️</span><span class="pill">Fondasi Sains</span></div>
+  <h3>Kimia Dasar</h3>
+  <p>Struktur materi, ikatan, reaksi, larutan, korosi, semen, dan kimia bahan konstruksi.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/fondasi-03-kimia.html" data-title="Kimia Dasar">Buka di Dashboard</button>
+    <a href="konten/fondasi-03-kimia.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="gambar teknik" data-category="Komunikasi &amp; Representasi" data-keywords="gambar teknik komunikasi &amp; representasi bahasa gambar, proyeksi, skala, simbol, potongan, detail, dan standar gambar teknik.">
+  <div class="card-top"><span class="icon">📐</span><span class="pill">Komunikasi &amp; Representasi</span></div>
+  <h3>Gambar Teknik</h3>
+  <p>Bahasa gambar, proyeksi, skala, simbol, potongan, detail, dan standar gambar teknik.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/alat-04-gambar.html" data-title="Gambar Teknik">Buka di Dashboard</button>
+    <a href="konten/alat-04-gambar.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="pemetaan / ilmu ukur tanah" data-category="Komunikasi &amp; Representasi" data-keywords="pemetaan / ilmu ukur tanah komunikasi &amp; representasi pengukuran jarak, sudut, beda tinggi, koordinat, kontur, dan dasar pemetaan.">
+  <div class="card-top"><span class="icon">🗺️</span><span class="pill">Komunikasi &amp; Representasi</span></div>
+  <h3>Pemetaan / Ilmu Ukur Tanah</h3>
+  <p>Pengukuran jarak, sudut, beda tinggi, koordinat, kontur, dan dasar pemetaan.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/alat-05-pemetaan.html" data-title="Pemetaan / Ilmu Ukur Tanah">Buka di Dashboard</button>
+    <a href="konten/alat-05-pemetaan.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="ilmu bahan bangunan &amp; mekanika bahan" data-category="Material &amp; Struktur" data-keywords="ilmu bahan bangunan &amp; mekanika bahan material &amp; struktur karakteristik bahan bangunan, tegangan-regangan, elastisitas, lentur, geser, dan sifat mekanik.">
+  <div class="card-top"><span class="icon">🧱</span><span class="pill">Material &amp; Struktur</span></div>
+  <h3>Ilmu Bahan Bangunan &amp; Mekanika Bahan</h3>
+  <p>Karakteristik bahan bangunan, tegangan-regangan, elastisitas, lentur, geser, dan sifat mekanik.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/struktur-06-bahan.html" data-title="Ilmu Bahan Bangunan &amp; Mekanika Bahan">Buka di Dashboard</button>
+    <a href="konten/struktur-06-bahan.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="mekanika teknik" data-category="Material &amp; Struktur" data-keywords="mekanika teknik material &amp; struktur kesetimbangan, gaya, momen, reaksi tumpuan, rangka, balok, diagram gaya dalam, dan deformasi.">
+  <div class="card-top"><span class="icon">🏗️</span><span class="pill">Material &amp; Struktur</span></div>
+  <h3>Mekanika Teknik</h3>
+  <p>Kesetimbangan, gaya, momen, reaksi tumpuan, rangka, balok, diagram gaya dalam, dan deformasi.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/struktur-07-mekanika-teknik.html" data-title="Mekanika Teknik">Buka di Dashboard</button>
+    <a href="konten/struktur-07-mekanika-teknik.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="teknologi beton" data-category="Material &amp; Struktur" data-keywords="teknologi beton material &amp; struktur bahan penyusun beton, mix design, workability, mutu, curing, durabilitas, dan pengujian beton.">
+  <div class="card-top"><span class="icon">🧪</span><span class="pill">Material &amp; Struktur</span></div>
+  <h3>Teknologi Beton</h3>
+  <p>Bahan penyusun beton, mix design, workability, mutu, curing, durabilitas, dan pengujian beton.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/struktur-08-teknologi-beton.html" data-title="Teknologi Beton">Buka di Dashboard</button>
+    <a href="konten/struktur-08-teknologi-beton.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="dasar perencanaan beton bertulang" data-category="Material &amp; Struktur" data-keywords="dasar perencanaan beton bertulang material &amp; struktur prinsip desain balok, pelat, kolom, pedestal, konsol, tulangan, dan detailing dasar.">
+  <div class="card-top"><span class="icon">🏢</span><span class="pill">Material &amp; Struktur</span></div>
+  <h3>Dasar Perencanaan Beton Bertulang</h3>
+  <p>Prinsip desain balok, pelat, kolom, pedestal, konsol, tulangan, dan detailing dasar.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/struktur-09-beton-bertulang.html" data-title="Dasar Perencanaan Beton Bertulang">Buka di Dashboard</button>
+    <a href="konten/struktur-09-beton-bertulang.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="mekanika tanah" data-category="Geoteknik &amp; Fondasi" data-keywords="mekanika tanah geoteknik &amp; fondasi sifat tanah, klasifikasi, tegangan efektif, permeabilitas, konsolidasi, geser, dan pemadatan.">
+  <div class="card-top"><span class="icon">🌍</span><span class="pill">Geoteknik &amp; Fondasi</span></div>
+  <h3>Mekanika Tanah</h3>
+  <p>Sifat tanah, klasifikasi, tegangan efektif, permeabilitas, konsolidasi, geser, dan pemadatan.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/geotek-10-mekanika-tanah.html" data-title="Mekanika Tanah">Buka di Dashboard</button>
+    <a href="konten/geotek-10-mekanika-tanah.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="rekayasa pondasi" data-category="Geoteknik &amp; Fondasi" data-keywords="rekayasa pondasi geoteknik &amp; fondasi pondasi dangkal, pondasi dalam, daya dukung, penurunan, dan dinding penahan tanah.">
+  <div class="card-top"><span class="icon">🧱</span><span class="pill">Geoteknik &amp; Fondasi</span></div>
+  <h3>Rekayasa Pondasi</h3>
+  <p>Pondasi dangkal, pondasi dalam, daya dukung, penurunan, dan dinding penahan tanah.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/geotek-11-rekayasa-pondasi.html" data-title="Rekayasa Pondasi">Buka di Dashboard</button>
+    <a href="konten/geotek-11-rekayasa-pondasi.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="hidrologi" data-category="Keairan &amp; Lingkungan" data-keywords="hidrologi keairan &amp; lingkungan siklus hidrologi, hujan, das, debit banjir, hidrograf, infiltrasi, dan analisis frekuensi.">
+  <div class="card-top"><span class="icon">🌧️</span><span class="pill">Keairan &amp; Lingkungan</span></div>
+  <h3>Hidrologi</h3>
+  <p>Siklus hidrologi, hujan, DAS, debit banjir, hidrograf, infiltrasi, dan analisis frekuensi.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/air-12-hidrologi.html" data-title="Hidrologi">Buka di Dashboard</button>
+    <a href="konten/air-12-hidrologi.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="hidrolika" data-category="Keairan &amp; Lingkungan" data-keywords="hidrolika keairan &amp; lingkungan sifat fluida, tekanan, aliran pipa, saluran terbuka, energi, momentum, dan bangunan air dasar.">
+  <div class="card-top"><span class="icon">💧</span><span class="pill">Keairan &amp; Lingkungan</span></div>
+  <h3>Hidrolika</h3>
+  <p>Sifat fluida, tekanan, aliran pipa, saluran terbuka, energi, momentum, dan bangunan air dasar.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/air-13-hidrolika.html" data-title="Hidrolika">Buka di Dashboard</button>
+    <a href="konten/air-13-hidrolika.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="dasar transportasi" data-category="Transportasi &amp; Jalan" data-keywords="dasar transportasi transportasi &amp; jalan sistem transportasi, lalu lintas, kapasitas, survei, kinerja, keselamatan, dan perencanaan transportasi.">
+  <div class="card-top"><span class="icon">🚦</span><span class="pill">Transportasi &amp; Jalan</span></div>
+  <h3>Dasar Transportasi</h3>
+  <p>Sistem transportasi, lalu lintas, kapasitas, survei, kinerja, keselamatan, dan perencanaan transportasi.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/transport-14-transportasi.html" data-title="Dasar Transportasi">Buka di Dashboard</button>
+    <a href="konten/transport-14-transportasi.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="dasar geometri jalan" data-category="Transportasi &amp; Jalan" data-keywords="dasar geometri jalan transportasi &amp; jalan alinyemen horizontal, vertikal, jarak pandang, superelevasi, penampang jalan, dan standar geometrik.">
+  <div class="card-top"><span class="icon">🛣️</span><span class="pill">Transportasi &amp; Jalan</span></div>
+  <h3>Dasar Geometri Jalan</h3>
+  <p>Alinyemen horizontal, vertikal, jarak pandang, superelevasi, penampang jalan, dan standar geometrik.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/transport-15-geometri-jalan.html" data-title="Dasar Geometri Jalan">Buka di Dashboard</button>
+    <a href="konten/transport-15-geometri-jalan.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="dasar campuran aspal beton" data-category="Transportasi &amp; Jalan" data-keywords="dasar campuran aspal beton transportasi &amp; jalan agregat, aspal, karakteristik campuran, volumetrik, marshall, dan kualitas perkerasan lentur.">
+  <div class="card-top"><span class="icon">🛢️</span><span class="pill">Transportasi &amp; Jalan</span></div>
+  <h3>Dasar Campuran Aspal Beton</h3>
+  <p>Agregat, aspal, karakteristik campuran, volumetrik, Marshall, dan kualitas perkerasan lentur.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/transport-16-aspal.html" data-title="Dasar Campuran Aspal Beton">Buka di Dashboard</button>
+    <a href="konten/transport-16-aspal.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="manajemen konstruksi" data-category="Manajemen Proyek" data-keywords="manajemen konstruksi manajemen proyek struktur proyek, organisasi, penjadwalan, pelaporan, kontrak, biaya, mutu, risiko, dan k3.">
+  <div class="card-top"><span class="icon">📊</span><span class="pill">Manajemen Proyek</span></div>
+  <h3>Manajemen Konstruksi</h3>
+  <p>Struktur proyek, organisasi, penjadwalan, pelaporan, kontrak, biaya, mutu, risiko, dan K3.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/manajemen-17-konstruksi.html" data-title="Manajemen Konstruksi">Buka di Dashboard</button>
+    <a href="konten/manajemen-17-konstruksi.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article>
+
+<article class="card" data-title="glosarium teknik sipil indonesia–inggris–china" data-category="Referensi Cepat" data-keywords="glosarium teknik sipil indonesia–inggris–china referensi cepat daftar istilah teknik sipil multibahasa dengan penjelasan dan fitur suara pengucapan.">
+  <div class="card-top"><span class="icon">🔎</span><span class="pill">Referensi Cepat</span></div>
+  <h3>Glosarium Teknik Sipil Indonesia–Inggris–China</h3>
+  <p>Daftar istilah teknik sipil multibahasa dengan penjelasan dan fitur suara pengucapan.</p>
+  <div class="card-actions">
+    <button class="open-btn" data-src="konten/referensi-18-glosarium.html" data-title="Glosarium Teknik Sipil Indonesia–Inggris–China">Buka di Dashboard</button>
+    <a href="konten/referensi-18-glosarium.html" target="_blank" rel="noopener">Buka Tab Baru</a>
+  </div>
+</article></div>
+</section>
+<section id="alur" class="panel">
+  <h2>Urutan Logis Pembelajaran</h2>
+  <p style="color:var(--muted);margin-top:0">Urutan ini disusun agar mahasiswa dapat memulai dari prasyarat dasar, lalu bergerak menuju aplikasi bidang teknik sipil.</p>
+  <div class="road"><section class="road-section"><h3>1. Fondasi Numerik</h3><ol><li><a href="#" class="quick-open" data-src="konten/fondasi-00-unit-satuan.html" data-title="Unit dan Satuan">Unit dan Satuan</a></li><li><a href="#" class="quick-open" data-src="konten/fondasi-01-matematika.html" data-title="Matematika Teknik Dasar">Matematika Teknik Dasar</a></li></ol></section>
+<section class="road-section"><h3>2. Fondasi Sains</h3><ol><li><a href="#" class="quick-open" data-src="konten/fondasi-02-fisika.html" data-title="Fisika Dasar">Fisika Dasar</a></li><li><a href="#" class="quick-open" data-src="konten/fondasi-03-kimia.html" data-title="Kimia Dasar">Kimia Dasar</a></li></ol></section>
+<section class="road-section"><h3>3. Komunikasi &amp; Representasi</h3><ol><li><a href="#" class="quick-open" data-src="konten/alat-04-gambar.html" data-title="Gambar Teknik">Gambar Teknik</a></li><li><a href="#" class="quick-open" data-src="konten/alat-05-pemetaan.html" data-title="Pemetaan / Ilmu Ukur Tanah">Pemetaan / Ilmu Ukur Tanah</a></li></ol></section>
+<section class="road-section"><h3>4. Material &amp; Struktur</h3><ol><li><a href="#" class="quick-open" data-src="konten/struktur-06-bahan.html" data-title="Ilmu Bahan Bangunan &amp; Mekanika Bahan">Ilmu Bahan Bangunan &amp; Mekanika Bahan</a></li><li><a href="#" class="quick-open" data-src="konten/struktur-07-mekanika-teknik.html" data-title="Mekanika Teknik">Mekanika Teknik</a></li><li><a href="#" class="quick-open" data-src="konten/struktur-08-teknologi-beton.html" data-title="Teknologi Beton">Teknologi Beton</a></li><li><a href="#" class="quick-open" data-src="konten/struktur-09-beton-bertulang.html" data-title="Dasar Perencanaan Beton Bertulang">Dasar Perencanaan Beton Bertulang</a></li></ol></section>
+<section class="road-section"><h3>5. Geoteknik &amp; Fondasi</h3><ol><li><a href="#" class="quick-open" data-src="konten/geotek-10-mekanika-tanah.html" data-title="Mekanika Tanah">Mekanika Tanah</a></li><li><a href="#" class="quick-open" data-src="konten/geotek-11-rekayasa-pondasi.html" data-title="Rekayasa Pondasi">Rekayasa Pondasi</a></li></ol></section>
+<section class="road-section"><h3>6. Keairan &amp; Lingkungan</h3><ol><li><a href="#" class="quick-open" data-src="konten/air-12-hidrologi.html" data-title="Hidrologi">Hidrologi</a></li><li><a href="#" class="quick-open" data-src="konten/air-13-hidrolika.html" data-title="Hidrolika">Hidrolika</a></li></ol></section>
+<section class="road-section"><h3>7. Transportasi &amp; Jalan</h3><ol><li><a href="#" class="quick-open" data-src="konten/transport-14-transportasi.html" data-title="Dasar Transportasi">Dasar Transportasi</a></li><li><a href="#" class="quick-open" data-src="konten/transport-15-geometri-jalan.html" data-title="Dasar Geometri Jalan">Dasar Geometri Jalan</a></li><li><a href="#" class="quick-open" data-src="konten/transport-16-aspal.html" data-title="Dasar Campuran Aspal Beton">Dasar Campuran Aspal Beton</a></li></ol></section>
+<section class="road-section"><h3>8. Manajemen Proyek</h3><ol><li><a href="#" class="quick-open" data-src="konten/manajemen-17-konstruksi.html" data-title="Manajemen Konstruksi">Manajemen Konstruksi</a></li></ol></section>
+<section class="road-section"><h3>9. Referensi Cepat</h3><ol><li><a href="#" class="quick-open" data-src="konten/referensi-18-glosarium.html" data-title="Glosarium Teknik Sipil Indonesia–Inggris–China">Glosarium Teknik Sipil Indonesia–Inggris–China</a></li></ol></section></div>
+</section>
+<section id="panduan" class="panel">
+  <h2>Panduan Publikasi Online</h2>
+  <p>Untuk menjadikan dashboard ini dapat diakses mahasiswa dari komputer maupun HP, unggah seluruh isi folder paket ini ke layanan hosting statis seperti <strong>Netlify Drop</strong>, GitHub Pages, atau server web kampus. Pastikan file <code>index.html</code> berada pada folder utama dan folder <code>konten/</code> ikut terunggah.</p>
+  <p>Apabila menggunakan Netlify Drop: ekstrak ZIP ini, buka situs Netlify Drop, lalu seret folder <strong>dashboard_ilmu_dasar_teknik_sipil_v1</strong> ke area unggah. Setelah terunggah, tautan online dapat dibagikan kepada mahasiswa.</p>
+</section>
+</main>
+<div class="viewer" id="viewer">
+  <div class="viewer-head"><div class="viewer-title" id="viewerTitle">Materi</div><div class="viewer-actions"><a id="viewerNew" href="#" target="_blank" rel="noopener">Buka Tab Baru</a><button id="closeViewer">Tutup</button></div></div>
+  <iframe id="frame" title="Viewer Konten"></iframe>
+</div>
+<footer>© 2026 Mohamad Khoiri · Dashboard Ilmu Dasar Teknik Sipil · Media eksperimental Versi-1. Pembuatan media dibantu dengan AI.</footer>
+<script>
+const search=document.getElementById('search');const cards=[...document.querySelectorAll('.card')];const filters=[...document.querySelectorAll('.filter')];let active='all';
+function applyFilter(){const q=(search.value||'').toLowerCase().trim();cards.forEach(c=>{const matchText=!q||c.dataset.keywords.includes(q);const matchCat=active==='all'||c.dataset.category===active;c.style.display=(matchText&&matchCat)?'flex':'none';})}
+search.addEventListener('input',applyFilter);filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');active=b.dataset.filter;applyFilter();}));
+const viewer=document.getElementById('viewer'),frame=document.getElementById('frame'),viewerTitle=document.getElementById('viewerTitle'),viewerNew=document.getElementById('viewerNew');
+function openViewer(src,title){frame.src=src;viewerTitle.textContent=title;viewerNew.href=src;viewer.classList.add('active');document.body.style.overflow='hidden';}
+document.querySelectorAll('.open-btn,.quick-open').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openViewer(el.dataset.src,el.dataset.title);}));
+document.getElementById('closeViewer').addEventListener('click',()=>{viewer.classList.remove('active');frame.src='about:blank';document.body.style.overflow='';});
+viewer.addEventListener('click',e=>{if(e.target===viewer)document.getElementById('closeViewer').click();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('active'))document.getElementById('closeViewer').click();});
+</script>
+</body>
+</html>

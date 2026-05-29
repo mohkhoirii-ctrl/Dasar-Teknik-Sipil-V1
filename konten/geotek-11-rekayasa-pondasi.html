@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dasar Rekayasa Pondasi Interaktif - Teknik Sipil</title>
+<style>
+:root{
+  --bg:#f6f5f0;--card:#fff;--ink:#24313d;--muted:#65727e;--line:#dedbd2;
+  --accent:#65513c;--accent2:#c77a2b;--accent3:#2f7462;--soft:#f1ece4;--soft2:#eef7f5;
+  --danger:#b4443d;--ok:#2f7462;--warn:#c77a2b;--shadow:0 10px 25px rgba(35,32,28,.11);--radius:18px
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 7% 3%,rgba(101,81,60,.15),transparent 31%),radial-gradient(circle at 94% 2%,rgba(199,122,43,.16),transparent 30%),var(--bg);color:var(--ink);line-height:1.55}
+header{padding:46px 24px 34px;color:white;background:linear-gradient(135deg,#2b241d,#65513c 52%,#2f7462);position:relative;overflow:hidden}
+header:before{content:"";position:absolute;right:-140px;top:-190px;width:480px;height:480px;border-radius:50%;border:60px solid rgba(255,255,255,.10)}
+header:after{content:"";position:absolute;left:-80px;bottom:-130px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero{max-width:1240px;margin:auto;position:relative;z-index:2}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:13px;font-weight:800;opacity:.9}
+h1{margin:10px 0 14px;font-size:clamp(30px,5vw,54px);line-height:1.05}
+.subtitle{font-size:18px;max-width:1040px;opacity:.95}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:9px 13px;border-radius:999px;font-size:14px;font-weight:700}
+main{max-width:1240px;margin:0 auto;padding:28px 18px 60px}
+nav{margin-top:-26px;position:relative;z-index:5}
+.navbox{background:var(--card);box-shadow:var(--shadow);border-radius:var(--radius);padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;border:1px solid rgba(0,0,0,.05)}
+.navbox a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:12px;background:var(--soft);font-weight:750;font-size:14px}
+.navbox a:hover{background:#e5ddd0}
+section{margin-top:28px}
+.section-title{display:flex;align-items:center;gap:12px;margin:34px 0 15px}
+.badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:white;font-weight:900;box-shadow:0 5px 12px rgba(101,81,60,.28);flex:0 0 auto}
+h2{margin:0;font-size:clamp(23px,3vw,34px)}
+.intro-card,.concept-card{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.concept-map{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto;padding:18px;background:#2b251f;color:#fbf6ee;border-radius:14px;font-size:14px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(335px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--radius);border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);overflow:hidden}
+.card-head{padding:18px 18px 12px;background:linear-gradient(135deg,#fff,#f3eee6);border-bottom:1px solid var(--line)}
+.card-head h3{margin:0 0 6px;font-size:21px}
+.tag{display:inline-block;font-size:12px;color:#fff;background:var(--accent2);border-radius:999px;padding:4px 9px;font-weight:800}
+.card-body{padding:16px 18px 18px}
+.formula{text-align:center;font-size:21px;font-weight:900;color:#4b3e2e;background:var(--soft);border:1px solid #ded2c0;padding:14px 8px;border-radius:12px;margin:8px 0 15px;overflow:auto}
+.desc{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid #dedbd2;padding:8px;text-align:left;vertical-align:top}
+th{background:#f1ece4;color:#4b3e2e}
+.sketch{background:#fffdf9;border:1px dashed #d1c8b8;border-radius:14px;padding:10px;margin:12px 0 14px;min-height:145px;display:grid;place-items:center}
+svg{max-width:100%;height:auto}
+.calc{margin-top:14px;padding:14px;border-radius:14px;background:#eef7f5;border:1px solid #c9ddda}
+.calc h4{margin:0 0 10px;color:#2f5f58;font-size:16px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#4f5d62}
+input,select{padding:9px 10px;border:1px solid #c3d2d0;border-radius:10px;font-size:14px;background:white;color:var(--ink);width:100%}
+button{margin-top:10px;width:100%;border:none;padding:11px 14px;border-radius:12px;font-weight:900;color:white;background:linear-gradient(135deg,var(--accent3),#2d5f55);cursor:pointer;font-size:14px}
+button:hover{filter:brightness(.95)}
+.result{margin-top:10px;background:#fff;border:1px solid #ccddda;border-radius:12px;padding:10px;min-height:42px;font-size:14px;color:#2f5f58}
+.note{font-size:13px;color:#6b552e;background:#fff7e7;border:1px solid #ead8b7;border-radius:12px;padding:10px;margin-top:10px}
+.summary{overflow:auto;background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06)}
+footer{padding:28px 18px 45px;color:var(--muted);text-align:center;font-size:14px}
+@media(max-width:520px){main{padding:22px 12px 50px}.grid{grid-template-columns:1fr}.concept-map{font-size:12px}header{padding:34px 18px 30px}.formula{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+  <div class="eyebrow">Teknik Sipil • Media Pembelajaran Interaktif</div>
+  <h1>Dasar-Dasar Rekayasa Pondasi</h1>
+  <p class="subtitle">Media interaktif untuk memahami prinsip rekayasa pondasi: investigasi tanah, parameter geoteknik, pondasi dangkal, pondasi telapak, lajur, rakit, pondasi tiang, kelompok tiang, penurunan, tekanan tanah lateral, dinding penahan tanah, stabilitas guling, geser, daya dukung, serta kontrol drainase dan konstruksi.</p>
+  <div class="toolbar"><span class="chip">Pondasi Dangkal</span><span class="chip">Pondasi Dalam</span><span class="chip">Penurunan</span><span class="chip">Dinding Penahan Tanah</span><span class="chip">Kalkulator Interaktif</span></div>
+</div>
+</header>
+
+<main>
+<nav><div class="navbox">
+<a href="#konsep">Peta Konsep</a><a href="#investigasi">1. Investigasi</a><a href="#parameter">2. Parameter Tanah</a><a href="#dangkal">3. Pondasi Dangkal</a><a href="#eksentris">4. Eksentrisitas</a><a href="#penurunan">5. Penurunan</a><a href="#dalam">6. Pondasi Dalam</a><a href="#kelompok">7. Kelompok Tiang</a><a href="#lateral">8. Tekanan Tanah</a><a href="#dpt">9. Dinding Penahan</a><a href="#stabilitas">10. Stabilitas DPT</a><a href="#konstruksi">11. Konstruksi</a><a href="#ringkasan">Ringkasan</a>
+</div></nav>
+
+<section id="intro">
+<div class="intro-card">
+<h2>Pengantar Rekayasa Pondasi</h2>
+<p>Rekayasa pondasi adalah bidang geoteknik yang mempelajari cara menyalurkan beban struktur ke tanah atau batuan pendukung secara aman, stabil, dan ekonomis. Pondasi harus mampu menahan beban vertikal, horizontal, momen, uplift, serta pengaruh lingkungan tanpa menyebabkan keruntuhan daya dukung, penurunan berlebihan, kemiringan, atau gangguan terhadap bangunan sekitar.</p>
+<p>Dalam perencanaan pondasi, seorang insinyur harus memahami kondisi tanah, muka air tanah, parameter kuat geser, kompresibilitas, stratigrafi, risiko likuefaksi, pengaruh galian, metode konstruksi, serta interaksi tanah-struktur. Pemilihan pondasi dangkal atau pondasi dalam bergantung pada besar beban, kedalaman tanah keras, batas penurunan, kondisi air tanah, keterbatasan lahan, dan sensitivitas bangunan.</p>
+<div class="note"><b>Catatan:</b> semua kalkulator pada halaman ini adalah pendekatan pembelajaran. Untuk desain sebenarnya, gunakan data penyelidikan tanah, standar geoteknik yang berlaku, faktor keamanan yang sesuai, dan analisis profesional.</div>
+</div>
+</section>
+
+<section id="konsep">
+<div class="section-title"><div class="badge">0</div><h2>Peta Konsep Rekayasa Pondasi</h2></div>
+<div class="concept-card"><div class="concept-map">DASAR-DASAR REKAYASA PONDASI
+│
+├── 1. Investigasi Tanah
+│   ├── Boring dan sampling
+│   ├── SPT / CPT / sondir
+│   ├── Uji laboratorium
+│   ├── Muka air tanah
+│   ├── Stratigrafi
+│   └── Profil geoteknik desain
+│
+├── 2. Parameter Tanah
+│   ├── Berat isi γ
+│   ├── Kohesi c
+│   ├── Sudut geser dalam φ
+│   ├── Modulus tanah Es
+│   ├── Konsolidasi Cc, Cv, mv
+│   └── Permeabilitas k
+│
+├── 3. Pondasi Dangkal
+│   ├── Pondasi telapak
+│   ├── Pondasi lajur
+│   ├── Pondasi gabungan
+│   ├── Pondasi rakit
+│   ├── Daya dukung
+│   ├── Tekanan kontak
+│   └── Penurunan
+│
+├── 4. Pondasi Dalam
+│   ├── Tiang pancang
+│   ├── Bored pile
+│   ├── Daya dukung ujung
+│   ├── Gesekan selimut
+│   ├── Negative skin friction
+│   ├── Kelompok tiang
+│   └── Pile cap
+│
+├── 5. Penurunan Pondasi
+│   ├── Penurunan segera
+│   ├── Konsolidasi primer
+│   ├── Konsolidasi sekunder
+│   ├── Differential settlement
+│   └── Batas layan
+│
+├── 6. Tekanan Tanah Lateral
+│   ├── Koefisien aktif Ka
+│   ├── Koefisien pasif Kp
+│   ├── Koefisien at-rest K0
+│   ├── Pengaruh surcharge
+│   ├── Pengaruh air tanah
+│   └── Diagram tekanan lateral
+│
+├── 7. Dinding Penahan Tanah
+│   ├── Gravity wall
+│   ├── Cantilever wall
+│   ├── Counterfort wall
+│   ├── Sheet pile
+│   ├── Gabion
+│   └── Reinforced earth
+│
+└── 8. Stabilitas dan Konstruksi
+    ├── Stabilitas guling
+    ├── Stabilitas geser
+    ├── Daya dukung dasar
+    ├── Eksentrisitas resultan
+    ├── Drainase belakang dinding
+    ├── Urutan konstruksi
+    └── Monitoring settlement/lateral movement</div></div>
+</section>
+
+<section id="investigasi">
+<div class="section-title"><div class="badge">1</div><h2>Investigasi Tanah dan Data Geoteknik</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Soil Profile</span><h3>Profil Tanah dan Muka Air Tanah</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<rect x="60" y="25" width="240" height="130" fill="#f1ece4" stroke="#65513c" stroke-width="3"/>
+<rect x="60" y="25" width="240" height="40" fill="#d8c4a8"/><rect x="60" y="65" width="240" height="45" fill="#c7a97f"/><rect x="60" y="110" width="240" height="45" fill="#9e8c74"/>
+<line x1="60" y1="85" x2="300" y2="85" stroke="#2f74b5" stroke-width="4" stroke-dasharray="12 8"/>
+<text x="70" y="50" font-size="12">Lapis 1</text><text x="70" y="92" font-size="12">GWL</text><text x="70" y="135" font-size="12">Lapis keras</text>
+<line x1="175" y1="20" x2="175" y2="160" stroke="#333" stroke-width="3"/><circle cx="175" cy="45" r="5" fill="#333"/><circle cx="175" cy="90" r="5" fill="#333"/><circle cx="175" cy="135" r="5" fill="#333"/>
+</svg></div>
+<p class="desc">Investigasi tanah bertujuan mengetahui susunan lapisan tanah, kedalaman tanah keras, parameter desain, muka air tanah, dan potensi masalah geoteknik.</p>
+<table><tr><th>Data</th><th>Kegunaan</th></tr><tr><td>SPT/CPT</td><td>Estimasi kepadatan, konsistensi, daya dukung</td></tr><tr><td>Sampling</td><td>Uji kuat geser dan konsolidasi</td></tr><tr><td>GWL</td><td>Pengaruh tekanan air dan berat isi efektif</td></tr><tr><td>Stratigrafi</td><td>Pemilihan tipe pondasi dan kedalaman</td></tr><tr><td>Uji lab</td><td>Parameter desain geoteknik</td></tr></table>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">SPT</span><h3>Korelasi Awal SPT ke Konsistensi Tanah</h3></div><div class="card-body">
+<div class="formula">N-SPT = jumlah pukulan 30 cm terakhir</div>
+<p class="desc">N-SPT sering digunakan sebagai indikator awal kepadatan pasir atau konsistensi lempung, tetapi korelasi harus digunakan hati-hati.</p>
+<div class="calc"><h4>Interpreter N-SPT Sederhana</h4><div class="inputs"><label>N-SPT<input id="spt_N" type="number" value="15"></label><label>Jenis tanah<select id="spt_type"><option value="sand">Pasir</option><option value="clay">Lempung</option></select></label></div><button onclick="calcSPT()">Interpretasi</button><div class="result" id="res_spt"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Effective Stress</span><h3>Tegangan Vertikal Efektif</h3></div><div class="card-body">
+<div class="formula">σ′<sub>v</sub> = σ<sub>v</sub> − u</div>
+<p class="desc">Tegangan efektif adalah tegangan total dikurangi tekanan air pori. Parameter kuat geser tanah umumnya berhubungan dengan tegangan efektif.</p>
+<div class="calc"><h4>Kalkulator Tegangan Efektif</h4><div class="inputs"><label>σv total (kPa)<input id="eff_sig" type="number" value="180"></label><label>u air pori (kPa)<input id="eff_u" type="number" value="60"></label></div><button onclick="calcEffectiveStress()">Hitung</button><div class="result" id="res_effstress"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="parameter">
+<div class="section-title"><div class="badge">2</div><h2>Parameter Tanah Dasar</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Unit Weight</span><h3>Berat Isi Tanah</h3></div><div class="card-body">
+<div class="formula">γ = W/V</div>
+<p class="desc">Berat isi tanah digunakan untuk menghitung tegangan vertikal, tekanan tanah lateral, dan beban timbunan.</p>
+<div class="calc"><h4>Kalkulator Berat Isi</h4><div class="inputs"><label>Berat W (kN)<input id="gamma_W" type="number" value="18"></label><label>Volume V (m³)<input id="gamma_V" type="number" value="1"></label></div><button onclick="calcGamma()">Hitung</button><div class="result" id="res_gamma"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Mohr-Coulomb</span><h3>Kuat Geser Tanah</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<line x1="60" y1="130" x2="305" y2="130" stroke="#24313d" stroke-width="2"/><line x1="60" y1="130" x2="60" y2="35" stroke="#24313d" stroke-width="2"/>
+<line x1="60" y1="105" x2="290" y2="45" stroke="#c77a2b" stroke-width="5"/>
+<text x="45" y="35" font-size="12">τ</text><text x="305" y="150" font-size="12">σ'</text><text x="75" y="98" font-size="13" fill="#c77a2b">c</text><text x="190" y="70" font-size="13" fill="#c77a2b">φ</text>
+</svg></div>
+<div class="formula">τ = c′ + σ′ tan φ′</div>
+<p class="desc">Kriteria Mohr-Coulomb menyatakan kuat geser tanah sebagai gabungan kohesi efektif dan tahanan gesek akibat tegangan normal efektif.</p>
+<div class="calc"><h4>Kalkulator Kuat Geser</h4><div class="inputs"><label>c' (kPa)<input id="mc_c" type="number" value="10"></label><label>σ' (kPa)<input id="mc_sig" type="number" value="100"></label><label>φ' (°)<input id="mc_phi" type="number" value="30"></label></div><button onclick="calcShearStrength()">Hitung</button><div class="result" id="res_mc"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Submerged</span><h3>Berat Isi Efektif Terendam</h3></div><div class="card-body">
+<div class="formula">γ′ = γ<sub>sat</sub> − γ<sub>w</sub></div>
+<p class="desc">Di bawah muka air tanah, berat isi efektif tanah berkurang akibat gaya apung air.</p>
+<div class="calc"><h4>Kalkulator γ'</h4><div class="inputs"><label>γsat (kN/m³)<input id="sub_gsat" type="number" value="20"></label><label>γw (kN/m³)<input id="sub_gw" type="number" value="9.81"></label></div><button onclick="calcSubmerged()">Hitung</button><div class="result" id="res_sub"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="dangkal">
+<div class="section-title"><div class="badge">3</div><h2>Pondasi Dangkal</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Bearing</span><h3>Daya Dukung Terzaghi Pondasi Lajur</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<rect x="115" y="45" width="130" height="35" fill="#777" stroke="#333" stroke-width="3"/>
+<rect x="55" y="80" width="250" height="75" fill="#d8c4a8" stroke="#65513c" stroke-width="3"/>
+<path d="M120 80 C140 120,220 120,240 80" fill="none" stroke="#c77a2b" stroke-width="5"/>
+<text x="133" y="35" font-size="13">pondasi dangkal</text><text x="120" y="145" font-size="13">zona keruntuhan</text>
+</svg></div>
+<div class="formula">q<sub>ult</sub> = cN<sub>c</sub> + qN<sub>q</sub> + 0,5γBN<sub>γ</sub></div>
+<p class="desc">Rumus Terzaghi untuk pondasi lajur memberikan daya dukung ultimit dari kontribusi kohesi, surcharge, dan berat tanah.</p>
+<div class="calc"><h4>Kalkulator qult Terzaghi Lajur</h4><div class="inputs"><label>c (kPa)<input id="ter_c" type="number" value="10"></label><label>q=γDf (kPa)<input id="ter_q" type="number" value="18"></label><label>γ (kN/m³)<input id="ter_g" type="number" value="18"></label><label>B (m)<input id="ter_B" type="number" value="1.5"></label><label>Nc<input id="ter_Nc" type="number" value="30"></label><label>Nq<input id="ter_Nq" type="number" value="18"></label><label>Nγ<input id="ter_Ng" type="number" value="15"></label><label>FS<input id="ter_FS" type="number" value="3"></label></div><button onclick="calcTerzaghi()">Hitung</button><div class="result" id="res_ter"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Contact Pressure</span><h3>Tekanan Kontak Rata-Rata</h3></div><div class="card-body">
+<div class="formula">q = P/A</div>
+<p class="desc">Tekanan kontak rata-rata di bawah pondasi diperoleh dari beban vertikal dibagi luas dasar pondasi.</p>
+<div class="calc"><h4>Kalkulator Tekanan Kontak</h4><div class="inputs"><label>P vertikal (kN)<input id="contact_P" type="number" value="900"></label><label>B (m)<input id="contact_B" type="number" value="2"></label><label>L (m)<input id="contact_L" type="number" value="2"></label></div><button onclick="calcContactPressure()">Hitung</button><div class="result" id="res_contact"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Size</span><h3>Estimasi Luas Pondasi</h3></div><div class="card-body">
+<div class="formula">A<sub>req</sub> = P/q<sub>allow</sub></div>
+<p class="desc">Luas pondasi awal dapat diperkirakan dari beban layanan dibagi tekanan tanah izin.</p>
+<div class="calc"><h4>Kalkulator Ukuran Pondasi Persegi</h4><div class="inputs"><label>P layanan (kN)<input id="area_P" type="number" value="900"></label><label>qallow (kPa)<input id="area_q" type="number" value="150"></label></div><button onclick="calcFootingArea()">Hitung</button><div class="result" id="res_area"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Net Bearing</span><h3>Daya Dukung Netto</h3></div><div class="card-body">
+<div class="formula">q<sub>net</sub> = q<sub>gross</sub> − γD<sub>f</sub></div>
+<p class="desc">Daya dukung netto memperhitungkan pengurangan akibat tegangan overburden di dasar pondasi.</p>
+<div class="calc"><h4>Kalkulator q Netto</h4><div class="inputs"><label>q gross (kPa)<input id="net_gross" type="number" value="250"></label><label>γ (kN/m³)<input id="net_gamma" type="number" value="18"></label><label>Df (m)<input id="net_Df" type="number" value="1.5"></label></div><button onclick="calcNetBearing()">Hitung</button><div class="result" id="res_net"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="eksentris">
+<div class="section-title"><div class="badge">4</div><h2>Eksentrisitas dan Distribusi Tekanan Pondasi</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Eccentricity</span><h3>Eksentrisitas Beban Pondasi</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<rect x="85" y="75" width="190" height="40" fill="#777" stroke="#333" stroke-width="3"/>
+<rect x="65" y="115" width="230" height="35" fill="#d8c4a8" stroke="#65513c" stroke-width="3"/>
+<line x1="180" y1="45" x2="180" y2="115" stroke="#2f7462" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M220 35 v40" stroke="#b4443d" stroke-width="5" marker-end="url(#ecc)"/>
+<text x="184" y="60" font-size="13">e</text>
+<defs><marker id="ecc" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b4443d"/></marker></defs>
+</svg></div>
+<div class="formula">e = M/P</div>
+<p class="desc">Eksentrisitas menunjukkan pergeseran resultan beban terhadap pusat pondasi. Jika terlalu besar, sebagian dasar pondasi dapat mengalami tarik atau tekanan tidak merata.</p>
+<div class="calc"><h4>Kalkulator Eksentrisitas</h4><div class="inputs"><label>M (kNm)<input id="ecc_M" type="number" value="120"></label><label>P (kN)<input id="ecc_P" type="number" value="900"></label><label>B arah momen (m)<input id="ecc_B" type="number" value="2"></label></div><button onclick="calcEccentricity()">Hitung</button><div class="result" id="res_ecc"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">qmax</span><h3>Tekanan Maksimum-Minimum Pondasi</h3></div><div class="card-body">
+<div class="formula">q<sub>max/min</sub> = P/A × (1 ± 6e/B)</div>
+<p class="desc">Rumus distribusi tekanan linear untuk pondasi persegi panjang dengan eksentrisitas satu arah dan e ≤ B/6.</p>
+<div class="calc"><h4>Kalkulator qmax/qmin</h4><div class="inputs"><label>P (kN)<input id="qem_P" type="number" value="900"></label><label>B arah momen (m)<input id="qem_B" type="number" value="2"></label><label>L (m)<input id="qem_L" type="number" value="2"></label><label>e (m)<input id="qem_e" type="number" value="0.13"></label></div><button onclick="calcQecc()">Hitung</button><div class="result" id="res_qecc"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Middle Third</span><h3>Cek Inti Tengah / Middle Third</h3></div><div class="card-body">
+<div class="formula">Aman tanpa tarik jika e ≤ B/6</div>
+<p class="desc">Pada pondasi dangkal yang tidak didesain menahan tarik, resultan sebaiknya berada dalam inti tengah agar seluruh dasar tetap tekan.</p>
+<div class="calc"><h4>Cek Middle Third</h4><div class="inputs"><label>e (m)<input id="mt_e" type="number" value="0.13"></label><label>B (m)<input id="mt_B" type="number" value="2"></label></div><button onclick="calcMiddleThird()">Cek</button><div class="result" id="res_mt"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="penurunan">
+<div class="section-title"><div class="badge">5</div><h2>Penurunan Pondasi</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Elastic Settlement</span><h3>Penurunan Elastis Sederhana</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<rect x="115" y="45" width="130" height="35" fill="#777" stroke="#333" stroke-width="3"/>
+<rect x="55" y="80" width="250" height="75" fill="#d8c4a8" stroke="#65513c" stroke-width="3"/>
+<path d="M115 120 C145 95,210 95,245 120" fill="none" stroke="#c77a2b" stroke-width="5"/>
+<path d="M180 40 v35" stroke="#b4443d" stroke-width="5" marker-end="url(#sett)"/>
+<text x="134" y="145" font-size="13">deformasi tanah</text>
+<defs><marker id="sett" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b4443d"/></marker></defs>
+</svg></div>
+<div class="formula">s ≈ qB(1−ν²)I<sub>s</sub>/E<sub>s</sub></div>
+<p class="desc">Pendekatan sederhana penurunan elastis pondasi dangkal. Es dalam kPa, q dalam kPa, B dalam m.</p>
+<div class="calc"><h4>Kalkulator Settlement Elastis</h4><div class="inputs"><label>q (kPa)<input id="set_q" type="number" value="150"></label><label>B (m)<input id="set_B" type="number" value="2"></label><label>ν tanah<input id="set_nu" type="number" value="0.3" step="0.01"></label><label>Is<input id="set_Is" type="number" value="1.1" step="0.01"></label><label>Es (kPa)<input id="set_Es" type="number" value="15000"></label></div><button onclick="calcElasticSettlement()">Hitung</button><div class="result" id="res_set"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Consolidation</span><h3>Penurunan Konsolidasi 1D</h3></div><div class="card-body">
+<div class="formula">S<sub>c</sub> = C<sub>c</sub>H/(1+e<sub>0</sub>) log[(σ′<sub>0</sub>+Δσ)/σ′<sub>0</sub>]</div>
+<p class="desc">Penurunan konsolidasi primer terjadi pada tanah lempung jenuh akibat keluarnya air pori secara bertahap.</p>
+<div class="calc"><h4>Kalkulator Konsolidasi NC</h4><div class="inputs"><label>Cc<input id="con_Cc" type="number" value="0.25" step="0.01"></label><label>H lempung (m)<input id="con_H" type="number" value="5"></label><label>e0<input id="con_e0" type="number" value="0.9" step="0.01"></label><label>σ'0 (kPa)<input id="con_sig0" type="number" value="80"></label><label>Δσ (kPa)<input id="con_dsig" type="number" value="60"></label></div><button onclick="calcConsolidation()">Hitung</button><div class="result" id="res_con"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Differential</span><h3>Differential Settlement dan Angular Distortion</h3></div><div class="card-body">
+<div class="formula">β = Δs/L</div>
+<p class="desc">Perbedaan penurunan antar titik dapat menyebabkan distorsi sudut dan kerusakan non-struktural maupun struktural.</p>
+<div class="calc"><h4>Kalkulator Angular Distortion</h4><div class="inputs"><label>Penurunan titik A (mm)<input id="ang_s1" type="number" value="20"></label><label>Penurunan titik B (mm)<input id="ang_s2" type="number" value="35"></label><label>Jarak antar titik (m)<input id="ang_L" type="number" value="6"></label></div><button onclick="calcAngularDistortion()">Hitung</button><div class="result" id="res_ang"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="dalam">
+<div class="section-title"><div class="badge">6</div><h2>Pondasi Dalam / Pondasi Tiang</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Pile</span><h3>Kapasitas Aksial Tiang Tunggal</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<rect x="155" y="35" width="50" height="125" fill="#d9dde0" stroke="#345f7f" stroke-width="3"/>
+<rect x="55" y="35" width="250" height="125" fill="#d8c4a8" opacity=".45"/>
+<path d="M150 65 h-35 M150 95 h-45 M150 125 h-35 M210 65 h35 M210 95 h45 M210 125 h35" stroke="#c77a2b" stroke-width="3"/>
+<polygon points="155,160 205,160 180,175" fill="#777" stroke="#333"/>
+<text x="110" y="25" font-size="13">skin friction + end bearing</text>
+</svg></div>
+<div class="formula">Q<sub>ult</sub> = Q<sub>p</sub> + Q<sub>s</sub></div>
+<p class="desc">Kapasitas aksial tiang berasal dari tahanan ujung dan gesekan selimut sepanjang tiang.</p>
+<div class="calc"><h4>Kalkulator Kapasitas Tiang Tunggal</h4><div class="inputs"><label>Qp ujung (kN)<input id="pile_Qp" type="number" value="600"></label><label>Qs selimut (kN)<input id="pile_Qs" type="number" value="900"></label><label>FS<input id="pile_FS" type="number" value="2.5" step="0.1"></label></div><button onclick="calcPileCapacity()">Hitung</button><div class="result" id="res_pile"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">End Bearing</span><h3>Tahanan Ujung Tiang</h3></div><div class="card-body">
+<div class="formula">Q<sub>p</sub> = q<sub>p</sub>A<sub>p</sub></div>
+<p class="desc">Tahanan ujung dihitung dari tekanan ujung ultimit dikalikan luas ujung tiang.</p>
+<div class="calc"><h4>Kalkulator Qp</h4><div class="inputs"><label>qp (kPa)<input id="qp_q" type="number" value="3000"></label><label>Diameter tiang D (m)<input id="qp_D" type="number" value="0.6"></label></div><button onclick="calcEndBearing()">Hitung</button><div class="result" id="res_qp"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Skin Friction</span><h3>Gesekan Selimut Tiang</h3></div><div class="card-body">
+<div class="formula">Q<sub>s</sub> = f<sub>s</sub> × perimeter × L</div>
+<p class="desc">Gesekan selimut dihitung dari satuan gesekan selimut dikalikan luas permukaan selimut tiang.</p>
+<div class="calc"><h4>Kalkulator Qs</h4><div class="inputs"><label>fs (kPa)<input id="qs_fs" type="number" value="60"></label><label>Diameter D (m)<input id="qs_D" type="number" value="0.6"></label><label>Panjang L (m)<input id="qs_L" type="number" value="20"></label></div><button onclick="calcSkinFriction()">Hitung</button><div class="result" id="res_qs"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Negative Skin</span><h3>Negative Skin Friction</h3></div><div class="card-body">
+<div class="formula">Q<sub>neg</sub> = f<sub>neg</sub> × perimeter × L<sub>neg</sub></div>
+<p class="desc">Negative skin friction terjadi jika tanah sekitar turun relatif terhadap tiang, sehingga menambah beban dragload pada tiang.</p>
+<div class="calc"><h4>Kalkulator Dragload</h4><div class="inputs"><label>fneg (kPa)<input id="neg_f" type="number" value="20"></label><label>Diameter D (m)<input id="neg_D" type="number" value="0.6"></label><label>Panjang zona negatif (m)<input id="neg_L" type="number" value="8"></label></div><button onclick="calcNegativeSkin()">Hitung</button><div class="result" id="res_neg"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="kelompok">
+<div class="section-title"><div class="badge">7</div><h2>Kelompok Tiang dan Pile Cap</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Group</span><h3>Efisiensi Kelompok Tiang</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<rect x="90" y="45" width="180" height="95" fill="#d9dde0" stroke="#345f7f" stroke-width="3"/>
+<g fill="#333"><circle cx="125" cy="75" r="10"/><circle cx="180" cy="75" r="10"/><circle cx="235" cy="75" r="10"/><circle cx="125" cy="110" r="10"/><circle cx="180" cy="110" r="10"/><circle cx="235" cy="110" r="10"/></g>
+<text x="118" y="160" font-size="13">pile group + pile cap</text>
+</svg></div>
+<div class="formula">Q<sub>group</sub> = η × n × Q<sub>single</sub></div>
+<p class="desc">Efisiensi kelompok memperhitungkan interaksi antar tiang. Pada spasi rapat, kapasitas kelompok tidak selalu sama dengan jumlah kapasitas tiang tunggal.</p>
+<div class="calc"><h4>Kalkulator Kapasitas Kelompok</h4><div class="inputs"><label>Jumlah tiang n<input id="grp_n" type="number" value="6"></label><label>Qallow tiang tunggal (kN)<input id="grp_Q" type="number" value="600"></label><label>Efisiensi η<input id="grp_eta" type="number" value="0.85" step="0.01"></label></div><button onclick="calcPileGroup()">Hitung</button><div class="result" id="res_grp"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Spacing</span><h3>Spasi Tiang Relatif</h3></div><div class="card-body">
+<div class="formula">Rasio spasi = s/D</div>
+<p class="desc">Spasi tiang sering dinyatakan relatif terhadap diameter tiang. Spasi terlalu kecil meningkatkan interaksi dan menyulitkan konstruksi.</p>
+<div class="calc"><h4>Kalkulator s/D</h4><div class="inputs"><label>Spasi s (m)<input id="sd_s" type="number" value="1.8"></label><label>Diameter D (m)<input id="sd_D" type="number" value="0.6"></label></div><button onclick="calcPileSpacing()">Hitung</button><div class="result" id="res_sd"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Pile Load</span><h3>Distribusi Beban Aksial Tiang akibat P dan M</h3></div><div class="card-body">
+<div class="formula">P<sub>i</sub> = P/n ± Mx<sub>i</sub>/Σx²</div>
+<p class="desc">Untuk kelompok tiang simetris satu arah, beban tiap tiang dapat diperkirakan dari beban aksial rata-rata ditambah efek momen.</p>
+<div class="calc"><h4>Kalkulator Beban Tiang Tepi</h4><div class="inputs"><label>P total (kN)<input id="pl_P" type="number" value="3000"></label><label>n tiang<input id="pl_n" type="number" value="6"></label><label>M (kNm)<input id="pl_M" type="number" value="600"></label><label>x tepi (m)<input id="pl_x" type="number" value="1.5"></label><label>Σx² (m²)<input id="pl_sumx2" type="number" value="9"></label></div><button onclick="calcPileEdgeLoad()">Hitung</button><div class="result" id="res_pl"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="lateral">
+<div class="section-title"><div class="badge">8</div><h2>Tekanan Tanah Lateral</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Rankine</span><h3>Koefisien Tekanan Tanah Aktif dan Pasif</h3></div><div class="card-body">
+<div class="formula">K<sub>a</sub> = tan²(45°−φ/2) ; K<sub>p</sub> = tan²(45°+φ/2)</div>
+<p class="desc">Koefisien aktif dan pasif Rankine digunakan untuk menghitung tekanan lateral tanah pada kondisi ideal.</p>
+<div class="calc"><h4>Kalkulator Ka dan Kp</h4><div class="inputs"><label>φ (°)<input id="rank_phi" type="number" value="30"></label></div><button onclick="calcRankine()">Hitung</button><div class="result" id="res_rank"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Active Pressure</span><h3>Gaya Aktif Tanah Segitiga</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<rect x="100" y="35" width="28" height="120" fill="#777" stroke="#333" stroke-width="3"/>
+<rect x="128" y="35" width="160" height="120" fill="#d8c4a8" opacity=".75" stroke="#65513c"/>
+<polygon points="130,45 130,155 255,155" fill="#c77a2b" opacity=".35" stroke="#c77a2b" stroke-width="3"/>
+<path d="M210 120 h-70" stroke="#b4443d" stroke-width="5" marker-end="url(#pa)"/>
+<text x="205" y="110" font-size="13">Pa</text>
+<defs><marker id="pa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b4443d"/></marker></defs>
+</svg></div>
+<div class="formula">P<sub>a</sub> = 0,5K<sub>a</sub>γH²</div>
+<p class="desc">Untuk tanah granular homogen tanpa surcharge, resultan tekanan aktif segitiga bekerja pada H/3 dari dasar.</p>
+<div class="calc"><h4>Kalkulator Pa Tanah</h4><div class="inputs"><label>Ka<input id="pa_Ka" type="number" value="0.333" step="0.001"></label><label>γ (kN/m³)<input id="pa_g" type="number" value="18"></label><label>H (m)<input id="pa_H" type="number" value="4"></label></div><button onclick="calcActiveForce()">Hitung</button><div class="result" id="res_pa"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Surcharge</span><h3>Tekanan Lateral akibat Surcharge Merata</h3></div><div class="card-body">
+<div class="formula">P<sub>q</sub> = K<sub>a</sub> q H</div>
+<p class="desc">Beban merata di belakang dinding menghasilkan tekanan lateral berbentuk persegi panjang.</p>
+<div class="calc"><h4>Kalkulator Pq</h4><div class="inputs"><label>Ka<input id="pq_Ka" type="number" value="0.333" step="0.001"></label><label>q surcharge (kPa)<input id="pq_q" type="number" value="10"></label><label>H (m)<input id="pq_H" type="number" value="4"></label></div><button onclick="calcSurchargePressure()">Hitung</button><div class="result" id="res_pq"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Water Pressure</span><h3>Tekanan Hidrostatis</h3></div><div class="card-body">
+<div class="formula">P<sub>w</sub> = 0,5γ<sub>w</sub>H<sub>w</sub>²</div>
+<p class="desc">Air di belakang dinding menghasilkan tekanan hidrostatis besar. Drainase belakang dinding sangat penting untuk mengurangi tekanan air.</p>
+<div class="calc"><h4>Kalkulator Tekanan Air</h4><div class="inputs"><label>γw (kN/m³)<input id="pw_gw" type="number" value="9.81"></label><label>Hw (m)<input id="pw_H" type="number" value="3"></label></div><button onclick="calcWaterPressure()">Hitung</button><div class="result" id="res_pw"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="dpt">
+<div class="section-title"><div class="badge">9</div><h2>Dinding Penahan Tanah</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Retaining Wall</span><h3>Tipe Dinding Penahan Tanah</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<rect x="75" y="40" width="35" height="110" fill="#777" stroke="#333" stroke-width="3"/>
+<polygon points="110,70 285,70 285,150 110,150" fill="#d8c4a8" stroke="#65513c" opacity=".75"/>
+<rect x="60" y="145" width="110" height="18" fill="#777" stroke="#333"/>
+<path d="M250 115 h-120" stroke="#b4443d" stroke-width="5" marker-end="url(#dpt)"/>
+<text x="105" y="25" font-size="13">cantilever retaining wall</text>
+<defs><marker id="dpt" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b4443d"/></marker></defs>
+</svg></div>
+<table><tr><th>Tipe</th><th>Karakter umum</th></tr><tr><td>Gravity wall</td><td>Mengandalkan berat sendiri</td></tr><tr><td>Cantilever wall</td><td>Stem dan base slab beton bertulang</td></tr><tr><td>Counterfort wall</td><td>Memakai pengaku untuk tinggi lebih besar</td></tr><tr><td>Sheet pile</td><td>Dinding lentur tertanam</td></tr><tr><td>Gabion</td><td>Bronjong batu, drainase baik</td></tr><tr><td>Reinforced earth</td><td>Tanah bertulang geosintetik/strip</td></tr></table>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Weight</span><h3>Berat Sendiri Dinding</h3></div><div class="card-body">
+<div class="formula">W = γ<sub>beton</sub> × A</div>
+<p class="desc">Dalam analisis 2D per meter panjang dinding, berat sendiri dihitung dari luas penampang dikalikan berat isi material.</p>
+<div class="calc"><h4>Kalkulator Berat Dinding per Meter</h4><div class="inputs"><label>Luas penampang A (m²/m)<input id="wall_A" type="number" value="2.4"></label><label>γ material (kN/m³)<input id="wall_g" type="number" value="24"></label></div><button onclick="calcWallWeight()">Hitung</button><div class="result" id="res_wallW"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Backfill</span><h3>Berat Tanah di Atas Heel</h3></div><div class="card-body">
+<div class="formula">W<sub>soil</sub> = γ × B<sub>heel</sub> × H</div>
+<p class="desc">Pada dinding kantilever, tanah di atas heel membantu stabilitas terhadap guling dan geser.</p>
+<div class="calc"><h4>Kalkulator Berat Tanah Heel</h4><div class="inputs"><label>γ tanah (kN/m³)<input id="heel_g" type="number" value="18"></label><label>Lebar heel (m)<input id="heel_B" type="number" value="1.5"></label><label>Tinggi tanah (m)<input id="heel_H" type="number" value="4"></label></div><button onclick="calcHeelSoil()">Hitung</button><div class="result" id="res_heel"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="stabilitas">
+<div class="section-title"><div class="badge">10</div><h2>Stabilitas Dinding Penahan Tanah</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Overturning</span><h3>Stabilitas Guling</h3></div><div class="card-body">
+<div class="formula">FS<sub>guling</sub> = ΣM<sub>penahan</sub> / ΣM<sub>pengguling</sub></div>
+<p class="desc">Momen penahan terutama berasal dari berat dinding dan tanah di atas heel, sedangkan momen pengguling berasal dari tekanan lateral tanah/air.</p>
+<div class="calc"><h4>Kalkulator FS Guling</h4><div class="inputs"><label>ΣM penahan (kNm/m)<input id="ot_Mr" type="number" value="420"></label><label>ΣM guling (kNm/m)<input id="ot_Mo" type="number" value="180"></label></div><button onclick="calcOverturning()">Hitung</button><div class="result" id="res_ot"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Sliding</span><h3>Stabilitas Geser</h3></div><div class="card-body">
+<div class="formula">FS<sub>geser</sub> = R<sub>geser</sub>/P<sub>horizontal</sub></div>
+<p class="desc">Tahanan geser dasar dapat berasal dari friksi dasar, kohesi/adhesi, key, atau tahanan pasif di depan dinding.</p>
+<div class="calc"><h4>Kalkulator FS Geser</h4><div class="inputs"><label>ΣV (kN/m)<input id="sl_V" type="number" value="320"></label><label>Koef. friksi μ<input id="sl_mu" type="number" value="0.5" step="0.01"></label><label>Pasif/adhesi tambahan (kN/m)<input id="sl_Radd" type="number" value="0"></label><label>H dorong (kN/m)<input id="sl_H" type="number" value="110"></label></div><button onclick="calcSliding()">Hitung</button><div class="result" id="res_sliding"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Bearing</span><h3>Tekanan Dasar Dinding</h3></div><div class="card-body">
+<div class="formula">q<sub>max/min</sub> = V/B × (1 ± 6e/B)</div>
+<p class="desc">Resultan gaya vertikal sebaiknya berada dalam inti tengah. qmax harus lebih kecil dari daya dukung izin tanah.</p>
+<div class="calc"><h4>Kalkulator Tekanan Dasar DPT</h4><div class="inputs"><label>V total (kN/m)<input id="base_V" type="number" value="320"></label><label>B base (m)<input id="base_B" type="number" value="2.5"></label><label>e (m)<input id="base_e" type="number" value="0.25"></label><label>qallow (kPa)<input id="base_qall" type="number" value="200"></label></div><button onclick="calcBasePressure()">Hitung</button><div class="result" id="res_base"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Resultant</span><h3>Letak Resultan dari Momen</h3></div><div class="card-body">
+<div class="formula">x̄ = (ΣM<sub>toe</sub>)/ΣV ; e = B/2 − x̄</div>
+<p class="desc">Letak resultan vertikal terhadap toe dapat ditentukan dari momen penahan dan beban vertikal total.</p>
+<div class="calc"><h4>Kalkulator Letak Resultan</h4><div class="inputs"><label>ΣM terhadap toe (kNm/m)<input id="res_M" type="number" value="420"></label><label>ΣV (kN/m)<input id="res_V" type="number" value="320"></label><label>B base (m)<input id="res_B" type="number" value="2.5"></label></div><button onclick="calcResultantLocation()">Hitung</button><div class="result" id="res_resultant"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="konstruksi">
+<div class="section-title"><div class="badge">11</div><h2>Aspek Konstruksi, Drainase, dan Monitoring</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Drainage</span><h3>Drainase Belakang Dinding</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<rect x="85" y="40" width="30" height="120" fill="#777" stroke="#333" stroke-width="3"/>
+<rect x="115" y="40" width="180" height="120" fill="#d8c4a8" opacity=".75"/>
+<rect x="125" y="50" width="25" height="100" fill="#9e8c74" stroke="#65513c"/>
+<circle cx="105" cy="130" r="6" fill="#2f74b5"/><path d="M105 130 C135 150,175 145,210 155" fill="none" stroke="#2f74b5" stroke-width="4"/>
+<text x="155" y="30" font-size="13">filter + weep hole + drain</text>
+</svg></div>
+<p class="desc">Drainase belakang dinding mengurangi tekanan air pori dan tekanan hidrostatis. Tanpa drainase, gaya lateral dapat meningkat sangat besar.</p>
+<table><tr><th>Komponen</th><th>Fungsi</th></tr><tr><td>Filter granular/geotekstil</td><td>Mencegah butiran tanah masuk ke drain</td></tr><tr><td>Weep hole</td><td>Mengeluarkan air dari belakang dinding</td></tr><tr><td>Pipa perforasi</td><td>Mengalirkan air longitudinal</td></tr><tr><td>Outlet</td><td>Membuang air ke saluran aman</td></tr></table>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Dewatering</span><h3>Estimasi Debit Dewatering Sederhana</h3></div><div class="card-body">
+<div class="formula">Q = k i A</div>
+<p class="desc">Berdasarkan hukum Darcy, debit rembesan diperkirakan dari permeabilitas, gradien hidraulik, dan luas aliran.</p>
+<div class="calc"><h4>Kalkulator Darcy</h4><div class="inputs"><label>k (m/s)<input id="darcy_k" type="number" value="0.00001" step="0.000001"></label><label>i gradien<input id="darcy_i" type="number" value="0.5" step="0.01"></label><label>A aliran (m²)<input id="darcy_A" type="number" value="20"></label></div><button onclick="calcDarcy()">Hitung</button><div class="result" id="res_darcy"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Monitoring</span><h3>Monitoring Geoteknik</h3></div><div class="card-body">
+<table><tr><th>Instrumen</th><th>Fungsi</th></tr><tr><td>Settlement plate</td><td>Memantau penurunan timbunan/pondasi</td></tr><tr><td>Inclinometer</td><td>Memantau gerakan lateral tanah/dinding</td></tr><tr><td>Piezometer</td><td>Memantau tekanan air pori</td></tr><tr><td>Load cell</td><td>Memantau gaya angkur/strut</td></tr><tr><td>Crack meter</td><td>Memantau retak struktur sekitar</td></tr></table>
+<div class="calc"><h4>Kalkulator Laju Penurunan</h4><div class="inputs"><label>Settlement awal (mm)<input id="rate_s1" type="number" value="20"></label><label>Settlement akhir (mm)<input id="rate_s2" type="number" value="35"></label><label>Selang waktu (hari)<input id="rate_t" type="number" value="30"></label></div><button onclick="calcSettlementRate()">Hitung</button><div class="result" id="res_rate"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="ringkasan">
+<div class="section-title"><div class="badge">Σ</div><h2>Ringkasan Rumus Dasar Rekayasa Pondasi</h2></div>
+<div class="summary"><table>
+<tr><th>No.</th><th>Kelompok</th><th>Rumus</th><th>Kegunaan</th></tr>
+<tr><td>1</td><td>Tegangan efektif</td><td>σ′v = σv − u</td><td>Dasar kuat geser efektif</td></tr>
+<tr><td>2</td><td>Berat isi</td><td>γ = W/V</td><td>Tegangan tanah dan beban</td></tr>
+<tr><td>3</td><td>Kuat geser</td><td>τ = c′ + σ′tanφ′</td><td>Mohr-Coulomb</td></tr>
+<tr><td>4</td><td>Berat isi terendam</td><td>γ′ = γsat − γw</td><td>Tanah di bawah GWL</td></tr>
+<tr><td>5</td><td>Daya dukung</td><td>qult=cNc+qNq+0,5γBNγ</td><td>Terzaghi pondasi lajur</td></tr>
+<tr><td>6</td><td>Tekanan kontak</td><td>q=P/A</td><td>Kontak pondasi-tanah</td></tr>
+<tr><td>7</td><td>Luas pondasi</td><td>Areq=P/qallow</td><td>Estimasi ukuran awal</td></tr>
+<tr><td>8</td><td>Eksentrisitas</td><td>e=M/P</td><td>Letak resultan beban</td></tr>
+<tr><td>9</td><td>Tekanan eksentris</td><td>qmax/min=P/A(1±6e/B)</td><td>Distribusi tekanan dasar</td></tr>
+<tr><td>10</td><td>Settlement elastis</td><td>s≈qB(1−ν²)Is/Es</td><td>Penurunan segera</td></tr>
+<tr><td>11</td><td>Konsolidasi</td><td>Sc=CcH/(1+e0)log[(σ′0+Δσ)/σ′0]</td><td>Penurunan lempung NC</td></tr>
+<tr><td>12</td><td>Angular distortion</td><td>β=Δs/L</td><td>Differential settlement</td></tr>
+<tr><td>13</td><td>Kapasitas tiang</td><td>Qult=Qp+Qs</td><td>Pondasi tiang tunggal</td></tr>
+<tr><td>14</td><td>End bearing</td><td>Qp=qpAp</td><td>Tahanan ujung tiang</td></tr>
+<tr><td>15</td><td>Skin friction</td><td>Qs=fs perimeter L</td><td>Gesekan selimut</td></tr>
+<tr><td>16</td><td>Kelompok tiang</td><td>Qgroup=ηnQsingle</td><td>Kapasitas kelompok</td></tr>
+<tr><td>17</td><td>Rankine</td><td>Ka=tan²(45−φ/2), Kp=tan²(45+φ/2)</td><td>Tekanan lateral</td></tr>
+<tr><td>18</td><td>Tekanan aktif</td><td>Pa=0,5KaγH²</td><td>Gaya tanah aktif</td></tr>
+<tr><td>19</td><td>Surcharge</td><td>Pq=KaqH</td><td>Gaya lateral surcharge</td></tr>
+<tr><td>20</td><td>Air</td><td>Pw=0,5γwHw²</td><td>Tekanan hidrostatis</td></tr>
+<tr><td>21</td><td>Guling</td><td>FS=ΣMr/ΣMo</td><td>Stabilitas guling DPT</td></tr>
+<tr><td>22</td><td>Geser</td><td>FS=R/H</td><td>Stabilitas geser DPT</td></tr>
+<tr><td>23</td><td>Darcy</td><td>Q=kiA</td><td>Rembesan/dewatering</td></tr>
+</table></div>
+</section>
+
+<footer><strong>Catatan:</strong> halaman ini disusun sebagai media belajar dasar. Untuk desain pondasi dan dinding penahan tanah sebenarnya, lakukan investigasi tanah memadai, gunakan parameter desain yang tervalidasi, cek kondisi jangka pendek dan jangka panjang, pertimbangkan muka air tanah, gempa, konstruktabilitas, serta monitoring lapangan.</footer>
+</main>
+
+<script>
+function e(id){return document.getElementById(id)}
+function v(id){return parseFloat(e(id).value)}
+function put(id,html){e(id).innerHTML=html}
+function fmt(x,n=3){return Number.isFinite(x)?x.toLocaleString('id-ID',{maximumFractionDigits:n}):'Input tidak valid'}
+function rad(d){return d*Math.PI/180}
+function okText(ok){return `<b style="color:${ok?'#2f7462':'#b4443d'}">${ok?'MEMENUHI':'TIDAK MEMENUHI'}</b>`}
+
+function calcSPT(){
+  let N=v('spt_N'), type=e('spt_type').value, txt='';
+  if(type==='sand'){txt=N<4?'sangat lepas':N<10?'lepas':N<30?'sedang':N<50?'padat':'sangat padat'}
+  else{txt=N<2?'sangat lunak':N<4?'lunak':N<8?'sedang':N<15?'kaku':N<30?'sangat kaku':'keras'}
+  put('res_spt',`<b>Interpretasi pendekatan: ${txt}</b><br>Korelasi SPT harus dikoreksi dan divalidasi dengan data lain.`);
+}
+function calcEffectiveStress(){let s=v('eff_sig')-v('eff_u');put('res_effstress',`<b>σ'v = ${fmt(s,2)} kPa</b>`)}
+function calcGamma(){let g=v('gamma_W')/v('gamma_V');put('res_gamma',`<b>γ = ${fmt(g,3)} kN/m³</b>`)}
+function calcShearStrength(){let tau=v('mc_c')+v('mc_sig')*Math.tan(rad(v('mc_phi')));put('res_mc',`<b>τ = ${fmt(tau,3)} kPa</b>`)}
+function calcSubmerged(){let gp=v('sub_gsat')-v('sub_gw');put('res_sub',`<b>γ' = ${fmt(gp,3)} kN/m³</b>`)}
+function calcTerzaghi(){let qu=v('ter_c')*v('ter_Nc')+v('ter_q')*v('ter_Nq')+0.5*v('ter_g')*v('ter_B')*v('ter_Ng');put('res_ter',`<b>qult = ${fmt(qu,2)} kPa</b><br><b>qallow ≈ ${fmt(qu/v('ter_FS'),2)} kPa</b> dengan FS=${fmt(v('ter_FS'),2)}.`)}
+function calcContactPressure(){let q=v('contact_P')/(v('contact_B')*v('contact_L'));put('res_contact',`<b>q = ${fmt(q,3)} kPa</b>`)}
+function calcFootingArea(){let A=v('area_P')/v('area_q'), side=Math.sqrt(A);put('res_area',`<b>Areq = ${fmt(A,3)} m²</b><br>Jika persegi, B ≈ ${fmt(side,3)} m.`)}
+function calcNetBearing(){let qn=v('net_gross')-v('net_gamma')*v('net_Df');put('res_net',`<b>qnet = ${fmt(qn,3)} kPa</b>`)}
+function calcEccentricity(){let ecc=v('ecc_M')/v('ecc_P'), lim=v('ecc_B')/6, ok=ecc<=lim;put('res_ecc',`<b>e = ${fmt(ecc,4)} m</b><br>B/6 = ${fmt(lim,4)} m → ${okText(ok)} untuk middle third.`)}
+function calcQecc(){let P=v('qem_P'),B=v('qem_B'),L=v('qem_L'),ecc=v('qem_e'),qavg=P/(B*L),fac=6*ecc/B,qmax=qavg*(1+fac),qmin=qavg*(1-fac);put('res_qecc',`<b>qavg = ${fmt(qavg,2)} kPa</b><br><b>qmax = ${fmt(qmax,2)} kPa</b><br><b>qmin = ${fmt(qmin,2)} kPa</b>${qmin<0?'<br><span style="color:#b4443d;font-weight:800">Ada zona tarik; rumus linear penuh tidak lagi sesuai.</span>':''}`)}
+function calcMiddleThird(){let ok=v('mt_e')<=v('mt_B')/6;put('res_mt',`e = ${fmt(v('mt_e'),4)} m; B/6 = ${fmt(v('mt_B')/6,4)} m → ${okText(ok)}.`)}
+function calcElasticSettlement(){let s=v('set_q')*v('set_B')*(1-Math.pow(v('set_nu'),2))*v('set_Is')/v('set_Es');put('res_set',`<b>s ≈ ${fmt(s,5)} m</b><br>= ${fmt(s*1000,2)} mm.`)}
+function calcConsolidation(){let Sc=v('con_Cc')*v('con_H')/(1+v('con_e0'))*Math.log10((v('con_sig0')+v('con_dsig'))/v('con_sig0'));put('res_con',`<b>Sc ≈ ${fmt(Sc,5)} m</b><br>= ${fmt(Sc*1000,2)} mm.`)}
+function calcAngularDistortion(){let ds=Math.abs(v('ang_s2')-v('ang_s1')), beta=ds/(v('ang_L')*1000);put('res_ang',`<b>Δs = ${fmt(ds,2)} mm</b><br><b>β = ${fmt(beta,6)}</b><br>≈ 1/${fmt(1/beta,0)}.`)}
+function calcPileCapacity(){let Qult=v('pile_Qp')+v('pile_Qs');put('res_pile',`<b>Qult = ${fmt(Qult,2)} kN</b><br><b>Qallow ≈ ${fmt(Qult/v('pile_FS'),2)} kN</b>`)}
+function calcEndBearing(){let A=Math.PI*Math.pow(v('qp_D'),2)/4,Q=v('qp_q')*A;put('res_qp',`<b>Ap = ${fmt(A,4)} m²</b><br><b>Qp = ${fmt(Q,2)} kN</b>`)}
+function calcSkinFriction(){let per=Math.PI*v('qs_D'),Q=v('qs_fs')*per*v('qs_L');put('res_qs',`<b>Perimeter = ${fmt(per,3)} m</b><br><b>Qs = ${fmt(Q,2)} kN</b>`)}
+function calcNegativeSkin(){let Q=v('neg_f')*Math.PI*v('neg_D')*v('neg_L');put('res_neg',`<b>Dragload Qneg ≈ ${fmt(Q,2)} kN</b>`)}
+function calcPileGroup(){let Q=v('grp_eta')*v('grp_n')*v('grp_Q');put('res_grp',`<b>Qgroup allow ≈ ${fmt(Q,2)} kN</b>`)}
+function calcPileSpacing(){let r=v('sd_s')/v('sd_D');let note=r<2.5?'rapat, interaksi tinggi/perlu evaluasi':'relatif memadai sebagai pendekatan awal';put('res_sd',`<b>s/D = ${fmt(r,3)}</b><br>${note}.`)}
+function calcPileEdgeLoad(){let avg=v('pl_P')/v('pl_n'), add=v('pl_M')*v('pl_x')/v('pl_sumx2'), pmax=avg+add,pmin=avg-add;put('res_pl',`<b>P rata-rata = ${fmt(avg,2)} kN</b><br><b>P tepi maksimum ≈ ${fmt(pmax,2)} kN</b><br><b>P tepi minimum ≈ ${fmt(pmin,2)} kN</b>`)}
+function calcRankine(){let phi=v('rank_phi'),Ka=Math.pow(Math.tan(rad(45-phi/2)),2),Kp=Math.pow(Math.tan(rad(45+phi/2)),2);put('res_rank',`<b>Ka = ${fmt(Ka,4)}</b><br><b>Kp = ${fmt(Kp,4)}</b>`);e('pa_Ka').value=Ka.toFixed(4);e('pq_Ka').value=Ka.toFixed(4)}
+function calcActiveForce(){let P=0.5*v('pa_Ka')*v('pa_g')*Math.pow(v('pa_H'),2);put('res_pa',`<b>Pa = ${fmt(P,2)} kN/m</b><br>Titik tangkap ≈ H/3 = ${fmt(v('pa_H')/3,2)} m dari dasar.`)}
+function calcSurchargePressure(){let P=v('pq_Ka')*v('pq_q')*v('pq_H');put('res_pq',`<b>Pq = ${fmt(P,2)} kN/m</b><br>Titik tangkap ≈ H/2 = ${fmt(v('pq_H')/2,2)} m dari dasar.`)}
+function calcWaterPressure(){let P=0.5*v('pw_gw')*Math.pow(v('pw_H'),2);put('res_pw',`<b>Pw = ${fmt(P,2)} kN/m</b><br>Titik tangkap ≈ Hw/3 = ${fmt(v('pw_H')/3,2)} m dari dasar.`)}
+function calcWallWeight(){let W=v('wall_A')*v('wall_g');put('res_wallW',`<b>W = ${fmt(W,2)} kN/m</b>`)}
+function calcHeelSoil(){let W=v('heel_g')*v('heel_B')*v('heel_H');put('res_heel',`<b>Wsoil heel = ${fmt(W,2)} kN/m</b>`)}
+function calcOverturning(){let FS=v('ot_Mr')/v('ot_Mo');put('res_ot',`<b>FS guling = ${fmt(FS,3)}</b>`)}
+function calcSliding(){let R=v('sl_V')*v('sl_mu')+v('sl_Radd'),FS=R/v('sl_H');put('res_sliding',`<b>R geser = ${fmt(R,2)} kN/m</b><br><b>FS geser = ${fmt(FS,3)}</b>`)}
+function calcBasePressure(){let V=v('base_V'),B=v('base_B'),ecc=v('base_e'),qavg=V/B,fac=6*ecc/B,qmax=qavg*(1+fac),qmin=qavg*(1-fac),ok=qmax<=v('base_qall')&&qmin>=0;put('res_base',`<b>qmax = ${fmt(qmax,2)} kPa</b><br><b>qmin = ${fmt(qmin,2)} kPa</b><br>qallow = ${fmt(v('base_qall'),2)} kPa → ${okText(ok)}`)}
+function calcResultantLocation(){let x=v('res_M')/v('res_V'),ecc=v('res_B')/2-x;put('res_resultant',`<b>x̄ dari toe = ${fmt(x,3)} m</b><br><b>e dari tengah base = ${fmt(ecc,3)} m</b>`)}
+function calcDarcy(){let Q=v('darcy_k')*v('darcy_i')*v('darcy_A');put('res_darcy',`<b>Q = ${fmt(Q,8)} m³/s</b><br>= ${fmt(Q*1000,5)} L/s.`)}
+function calcSettlementRate(){let r=(v('rate_s2')-v('rate_s1'))/v('rate_t');put('res_rate',`<b>Laju penurunan = ${fmt(r,3)} mm/hari</b><br>= ${fmt(r*30,2)} mm/bulan.`)}
+
+window.addEventListener('load',()=>{[
+calcSPT,calcEffectiveStress,calcGamma,calcShearStrength,calcSubmerged,calcTerzaghi,calcContactPressure,calcFootingArea,calcNetBearing,calcEccentricity,calcQecc,calcMiddleThird,calcElasticSettlement,calcConsolidation,calcAngularDistortion,calcPileCapacity,calcEndBearing,calcSkinFriction,calcNegativeSkin,calcPileGroup,calcPileSpacing,calcPileEdgeLoad,calcRankine,calcActiveForce,calcSurchargePressure,calcWaterPressure,calcWallWeight,calcHeelSoil,calcOverturning,calcSliding,calcBasePressure,calcResultantLocation,calcDarcy,calcSettlementRate
+].forEach(fn=>{try{fn()}catch(err){}})})
+</script>
+</body>
+</html>

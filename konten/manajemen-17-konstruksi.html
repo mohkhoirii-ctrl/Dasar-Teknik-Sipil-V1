@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dasar Manajemen Konstruksi Interaktif</title>
+<style>
+:root{
+  --bg:#f6f7f4;--card:#fff;--ink:#21313d;--muted:#637281;--line:#dce2dc;
+  --accent:#285f72;--accent2:#d2822d;--accent3:#2f7a5a;--soft:#eaf4f6;--soft2:#fff3e6;
+  --danger:#b4443d;--warn:#d09a25;--ok:#2f7a5a;--shadow:0 10px 25px rgba(25,48,55,.1);--radius:18px
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 7% 3%,rgba(40,95,114,.15),transparent 31%),radial-gradient(circle at 94% 2%,rgba(210,130,45,.16),transparent 30%),var(--bg);color:var(--ink);line-height:1.55}
+header{padding:46px 24px 34px;color:white;background:linear-gradient(135deg,#15313b,#285f72 52%,#2f7a5a);position:relative;overflow:hidden}
+header:before{content:"";position:absolute;right:-140px;top:-190px;width:480px;height:480px;border-radius:50%;border:60px solid rgba(255,255,255,.1)}
+header:after{content:"";position:absolute;left:-80px;bottom:-130px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero{max-width:1220px;margin:auto;position:relative;z-index:2}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:13px;font-weight:800;opacity:.9}
+h1{margin:10px 0 14px;font-size:clamp(30px,5vw,54px);line-height:1.05}
+.subtitle{font-size:18px;max-width:980px;opacity:.95}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:9px 13px;border-radius:999px;font-size:14px;font-weight:700}
+main{max-width:1220px;margin:0 auto;padding:28px 18px 60px}
+nav{margin-top:-26px;position:relative;z-index:5}
+.navbox{background:var(--card);box-shadow:var(--shadow);border-radius:var(--radius);padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;border:1px solid rgba(0,0,0,.05)}
+.navbox a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:12px;background:var(--soft);font-weight:750;font-size:14px}
+.navbox a:hover{background:#d9edf1}
+section{margin-top:28px}
+.section-title{display:flex;align-items:center;gap:12px;margin:34px 0 15px}
+.badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:white;font-weight:900;box-shadow:0 5px 12px rgba(40,95,114,.28);flex:0 0 auto}
+h2{margin:0;font-size:clamp(23px,3vw,34px)}
+.intro-card,.concept-card{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.concept-map{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto;padding:18px;background:#152a31;color:#eef8f6;border-radius:14px;font-size:14px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--radius);border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);overflow:hidden}
+.card-head{padding:18px 18px 12px;background:linear-gradient(135deg,#fff,#edf7f6);border-bottom:1px solid var(--line)}
+.card-head h3{margin:0 0 6px;font-size:21px}
+.tag{display:inline-block;font-size:12px;color:#fff;background:var(--accent2);border-radius:999px;padding:4px 9px;font-weight:800}
+.card-body{padding:16px 18px 18px}
+.formula{text-align:center;font-size:22px;font-weight:900;color:#174b55;background:var(--soft);border:1px solid #cbe1e3;padding:14px 8px;border-radius:12px;margin:8px 0 15px;overflow:auto}
+.desc{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid #dce2dc;padding:8px;text-align:left;vertical-align:top}
+th{background:#eaf4f6;color:#174b55}
+.sketch{background:#fbfdfc;border:1px dashed #c9d3ce;border-radius:14px;padding:10px;margin:12px 0 14px;min-height:145px;display:grid;place-items:center}
+svg{max-width:100%;height:auto}
+.calc{margin-top:14px;padding:14px;border-radius:14px;background:#eef7f8;border:1px solid #c9dfe1}
+.calc h4{margin:0 0 10px;color:#174b55;font-size:16px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#3a5660}
+input,select,textarea{padding:9px 10px;border:1px solid #bfd4d8;border-radius:10px;font-size:14px;background:white;color:var(--ink);width:100%}
+button{margin-top:10px;width:100%;border:none;padding:11px 14px;border-radius:12px;font-weight:900;color:white;background:linear-gradient(135deg,var(--accent),#174b55);cursor:pointer;font-size:14px}
+button:hover{filter:brightness(.95)}
+.result{margin-top:10px;background:#fff;border:1px solid #c9dfe1;border-radius:12px;padding:10px;min-height:42px;font-size:14px;color:#174b55}
+.note{font-size:13px;color:#6b552e;background:#fff7e7;border:1px solid #ead8b7;border-radius:12px;padding:10px;margin-top:10px}
+.summary{overflow:auto;background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06)}
+.diagram-wrap{background:white;border:1px solid #d9e0e6;border-radius:16px;padding:12px;box-shadow:0 5px 14px rgba(0,0,0,.05);margin-top:12px;overflow:auto}
+.diagram-wrap svg{min-width:720px}
+.status-ok{color:var(--ok);font-weight:800}.status-warn{color:var(--warn);font-weight:800}.status-bad{color:var(--danger);font-weight:800}
+footer{padding:28px 18px 45px;color:var(--muted);text-align:center;font-size:14px}
+@media(max-width:520px){main{padding:22px 12px 50px}.grid{grid-template-columns:1fr}.concept-map{font-size:12px}header{padding:34px 18px 30px}.formula{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+  <div class="eyebrow">Teknik Sipil • Media Pembelajaran Interaktif</div>
+  <h1>Dasar-Dasar Manajemen Konstruksi</h1>
+  <p class="subtitle">Media interaktif untuk memahami struktur proyek, organisasi, WBS, penjadwalan, kurva-S, pelaporan progres, biaya, kontrak, perubahan pekerjaan, klaim, mutu, K3, risiko, dan pengendalian proyek konstruksi.</p>
+  <div class="toolbar"><span class="chip">Struktur Proyek</span><span class="chip">WBS & Schedule</span><span class="chip">Laporan & Kontrak</span><span class="chip">Kalkulator Interaktif</span></div>
+</div>
+</header>
+
+<main>
+<nav><div class="navbox">
+<a href="#konsep">Peta Konsep</a><a href="#struktur">1. Struktur Proyek</a><a href="#wbs">2. WBS</a><a href="#penjadwalan">3. Penjadwalan</a><a href="#cpm">4. CPM</a><a href="#progress">5. Progress</a><a href="#kurvas">6. Kurva-S</a><a href="#biaya">7. Biaya</a><a href="#kontrak">8. Kontrak</a><a href="#laporan">9. Pelaporan</a><a href="#mutu">10. Mutu K3 Risiko</a><a href="#ringkasan">Ringkasan</a>
+</div></nav>
+
+<section id="intro">
+<div class="intro-card">
+<h2>Pengantar Manajemen Konstruksi</h2>
+<p>Manajemen konstruksi adalah proses merencanakan, mengorganisasi, mengarahkan, mengendalikan, dan mengevaluasi seluruh sumber daya proyek agar tujuan mutu, biaya, waktu, keselamatan, dan lingkup pekerjaan dapat tercapai. Dalam proyek konstruksi, keberhasilan tidak hanya ditentukan oleh desain teknis, tetapi juga oleh kemampuan mengelola kontrak, jadwal, biaya, tenaga kerja, material, alat, risiko, mutu, komunikasi, dan perubahan pekerjaan.</p>
+<p>Bagi mahasiswa teknik sipil, pemahaman dasar manajemen konstruksi penting karena setiap pekerjaan lapangan selalu melibatkan hubungan antara pemilik proyek, konsultan perencana, konsultan pengawas/manajemen konstruksi, kontraktor, subkontraktor, pemasok, pengguna, regulator, dan masyarakat sekitar. Materi ini menjadi dasar untuk memahami bagaimana proyek disusun, dijadwalkan, dilaporkan, dikendalikan, dan diserahterimakan.</p>
+</div>
+</section>
+
+<section id="konsep">
+<div class="section-title"><div class="badge">0</div><h2>Peta Konsep Manajemen Konstruksi</h2></div>
+<div class="concept-card"><div class="concept-map">DASAR-DASAR MANAJEMEN KONSTRUKSI
+│
+├── 1. Struktur Proyek
+│   ├── Pemilik proyek / owner
+│   ├── Konsultan perencana
+│   ├── Konsultan pengawas / MK
+│   ├── Kontraktor utama
+│   ├── Subkontraktor
+│   ├── Pemasok
+│   └── Pengguna dan stakeholder
+│
+├── 2. Organisasi dan Tanggung Jawab
+│   ├── Struktur organisasi proyek
+│   ├── RACI matrix
+│   ├── Alur koordinasi
+│   └── Komunikasi proyek
+│
+├── 3. WBS / Work Breakdown Structure
+│   ├── Paket pekerjaan
+│   ├── Aktivitas
+│   ├── Volume
+│   ├── Bobot
+│   └── Deliverable
+│
+├── 4. Penjadwalan Proyek
+│   ├── Bar chart
+│   ├── Network planning
+│   ├── CPM
+│   ├── Milestone
+│   └── Baseline schedule
+│
+├── 5. Pengendalian Waktu dan Progress
+│   ├── Progress rencana
+│   ├── Progress aktual
+│   ├── Deviasi
+│   ├── Kurva-S
+│   └── Evaluasi keterlambatan
+│
+├── 6. Pengendalian Biaya
+│   ├── RAB
+│   ├── Cash flow
+│   ├── Earned value
+│   ├── Cost variance
+│   └── Estimate at completion
+│
+├── 7. Administrasi Kontrak
+│   ├── Jenis kontrak
+│   ├── Addendum
+│   ├── Variation order
+│   ├── Klaim
+│   ├── Denda
+│   └── Serah terima
+│
+├── 8. Pelaporan Proyek
+│   ├── Laporan harian
+│   ├── Laporan mingguan
+│   ├── Laporan bulanan
+│   ├── Foto dokumentasi
+│   ├── Notulen rapat
+│   └── Dashboard proyek
+│
+└── 9. Mutu, K3, Risiko, dan Lingkungan
+    ├── Quality control
+    ├── Inspection test plan
+    ├── HSE / K3
+    ├── Risk register
+    ├── Mitigasi
+    └── Pengelolaan dampak lingkungan</div></div>
+</section>
+
+<section id="struktur">
+<div class="section-title"><div class="badge">1</div><h2>Struktur Proyek dan Organisasi</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Stakeholder</span><h3>Struktur Hubungan Proyek</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<rect x="135" y="15" width="90" height="34" rx="8" fill="#285f72"/><text x="158" y="37" fill="#fff" font-size="13">Owner</text>
+<rect x="35" y="80" width="95" height="34" rx="8" fill="#d2822d"/><text x="53" y="102" fill="#fff" font-size="13">Perencana</text>
+<rect x="135" y="80" width="90" height="34" rx="8" fill="#2f7a5a"/><text x="151" y="102" fill="#fff" font-size="13">MK/Pengawas</text>
+<rect x="235" y="80" width="95" height="34" rx="8" fill="#b4443d"/><text x="252" y="102" fill="#fff" font-size="13">Kontraktor</text>
+<rect x="235" y="130" width="95" height="28" rx="8" fill="#637281"/><text x="250" y="149" fill="#fff" font-size="12">Subkon/Pemasok</text>
+<line x1="180" y1="49" x2="82" y2="80" stroke="#777" stroke-width="2"/><line x1="180" y1="49" x2="180" y2="80" stroke="#777" stroke-width="2"/><line x1="180" y1="49" x2="282" y2="80" stroke="#777" stroke-width="2"/><line x1="282" y1="114" x2="282" y2="130" stroke="#777" stroke-width="2"/>
+</svg></div>
+<p class="desc">Struktur proyek menunjukkan hubungan kerja dan tanggung jawab antar pihak. Setiap proyek dapat memiliki pola yang berbeda tergantung metode pengadaan, jenis kontrak, dan kompleksitas pekerjaan.</p>
+<table><tr><th>Pihak</th><th>Peran utama</th></tr><tr><td>Owner</td><td>Menetapkan kebutuhan, pembiayaan, dan keputusan utama</td></tr><tr><td>Perencana</td><td>Menyusun desain, gambar, spesifikasi, dan dokumen teknis</td></tr><tr><td>MK/Pengawas</td><td>Mengendalikan mutu, waktu, biaya, dan administrasi lapangan</td></tr><tr><td>Kontraktor</td><td>Melaksanakan pekerjaan sesuai kontrak</td></tr><tr><td>Subkon/Pemasok</td><td>Mendukung pekerjaan spesialis dan material</td></tr></table>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">RACI</span><h3>Matriks Tanggung Jawab</h3></div><div class="card-body">
+<div class="formula">RACI = Responsible, Accountable, Consulted, Informed</div>
+<p class="desc">RACI membantu menjelaskan siapa pelaksana, penanggung jawab akhir, pihak yang dikonsultasikan, dan pihak yang perlu diberi informasi untuk setiap aktivitas proyek.</p>
+<div class="calc"><h4>Kalkulator Beban Koordinasi Sederhana</h4><div class="inputs"><label>Jumlah aktivitas<input id="raci_act" type="number" value="25"></label><label>Rata-rata pihak/aktivitas<input id="raci_party" type="number" value="4"></label></div><button onclick="calcRACI()">Hitung</button><div class="result" id="res_raci"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="wbs">
+<div class="section-title"><div class="badge">2</div><h2>WBS dan Bobot Pekerjaan</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">WBS</span><h3>Work Breakdown Structure</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<rect x="130" y="10" width="100" height="30" rx="8" fill="#285f72"/><text x="151" y="30" fill="#fff" font-size="12">Proyek</text>
+<rect x="35" y="70" width="85" height="30" rx="8" fill="#2f7a5a"/><text x="52" y="90" fill="#fff" font-size="12">Struktur</text>
+<rect x="137" y="70" width="85" height="30" rx="8" fill="#2f7a5a"/><text x="151" y="90" fill="#fff" font-size="12">Arsitektur</text>
+<rect x="240" y="70" width="85" height="30" rx="8" fill="#2f7a5a"/><text x="258" y="90" fill="#fff" font-size="12">MEP</text>
+<rect x="35" y="125" width="85" height="28" rx="8" fill="#d2822d"/><text x="53" y="144" fill="#fff" font-size="11">Fondasi</text>
+<rect x="137" y="125" width="85" height="28" rx="8" fill="#d2822d"/><text x="151" y="144" fill="#fff" font-size="11">Dinding</text>
+<rect x="240" y="125" width="85" height="28" rx="8" fill="#d2822d"/><text x="257" y="144" fill="#fff" font-size="11">Listrik</text>
+<line x1="180" y1="40" x2="78" y2="70" stroke="#777"/><line x1="180" y1="40" x2="180" y2="70" stroke="#777"/><line x1="180" y1="40" x2="282" y2="70" stroke="#777"/><line x1="78" y1="100" x2="78" y2="125" stroke="#777"/><line x1="180" y1="100" x2="180" y2="125" stroke="#777"/><line x1="282" y1="100" x2="282" y2="125" stroke="#777"/>
+</svg></div>
+<div class="formula">WBS = pemecahan proyek menjadi paket pekerjaan terkendali</div>
+<p class="desc">WBS membantu menyusun lingkup pekerjaan, jadwal, biaya, bobot progres, paket pengadaan, dan tanggung jawab pelaksanaan.</p>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Bobot</span><h3>Bobot Pekerjaan</h3></div><div class="card-body">
+<div class="formula">Bobot (%) = Nilai item / Nilai total × 100%</div>
+<p class="desc">Bobot pekerjaan digunakan untuk menghitung progres rencana dan aktual, terutama pada kurva-S dan laporan mingguan/bulanan.</p>
+<div class="calc"><h4>Kalkulator Bobot Item</h4><div class="inputs"><label>Nilai item (Rp juta)<input id="wbs_item" type="number" value="750"></label><label>Nilai total proyek (Rp juta)<input id="wbs_total" type="number" value="10000"></label></div><button onclick="calcWeight()">Hitung</button><div class="result" id="res_weight"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Progress</span><h3>Progress Berbobot</h3></div><div class="card-body">
+<div class="formula">Progress item (%) = Bobot × % penyelesaian item</div>
+<p class="desc">Jika item memiliki bobot 10% dan penyelesaiannya 50%, maka kontribusi progres proyek adalah 5%.</p>
+<div class="calc"><h4>Kalkulator Progress Berbobot</h4><div class="inputs"><label>Bobot item (%)<input id="prog_weight" type="number" value="7.5"></label><label>Penyelesaian item (%)<input id="prog_done" type="number" value="60"></label></div><button onclick="calcWeightedProgress()">Hitung</button><div class="result" id="res_wprog"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="penjadwalan">
+<div class="section-title"><div class="badge">3</div><h2>Penjadwalan Proyek</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Schedule</span><h3>Durasi Aktivitas</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 150"><line x1="55" y1="110" x2="310" y2="110" stroke="#777"/><rect x="75" y="55" width="70" height="25" rx="5" fill="#285f72"/><rect x="145" y="55" width="100" height="25" rx="5" fill="#d2822d"/><rect x="245" y="55" width="50" height="25" rx="5" fill="#2f7a5a"/><text x="84" y="72" fill="#fff" font-size="12">A</text><text x="188" y="72" fill="#fff" font-size="12">B</text><text x="267" y="72" fill="#fff" font-size="12">C</text><text x="115" y="133" font-size="13">bar chart / gantt chart</text></svg></div>
+<div class="formula">Durasi = Volume / Produktivitas</div>
+<p class="desc">Durasi pekerjaan dapat diperkirakan dari volume pekerjaan dibagi produktivitas harian. Produktivitas dipengaruhi tenaga kerja, alat, metode kerja, cuaca, material, dan akses lapangan.</p>
+<div class="calc"><h4>Kalkulator Durasi</h4><div class="inputs"><label>Volume pekerjaan<input id="dur_vol" type="number" value="1000"></label><label>Produktivitas per hari<input id="dur_prod" type="number" value="80"></label></div><button onclick="calcDuration()">Hitung</button><div class="result" id="res_duration"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Resource</span><h3>Kebutuhan Tenaga/Alat</h3></div><div class="card-body">
+<div class="formula">Jumlah resource = Volume / (Durasi × Produktivitas/unit)</div>
+<p class="desc">Rumus ini membantu memperkirakan jumlah tenaga kerja atau alat yang diperlukan agar target durasi dapat tercapai.</p>
+<div class="calc"><h4>Kalkulator Resource</h4><div class="inputs"><label>Volume<input id="res_vol" type="number" value="1000"></label><label>Target durasi (hari)<input id="res_day" type="number" value="10"></label><label>Produktivitas/unit/hari<input id="res_prod" type="number" value="25"></label></div><button onclick="calcResource()">Hitung</button><div class="result" id="res_resource"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="cpm">
+<div class="section-title"><div class="badge">4</div><h2>CPM / Critical Path Method</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">CPM</span><h3>Early Start dan Early Finish</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 150"><circle cx="65" cy="75" r="20" fill="#285f72"/><circle cx="180" cy="75" r="20" fill="#d2822d"/><circle cx="295" cy="75" r="20" fill="#2f7a5a"/><line x1="85" y1="75" x2="160" y2="75" stroke="#777" stroke-width="3" marker-end="url(#cpm1)"/><line x1="200" y1="75" x2="275" y2="75" stroke="#777" stroke-width="3" marker-end="url(#cpm1)"/><text x="61" y="80" fill="#fff" font-size="12">A</text><text x="176" y="80" fill="#fff" font-size="12">B</text><text x="291" y="80" fill="#fff" font-size="12">C</text><defs><marker id="cpm1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#777"/></marker></defs></svg></div>
+<div class="formula">EF = ES + Durasi</div>
+<p class="desc">Early Finish adalah waktu selesai paling awal suatu aktivitas. Early Start ditentukan dari selesainya aktivitas pendahulu.</p>
+<div class="calc"><h4>Kalkulator EF</h4><div class="inputs"><label>Early Start ES (hari)<input id="ef_es" type="number" value="5"></label><label>Durasi (hari)<input id="ef_d" type="number" value="7"></label></div><button onclick="calcEF()">Hitung</button><div class="result" id="res_ef"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Float</span><h3>Total Float</h3></div><div class="card-body">
+<div class="formula">TF = LS − ES = LF − EF</div>
+<p class="desc">Total float adalah kelonggaran waktu aktivitas tanpa menunda penyelesaian proyek. Aktivitas dengan float nol umumnya berada pada lintasan kritis.</p>
+<div class="calc"><h4>Kalkulator Total Float</h4><div class="inputs"><label>LS (hari)<input id="tf_ls" type="number" value="12"></label><label>ES (hari)<input id="tf_es" type="number" value="10"></label></div><button onclick="calcFloat()">Hitung</button><div class="result" id="res_tf"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Critical</span><h3>Jalur Kritis Sederhana</h3></div><div class="card-body">
+<div class="formula">Durasi proyek = durasi jalur terpanjang</div>
+<p class="desc">Pada network sederhana, jalur kritis adalah jalur dengan total durasi terbesar. Keterlambatan pada jalur ini langsung menunda proyek.</p>
+<div class="calc"><h4>Kalkulator Jalur Terpanjang</h4><div class="inputs"><label>Jalur 1 (hari)<input id="cp_p1" type="number" value="35"></label><label>Jalur 2 (hari)<input id="cp_p2" type="number" value="42"></label><label>Jalur 3 (hari)<input id="cp_p3" type="number" value="38"></label></div><button onclick="calcCriticalPath()">Hitung</button><div class="result" id="res_cp"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="progress">
+<div class="section-title"><div class="badge">5</div><h2>Pengendalian Progress</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Deviasi</span><h3>Deviasi Progress</h3></div><div class="card-body">
+<div class="formula">Deviasi = Progress aktual − Progress rencana</div>
+<p class="desc">Deviasi progress menunjukkan apakah pekerjaan lebih cepat atau lebih lambat dari rencana. Nilai negatif menunjukkan keterlambatan.</p>
+<div class="calc"><h4>Kalkulator Deviasi Progress</h4><div class="inputs"><label>Progress rencana (%)<input id="dev_plan" type="number" value="45"></label><label>Progress aktual (%)<input id="dev_actual" type="number" value="38"></label></div><button onclick="calcProgressDeviation()">Hitung</button><div class="result" id="res_dev"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Produktivitas</span><h3>Produktivitas Aktual</h3></div><div class="card-body">
+<div class="formula">Produktivitas = Output aktual / Durasi aktual</div>
+<p class="desc">Produktivitas aktual perlu dibandingkan dengan produktivitas rencana untuk mengevaluasi kecukupan tenaga kerja, alat, dan metode kerja.</p>
+<div class="calc"><h4>Kalkulator Produktivitas Aktual</h4><div class="inputs"><label>Output aktual<input id="prod_out" type="number" value="560"></label><label>Durasi aktual (hari)<input id="prod_day" type="number" value="8"></label><label>Produktivitas rencana<input id="prod_plan" type="number" value="80"></label></div><button onclick="calcProductivity()">Hitung</button><div class="result" id="res_prod"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Recovery</span><h3>Kebutuhan Progress Mingguan Recovery</h3></div><div class="card-body">
+<div class="formula">Progress/minggu = Sisa progress / Sisa waktu</div>
+<p class="desc">Jika proyek terlambat, kebutuhan progress mingguan dapat dihitung dari sisa progress dibagi sisa waktu sampai target selesai.</p>
+<div class="calc"><h4>Kalkulator Recovery</h4><div class="inputs"><label>Progress aktual (%)<input id="rec_actual" type="number" value="40"></label><label>Target akhir (%)<input id="rec_target" type="number" value="100"></label><label>Sisa waktu (minggu)<input id="rec_week" type="number" value="12"></label></div><button onclick="calcRecovery()">Hitung</button><div class="result" id="res_rec"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="kurvas">
+<div class="section-title"><div class="badge">6</div><h2>Kurva-S dan Dashboard Progress</h2></div>
+<div class="intro-card">
+<p>Kurva-S menggambarkan akumulasi progress proyek terhadap waktu. Bentuk S muncul karena awal proyek biasanya lambat, pertengahan cepat, dan akhir kembali melambat akibat testing, finishing, commissioning, dan administrasi serah terima.</p>
+<div class="calc"><h4>Generator Kurva-S Sederhana</h4>
+<div class="inputs">
+<label>Minggu 1 rencana (%)<input id="s_p1" type="number" value="5"></label>
+<label>Minggu 2 rencana (%)<input id="s_p2" type="number" value="15"></label>
+<label>Minggu 3 rencana (%)<input id="s_p3" type="number" value="30"></label>
+<label>Minggu 4 rencana (%)<input id="s_p4" type="number" value="50"></label>
+<label>Minggu 5 rencana (%)<input id="s_p5" type="number" value="75"></label>
+<label>Minggu 6 rencana (%)<input id="s_p6" type="number" value="100"></label>
+<label>Minggu 1 aktual (%)<input id="s_a1" type="number" value="4"></label>
+<label>Minggu 2 aktual (%)<input id="s_a2" type="number" value="12"></label>
+<label>Minggu 3 aktual (%)<input id="s_a3" type="number" value="25"></label>
+<label>Minggu 4 aktual (%)<input id="s_a4" type="number" value="43"></label>
+<label>Minggu 5 aktual (%)<input id="s_a5" type="number" value="68"></label>
+<label>Minggu 6 aktual (%)<input id="s_a6" type="number" value="90"></label>
+</div><button onclick="drawSCurve()">Gambar Kurva-S</button><div class="result" id="res_scurve"></div></div>
+<div class="diagram-wrap" id="scurveBox"></div>
+</div>
+</section>
+
+<section id="biaya">
+<div class="section-title"><div class="badge">7</div><h2>Pengendalian Biaya dan Earned Value</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Cost</span><h3>Cost Variance</h3></div><div class="card-body">
+<div class="formula">CV = EV − AC</div>
+<p class="desc">Cost variance positif menunjukkan biaya aktual lebih rendah dari nilai pekerjaan yang diperoleh. Nilai negatif menunjukkan pemborosan biaya.</p>
+<div class="calc"><h4>Kalkulator Cost Variance</h4><div class="inputs"><label>EV (Rp juta)<input id="cv_ev" type="number" value="4500"></label><label>AC (Rp juta)<input id="cv_ac" type="number" value="4800"></label></div><button onclick="calcCV()">Hitung</button><div class="result" id="res_cv"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Schedule</span><h3>Schedule Variance</h3></div><div class="card-body">
+<div class="formula">SV = EV − PV</div>
+<p class="desc">Schedule variance positif menunjukkan pekerjaan lebih cepat dari rencana dalam nilai biaya. Nilai negatif menunjukkan keterlambatan terhadap baseline.</p>
+<div class="calc"><h4>Kalkulator Schedule Variance</h4><div class="inputs"><label>EV (Rp juta)<input id="sv_ev" type="number" value="4500"></label><label>PV (Rp juta)<input id="sv_pv" type="number" value="5200"></label></div><button onclick="calcSV()">Hitung</button><div class="result" id="res_sv"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Index</span><h3>CPI dan SPI</h3></div><div class="card-body">
+<div class="formula">CPI = EV/AC ; SPI = EV/PV</div>
+<p class="desc">CPI mengukur efisiensi biaya, sedangkan SPI mengukur kinerja jadwal. Nilai di bawah 1 menunjukkan kinerja kurang baik.</p>
+<div class="calc"><h4>Kalkulator CPI dan SPI</h4><div class="inputs"><label>EV (Rp juta)<input id="idx_ev" type="number" value="4500"></label><label>AC (Rp juta)<input id="idx_ac" type="number" value="4800"></label><label>PV (Rp juta)<input id="idx_pv" type="number" value="5200"></label></div><button onclick="calcIndices()">Hitung</button><div class="result" id="res_idx"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Forecast</span><h3>Estimate at Completion</h3></div><div class="card-body">
+<div class="formula">EAC = BAC / CPI</div>
+<p class="desc">EAC memperkirakan biaya akhir proyek berdasarkan kinerja biaya saat ini.</p>
+<div class="calc"><h4>Kalkulator EAC</h4><div class="inputs"><label>BAC anggaran total (Rp juta)<input id="eac_bac" type="number" value="10000"></label><label>CPI<input id="eac_cpi" type="number" value="0.94" step="0.01"></label></div><button onclick="calcEAC()">Hitung</button><div class="result" id="res_eac"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="kontrak">
+<div class="section-title"><div class="badge">8</div><h2>Administrasi Kontrak</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Contract</span><h3>Jenis Kontrak Konstruksi</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 150"><rect x="60" y="35" width="240" height="90" rx="10" fill="#fff" stroke="#285f72" stroke-width="3"/><line x1="85" y1="60" x2="270" y2="60" stroke="#d2822d" stroke-width="4"/><line x1="85" y1="82" x2="270" y2="82" stroke="#dce2dc" stroke-width="3"/><line x1="85" y1="102" x2="220" y2="102" stroke="#dce2dc" stroke-width="3"/><text x="115" y="145" font-size="13">dokumen kontrak proyek</text></svg></div>
+<table><tr><th>Jenis kontrak</th><th>Karakter umum</th></tr><tr><td>Lump Sum</td><td>Harga total tetap untuk lingkup yang jelas</td></tr><tr><td>Harga Satuan</td><td>Pembayaran berdasarkan volume aktual terukur</td></tr><tr><td>Cost Plus Fee</td><td>Biaya aktual ditambah fee</td></tr><tr><td>Design and Build</td><td>Desain dan konstruksi dalam satu tanggung jawab</td></tr><tr><td>EPC</td><td>Engineering, procurement, construction terintegrasi</td></tr></table>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">VO</span><h3>Variation Order</h3></div><div class="card-body">
+<div class="formula">Nilai VO = Σ(Volume perubahan × Harga satuan)</div>
+<p class="desc">Variation order adalah perubahan pekerjaan yang dapat memengaruhi nilai kontrak, waktu, mutu, atau metode pelaksanaan.</p>
+<div class="calc"><h4>Kalkulator Nilai VO</h4><div class="inputs"><label>Volume tambah<input id="vo_vol" type="number" value="120"></label><label>Harga satuan (Rp juta/unit)<input id="vo_price" type="number" value="1.5"></label><label>Volume kurang<input id="vo_less" type="number" value="20"></label><label>Harga kurang (Rp juta/unit)<input id="vo_lessprice" type="number" value="1.2"></label></div><button onclick="calcVO()">Hitung</button><div class="result" id="res_vo"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Delay</span><h3>Denda Keterlambatan</h3></div><div class="card-body">
+<div class="formula">Denda = Tarif denda × Nilai kontrak × Hari terlambat</div>
+<p class="desc">Besaran denda harus mengikuti ketentuan kontrak. Kalkulator ini menggunakan formula umum berbasis persentase per hari.</p>
+<div class="calc"><h4>Kalkulator Denda</h4><div class="inputs"><label>Nilai kontrak (Rp juta)<input id="pen_contract" type="number" value="10000"></label><label>Tarif denda per hari (%)<input id="pen_rate" type="number" value="0.1" step="0.01"></label><label>Hari terlambat<input id="pen_day" type="number" value="10"></label></div><button onclick="calcPenalty()">Hitung</button><div class="result" id="res_pen"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Claim</span><h3>Estimasi Klaim Perpanjangan Waktu</h3></div><div class="card-body">
+<div class="formula">EOT layak ≈ durasi dampak pada jalur kritis</div>
+<p class="desc">Extension of Time umumnya dinilai dari keterlambatan yang terbukti memengaruhi jalur kritis dan bukan akibat kesalahan pihak yang mengajukan.</p>
+<div class="calc"><h4>Kalkulator EOT Sederhana</h4><div class="inputs"><label>Durasi kejadian (hari)<input id="eot_event" type="number" value="12"></label><label>Hari memengaruhi jalur kritis<input id="eot_critical" type="number" value="8"></label><label>Concurrent delay (hari)<input id="eot_conc" type="number" value="2"></label></div><button onclick="calcEOT()">Hitung</button><div class="result" id="res_eot"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="laporan">
+<div class="section-title"><div class="badge">9</div><h2>Pelaporan Proyek</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Report</span><h3>Struktur Laporan Harian</h3></div><div class="card-body">
+<table><tr><th>Bagian</th><th>Isi utama</th></tr><tr><td>Identitas proyek</td><td>Nama proyek, tanggal, cuaca, lokasi</td></tr><tr><td>Tenaga kerja</td><td>Jumlah pekerja, mandor, operator, staf</td></tr><tr><td>Peralatan</td><td>Alat tersedia, alat operasi, alat rusak</td></tr><tr><td>Material</td><td>Material datang, dipakai, stok</td></tr><tr><td>Pekerjaan</td><td>Aktivitas harian dan volume</td></tr><tr><td>Hambatan</td><td>Cuaca, desain, material, akses, izin</td></tr><tr><td>Dokumentasi</td><td>Foto dan catatan lapangan</td></tr></table>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Weekly</span><h3>Ringkasan Laporan Mingguan</h3></div><div class="card-body">
+<div class="formula">Laporan mingguan = progres + deviasi + isu + rencana tindak lanjut</div>
+<p class="desc">Laporan mingguan digunakan untuk pengendalian manajemen dan rapat koordinasi rutin.</p>
+<div class="calc"><h4>Generator Ringkasan Mingguan</h4><div class="inputs"><label>Progress rencana (%)<input id="rep_plan" type="number" value="45"></label><label>Progress aktual (%)<input id="rep_actual" type="number" value="38"></label><label>Isu utama<select id="rep_issue"><option>keterlambatan material</option><option>cuaca hujan</option><option>kekurangan tenaga kerja</option><option>perubahan desain</option><option>akses lapangan terbatas</option></select></label></div><button onclick="genWeeklyReport()">Buat Ringkasan</button><div class="result" id="res_report"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Dashboard</span><h3>Indikator Dashboard</h3></div><div class="card-body">
+<table><tr><th>Indikator</th><th>Makna</th></tr><tr><td>Progress rencana vs aktual</td><td>Kinerja waktu</td></tr><tr><td>Deviasi progres</td><td>Cepat/lambat</td></tr><tr><td>CPI dan SPI</td><td>Kinerja biaya dan jadwal</td></tr><tr><td>Jumlah NCR</td><td>Isu mutu</td></tr><tr><td>Jam kerja aman</td><td>Kinerja K3</td></tr><tr><td>Risiko tinggi terbuka</td><td>Eksposur risiko</td></tr></table>
+</div></div>
+</div>
+</section>
+
+<section id="mutu">
+<div class="section-title"><div class="badge">10</div><h2>Mutu, K3, Risiko, dan Lingkungan</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Quality</span><h3>Inspection Test Plan</h3></div><div class="card-body">
+<div class="formula">ITP = aktivitas + standar + metode uji + frekuensi + acceptance criteria</div>
+<p class="desc">ITP membantu memastikan pekerjaan diperiksa sesuai standar sebelum diterima. Contoh: uji slump, kuat tekan beton, kepadatan tanah, pengelasan, waterproofing, dan pekerjaan finishing.</p>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">NCR</span><h3>Tingkat Ketidaksesuaian Mutu</h3></div><div class="card-body">
+<div class="formula">NCR rate = jumlah NCR / jumlah inspeksi × 100%</div>
+<p class="desc">NCR rate menunjukkan proporsi temuan mutu dibanding total inspeksi.</p>
+<div class="calc"><h4>Kalkulator NCR Rate</h4><div class="inputs"><label>Jumlah NCR<input id="ncr_n" type="number" value="6"></label><label>Jumlah inspeksi<input id="ncr_i" type="number" value="120"></label></div><button onclick="calcNCR()">Hitung</button><div class="result" id="res_ncr"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">HSE</span><h3>Frequency Rate Kecelakaan</h3></div><div class="card-body">
+<div class="formula">FR = jumlah kecelakaan × 1.000.000 / jam kerja</div>
+<p class="desc">Frequency rate adalah indikator frekuensi kecelakaan per satu juta jam kerja. Nilai ini digunakan untuk memantau performa K3 proyek.</p>
+<div class="calc"><h4>Kalkulator Frequency Rate</h4><div class="inputs"><label>Jumlah kecelakaan<input id="fr_acc" type="number" value="1"></label><label>Jam kerja<input id="fr_hours" type="number" value="250000"></label></div><button onclick="calcFR()">Hitung</button><div class="result" id="res_fr"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Risk</span><h3>Skor Risiko</h3></div><div class="card-body">
+<div class="formula">Risk Score = Probability × Impact</div>
+<p class="desc">Skor risiko membantu menentukan prioritas mitigasi. Risiko dengan probabilitas dan dampak tinggi harus ditangani lebih awal.</p>
+<div class="calc"><h4>Kalkulator Skor Risiko</h4><div class="inputs"><label>Probabilitas 1-5<input id="risk_p" type="number" value="4"></label><label>Dampak 1-5<input id="risk_i" type="number" value="5"></label></div><button onclick="calcRisk()">Hitung</button><div class="result" id="res_risk"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="ringkasan">
+<div class="section-title"><div class="badge">Σ</div><h2>Ringkasan Rumus dan Alat Manajemen Konstruksi</h2></div>
+<div class="summary"><table>
+<tr><th>No.</th><th>Kelompok</th><th>Rumus/alat</th><th>Kegunaan</th></tr>
+<tr><td>1</td><td>Organisasi</td><td>RACI</td><td>Membagi tanggung jawab pihak proyek</td></tr>
+<tr><td>2</td><td>WBS</td><td>Bobot = nilai item/nilai total</td><td>Menentukan kontribusi pekerjaan</td></tr>
+<tr><td>3</td><td>Progress</td><td>Progress = bobot × penyelesaian</td><td>Menghitung progress berbobot</td></tr>
+<tr><td>4</td><td>Durasi</td><td>Durasi = volume/produktivitas</td><td>Estimasi waktu aktivitas</td></tr>
+<tr><td>5</td><td>Resource</td><td>Resource = volume/(durasi×produktivitas)</td><td>Estimasi tenaga/alat</td></tr>
+<tr><td>6</td><td>CPM</td><td>EF = ES + durasi</td><td>Perhitungan maju jadwal</td></tr>
+<tr><td>7</td><td>Float</td><td>TF = LS − ES</td><td>Menentukan kelonggaran aktivitas</td></tr>
+<tr><td>8</td><td>Deviasi</td><td>Aktual − rencana</td><td>Evaluasi cepat/lambat</td></tr>
+<tr><td>9</td><td>Kurva-S</td><td>Akumulasi progress waktu</td><td>Monitoring kinerja proyek</td></tr>
+<tr><td>10</td><td>Earned Value</td><td>CV = EV − AC</td><td>Variansi biaya</td></tr>
+<tr><td>11</td><td>Earned Value</td><td>SV = EV − PV</td><td>Variansi jadwal</td></tr>
+<tr><td>12</td><td>Index</td><td>CPI = EV/AC, SPI = EV/PV</td><td>Indeks kinerja biaya dan jadwal</td></tr>
+<tr><td>13</td><td>Forecast</td><td>EAC = BAC/CPI</td><td>Prediksi biaya akhir</td></tr>
+<tr><td>14</td><td>Kontrak</td><td>VO = volume × harga satuan</td><td>Nilai pekerjaan tambah/kurang</td></tr>
+<tr><td>15</td><td>Denda</td><td>Denda = tarif × kontrak × hari</td><td>Estimasi penalti keterlambatan</td></tr>
+<tr><td>16</td><td>Mutu</td><td>NCR rate = NCR/inspeksi</td><td>Monitoring ketidaksesuaian</td></tr>
+<tr><td>17</td><td>K3</td><td>FR = kecelakaan×1.000.000/jam kerja</td><td>Indikator keselamatan</td></tr>
+<tr><td>18</td><td>Risiko</td><td>Risk score = P×I</td><td>Prioritas mitigasi</td></tr>
+</table></div>
+</section>
+
+<footer><strong>Catatan:</strong> media ini untuk pembelajaran dasar. Untuk proyek nyata, gunakan dokumen kontrak, standar pelaporan, baseline jadwal, metode earned value, prosedur mutu, K3, dan regulasi pengadaan yang berlaku.</footer>
+</main>
+
+<script>
+function e(id){return document.getElementById(id)} function v(id){return parseFloat(e(id).value)} function put(id,html){e(id).innerHTML=html} function fmt(x,n=3){return Number.isFinite(x)?x.toLocaleString('id-ID',{maximumFractionDigits:n}):'Input tidak valid'}
+function clsStatus(x, good=true){return good?'<span class="status-ok">baik</span>':'<span class="status-bad">perlu perhatian</span>'}
+function calcRACI(){let n=v('raci_act')*v('raci_party');put('res_raci',`<b>Total titik koordinasi ≈ ${fmt(n,0)}</b><br>Semakin besar angka ini, semakin perlu matriks tanggung jawab dan alur komunikasi yang jelas.`)}
+function calcWeight(){let w=v('wbs_item')/v('wbs_total')*100;put('res_weight',`<b>Bobot item = ${fmt(w,3)}%</b>`)}
+function calcWeightedProgress(){let p=v('prog_weight')*v('prog_done')/100;put('res_wprog',`<b>Kontribusi progress proyek = ${fmt(p,3)}%</b>`)}
+function calcDuration(){let d=v('dur_vol')/v('dur_prod');put('res_duration',`<b>Durasi ≈ ${fmt(d,2)} hari</b>`)}
+function calcResource(){let r=v('res_vol')/(v('res_day')*v('res_prod'));put('res_resource',`<b>Kebutuhan resource ≈ ${fmt(r,2)} unit</b><br>Pembulatan praktis: ${Math.ceil(r)} unit.`)}
+function calcEF(){let ef=v('ef_es')+v('ef_d');put('res_ef',`<b>EF = ${fmt(ef,2)} hari</b>`)}
+function calcFloat(){let tf=v('tf_ls')-v('tf_es');put('res_tf',`<b>Total Float = ${fmt(tf,2)} hari</b><br>${tf<=0?'Aktivitas kritis atau hampir kritis.':'Aktivitas memiliki kelonggaran waktu.'}`)}
+function calcCriticalPath(){let arr=[v('cp_p1'),v('cp_p2'),v('cp_p3')];let max=Math.max(...arr),idx=arr.indexOf(max)+1;put('res_cp',`<b>Jalur kritis: Jalur ${idx}</b><br>Durasi proyek = ${fmt(max,2)} hari.`)}
+function calcProgressDeviation(){let d=v('dev_actual')-v('dev_plan');put('res_dev',`<b>Deviasi = ${fmt(d,2)}%</b><br>${d>=0?'<span class="status-ok">Lebih cepat/sesuai dari rencana.</span>':'<span class="status-bad">Terlambat dari rencana.</span>'}`)}
+function calcProductivity(){let p=v('prod_out')/v('prod_day'),ratio=p/v('prod_plan')*100;put('res_prod',`<b>Produktivitas aktual = ${fmt(p,2)} unit/hari</b><br>Kinerja terhadap rencana = ${fmt(ratio,1)}%.`)}
+function calcRecovery(){let req=(v('rec_target')-v('rec_actual'))/v('rec_week');put('res_rec',`<b>Kebutuhan progress = ${fmt(req,2)}% per minggu</b>`)}
+function drawSCurve(){
+  let p=[1,2,3,4,5,6].map(i=>v('s_p'+i)), a=[1,2,3,4,5,6].map(i=>v('s_a'+i));
+  let dev=a[5]-p[5]; put('res_scurve',`<b>Deviasi akhir = ${fmt(dev,2)}%</b><br>${dev>=0?'<span class="status-ok">Aktual mencapai/melebihi rencana.</span>':'<span class="status-bad">Aktual tertinggal dari rencana.</span>'}`)
+  let ox=60, oy=270, w=600, h=220, sx=w/5, sy=h/100;
+  let ptsP=p.map((y,i)=>`${ox+i*sx},${oy-y*sy}`).join(' '), ptsA=a.map((y,i)=>`${ox+i*sx},${oy-y*sy}`).join(' ');
+  let grid=''; for(let y=0;y<=100;y+=20){grid+=`<line x1="${ox}" y1="${oy-y*sy}" x2="${ox+w}" y2="${oy-y*sy}" stroke="#e5e5e5"/><text x="18" y="${oy-y*sy+4}" font-size="12">${y}%</text>`}
+  for(let i=0;i<6;i++){grid+=`<line x1="${ox+i*sx}" y1="${oy}" x2="${ox+i*sx}" y2="${oy-h}" stroke="#f0f0f0"/><text x="${ox+i*sx-8}" y="${oy+20}" font-size="12">M${i+1}</text>`}
+  let svg=`<svg viewBox="0 0 720 330"><text x="20" y="25" font-weight="700">Kurva-S Rencana vs Aktual</text>${grid}<line x1="${ox}" y1="${oy}" x2="${ox+w}" y2="${oy}" stroke="#333"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy-h}" stroke="#333"/><polyline points="${ptsP}" fill="none" stroke="#285f72" stroke-width="4"/><polyline points="${ptsA}" fill="none" stroke="#d2822d" stroke-width="4"/><text x="560" y="45" fill="#285f72" font-weight="700">Rencana</text><text x="560" y="70" fill="#d2822d" font-weight="700">Aktual</text></svg>`;
+  e('scurveBox').innerHTML=svg
+}
+function calcCV(){let cv=v('cv_ev')-v('cv_ac');put('res_cv',`<b>CV = ${fmt(cv,2)} Rp juta</b><br>${cv>=0?'<span class="status-ok">Biaya lebih efisien.</span>':'<span class="status-bad">Biaya melebihi nilai pekerjaan.</span>'}`)}
+function calcSV(){let sv=v('sv_ev')-v('sv_pv');put('res_sv',`<b>SV = ${fmt(sv,2)} Rp juta</b><br>${sv>=0?'<span class="status-ok">Lebih cepat/sesuai jadwal.</span>':'<span class="status-bad">Tertinggal dari jadwal.</span>'}`)}
+function calcIndices(){let cpi=v('idx_ev')/v('idx_ac'), spi=v('idx_ev')/v('idx_pv');put('res_idx',`<b>CPI = ${fmt(cpi,3)}</b> ${cpi>=1?'<span class="status-ok">baik</span>':'<span class="status-bad">kurang</span>'}<br><b>SPI = ${fmt(spi,3)}</b> ${spi>=1?'<span class="status-ok">baik</span>':'<span class="status-bad">kurang</span>'}`);e('eac_cpi').value=cpi.toFixed(3)}
+function calcEAC(){let eac=v('eac_bac')/v('eac_cpi');put('res_eac',`<b>EAC ≈ ${fmt(eac,2)} Rp juta</b><br>Estimasi deviasi dari BAC = ${fmt(eac-v('eac_bac'),2)} Rp juta.`)}
+function calcVO(){let add=v('vo_vol')*v('vo_price'), less=v('vo_less')*v('vo_lessprice'), net=add-less;put('res_vo',`<b>Tambah = ${fmt(add,2)} Rp juta</b><br>Kurang = ${fmt(less,2)} Rp juta<br><b>VO netto = ${fmt(net,2)} Rp juta</b>`)}
+function calcPenalty(){let d=v('pen_contract')*(v('pen_rate')/100)*v('pen_day');put('res_pen',`<b>Denda ≈ ${fmt(d,2)} Rp juta</b>`)}
+function calcEOT(){let eot=Math.max(0,Math.min(v('eot_event'),v('eot_critical'))-v('eot_conc'));put('res_eot',`<b>Estimasi EOT layak ≈ ${fmt(eot,1)} hari</b><br>Perlu pembuktian jalur kritis, sebab-akibat, dan administrasi kontrak.`)}
+function genWeeklyReport(){let p=v('rep_plan'),a=v('rep_actual'),d=a-p,issue=e('rep_issue').value;put('res_report',`<b>Ringkasan:</b><br>Progress rencana ${fmt(p,2)}%, aktual ${fmt(a,2)}%, deviasi ${fmt(d,2)}%. ${d<0?'Proyek mengalami keterlambatan dan perlu tindakan percepatan.':'Kinerja progress masih sesuai/lebih cepat dari rencana.'} Isu utama minggu ini adalah ${issue}. Tindak lanjut: lakukan koordinasi pihak terkait, tetapkan PIC, target penyelesaian, dan pantau pada rapat mingguan berikutnya.`)}
+function calcNCR(){let r=v('ncr_n')/v('ncr_i')*100;put('res_ncr',`<b>NCR rate = ${fmt(r,2)}%</b>`)}
+function calcFR(){let fr=v('fr_acc')*1000000/v('fr_hours');put('res_fr',`<b>Frequency Rate = ${fmt(fr,3)}</b>`)}
+function calcRisk(){let s=v('risk_p')*v('risk_i');let level=s>=16?'Tinggi':s>=8?'Sedang':'Rendah';let cls=s>=16?'status-bad':s>=8?'status-warn':'status-ok';put('res_risk',`<b>Risk Score = ${fmt(s,0)}</b><br>Level: <span class="${cls}">${level}</span>`)}
+window.addEventListener('load',()=>{[calcRACI,calcWeight,calcWeightedProgress,calcDuration,calcResource,calcEF,calcFloat,calcCriticalPath,calcProgressDeviation,calcProductivity,calcRecovery,drawSCurve,calcCV,calcSV,calcIndices,calcEAC,calcVO,calcPenalty,calcEOT,genWeeklyReport,calcNCR,calcFR,calcRisk].forEach(fn=>{try{fn()}catch(err){}})})
+</script>
+</body>
+</html>

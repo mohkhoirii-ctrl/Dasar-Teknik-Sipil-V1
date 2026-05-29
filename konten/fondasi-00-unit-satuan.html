@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pengantar Unit dan Satuan Interaktif - Teknik Sipil</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#22313f;--muted:#657486;--line:#dce3ed;--accent:#285f8f;--accent2:#2f7d5b;--accent3:#c46b2b;--soft:#eaf3fb;--soft2:#eef7f1;--shadow:0 10px 25px rgba(30,48,70,.1);--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 8% 2%,rgba(40,95,143,.14),transparent 32%),radial-gradient(circle at 92% 4%,rgba(196,107,43,.14),transparent 30%),var(--bg);color:var(--ink);line-height:1.55}
+header{padding:46px 24px 34px;color:white;background:linear-gradient(135deg,#13283d,#285f8f 50%,#2f7d5b);position:relative;overflow:hidden}header:before{content:"";position:absolute;right:-140px;top:-190px;width:480px;height:480px;border-radius:50%;border:60px solid rgba(255,255,255,.1)}header:after{content:"";position:absolute;left:-80px;bottom:-130px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero{max-width:1180px;margin:auto;position:relative;z-index:2}.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:13px;font-weight:800;opacity:.9}h1{margin:10px 0 14px;font-size:clamp(30px,5vw,54px);line-height:1.05}.subtitle{font-size:18px;max-width:960px;opacity:.95}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:9px 13px;border-radius:999px;font-size:14px;font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:28px 18px 60px}nav{margin-top:-26px;position:relative;z-index:5}.navbox{background:var(--card);box-shadow:var(--shadow);border-radius:var(--radius);padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;border:1px solid rgba(0,0,0,.05)}.navbox a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:12px;background:var(--soft);font-weight:750;font-size:14px}.navbox a:hover{background:#dbeafa}
+section{margin-top:28px}.section-title{display:flex;align-items:center;gap:12px;margin:34px 0 15px}.badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:white;font-weight:900;box-shadow:0 5px 12px rgba(40,95,143,.28);flex:0 0 auto}h2{margin:0;font-size:clamp(23px,3vw,34px)}
+.intro-card,.concept-card,.conv-card{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}.concept-map{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto;padding:18px;background:#142233;color:#eff6ff;border-radius:14px;font-size:14px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}.card{background:var(--card);border-radius:var(--radius);border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);overflow:hidden}.card-head{padding:18px 18px 12px;background:linear-gradient(135deg,#fff,#eef5fb);border-bottom:1px solid var(--line)}.card-head h3{margin:0 0 6px;font-size:21px}.tag{display:inline-block;font-size:12px;color:#fff;background:var(--accent3);border-radius:999px;padding:4px 9px;font-weight:800}.card-body{padding:16px 18px 18px}.formula{text-align:center;font-size:21px;font-weight:900;color:#173b60;background:var(--soft);border:1px solid #cfe0ef;padding:14px 8px;border-radius:12px;margin:8px 0 15px;overflow:auto}.desc{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid #dce3ea;padding:8px;text-align:left;vertical-align:top}th{background:#eaf3fb;color:#173b60}
+.sketch{background:#fbfdff;border:1px dashed #c7d2de;border-radius:14px;padding:10px;margin:12px 0 14px;min-height:140px;display:grid;place-items:center}svg{max-width:100%;height:auto}.calc{margin-top:14px;padding:14px;border-radius:14px;background:#eef6fb;border:1px solid #c9dce8}.calc h4{margin:0 0 10px;color:#173b60;font-size:16px}.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#3a5266}input,select{padding:9px 10px;border:1px solid #bfd2df;border-radius:10px;font-size:14px;background:white;color:var(--ink);width:100%}button{margin-top:10px;width:100%;border:none;padding:11px 14px;border-radius:12px;font-weight:900;color:white;background:linear-gradient(135deg,var(--accent),#173b60);cursor:pointer;font-size:14px}button:hover{filter:brightness(.95)}.result{margin-top:10px;background:#fff;border:1px solid #c9dce8;border-radius:12px;padding:10px;min-height:42px;font-size:14px;color:#173b60}.note{font-size:13px;color:#6b552e;background:#fff7e7;border:1px solid #ead8b7;border-radius:12px;padding:10px;margin-top:10px}
+.summary{overflow:auto;background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06)}footer{padding:28px 18px 45px;color:var(--muted);text-align:center;font-size:14px}
+@media(max-width:520px){main{padding:22px 12px 50px}.grid{grid-template-columns:1fr}.concept-map{font-size:12px}header{padding:34px 18px 30px}.formula{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Teknik Sipil • Media Pembelajaran Interaktif</div>
+<h1>Pengantar Unit dan Satuan</h1>
+<p class="subtitle">Halaman ini menjelaskan arti unit dan satuan, sistem SI, dimensi dasar, satuan turunan, awalan metrik, serta kalkulator konversi yang sering digunakan dalam teknik sipil.</p>
+<div class="toolbar"><span class="chip">Arti Satuan</span><span class="chip">Dimensi Dasar</span><span class="chip">Konversi Teknik Sipil</span><span class="chip">Kalkulator Interaktif</span></div>
+</div></header>
+
+<main>
+<nav><div class="navbox">
+<a href="#konsep">Peta Konsep</a><a href="#pengantar">Pengantar</a><a href="#dasar">Satuan Dasar SI</a><a href="#turunan">Satuan Turunan</a><a href="#awalan">Awalan Metrik</a><a href="#kalkulator">Kalkulator Konversi</a><a href="#sipil">Satuan Teknik Sipil</a><a href="#ringkasan">Ringkasan</a>
+</div></nav>
+
+<section id="pengantar"><div class="intro-card">
+<h2>Apa Itu Unit dan Satuan?</h2>
+<p><b>Besaran</b> adalah sesuatu yang dapat diukur, misalnya panjang, massa, waktu, gaya, tekanan, debit, dan energi. <b>Satuan</b> adalah acuan pembanding untuk menyatakan nilai besaran tersebut, misalnya meter untuk panjang, kilogram untuk massa, sekon untuk waktu, newton untuk gaya, dan pascal untuk tekanan.</p>
+<p>Dalam teknik sipil, satuan sangat penting karena hampir semua perhitungan struktur, geoteknik, hidrolika, transportasi, dan manajemen konstruksi bergantung pada konsistensi satuan. Kesalahan satuan dapat menyebabkan kesalahan hasil yang sangat besar, misalnya tertukar antara N dan kN, mm dan m, MPa dan kPa, atau cm² dan m².</p>
+<div class="note"><b>Prinsip utama:</b> sebelum menghitung, samakan sistem satuan. Hindari mencampur m dengan mm, N dengan kN, atau Pa dengan MPa tanpa konversi.</div>
+</div></section>
+
+<section id="konsep"><div class="section-title"><div class="badge">0</div><h2>Peta Konsep Unit dan Satuan</h2></div>
+<div class="concept-card"><div class="concept-map">UNIT DAN SATUAN
+│
+├── 1. Besaran dan Satuan
+│   ├── Besaran pokok
+│   ├── Besaran turunan
+│   └── Dimensi fisik
+│
+├── 2. Sistem Satuan Internasional / SI
+│   ├── meter (m)
+│   ├── kilogram (kg)
+│   ├── sekon (s)
+│   ├── ampere (A)
+│   ├── kelvin (K)
+│   ├── mol (mol)
+│   └── candela (cd)
+│
+├── 3. Satuan Turunan Teknik Sipil
+│   ├── luas: m²
+│   ├── volume: m³
+│   ├── kecepatan: m/s
+│   ├── percepatan: m/s²
+│   ├── gaya: N = kg m/s²
+│   ├── tekanan/tegangan: Pa = N/m²
+│   ├── energi/momen: J atau Nm
+│   └── debit: m³/s
+│
+├── 4. Awalan Metrik
+│   ├── kilo, mega, giga
+│   ├── centi, milli, micro
+│   └── konversi faktor 10
+│
+├── 5. Konversi Umum Teknik Sipil
+│   ├── panjang
+│   ├── luas
+│   ├── volume
+│   ├── massa dan berat
+│   ├── gaya
+│   ├── tekanan dan tegangan
+│   ├── debit
+│   ├── kecepatan
+│   ├── energi dan momen
+│   └── kemiringan
+│
+└── 6. Konsistensi Satuan dalam Perhitungan
+    ├── cek dimensi
+    ├── konversi sebelum menghitung
+    └── tuliskan satuan pada setiap hasil</div></div></section>
+
+<section id="dasar"><div class="section-title"><div class="badge">1</div><h2>Satuan Dasar SI</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">SI</span><h3>Besaran Pokok</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 150"><rect x="65" y="30" width="230" height="85" rx="12" fill="#eaf3fb" stroke="#285f8f" stroke-width="3"/><text x="105" y="65" font-size="16" font-weight="700" fill="#173b60">SI Units</text><text x="105" y="92" font-size="13">m • kg • s • A • K • mol • cd</text></svg></div>
+<p class="desc">Satuan dasar SI menjadi fondasi bagi semua satuan turunan. Dalam teknik sipil, yang paling sering dipakai adalah meter, kilogram, dan sekon.</p>
+<table><tr><th>Besaran</th><th>Satuan SI</th><th>Simbol</th></tr><tr><td>Panjang</td><td>meter</td><td>m</td></tr><tr><td>Massa</td><td>kilogram</td><td>kg</td></tr><tr><td>Waktu</td><td>sekon</td><td>s</td></tr><tr><td>Suhu</td><td>kelvin</td><td>K</td></tr><tr><td>Arus listrik</td><td>ampere</td><td>A</td></tr><tr><td>Jumlah zat</td><td>mol</td><td>mol</td></tr><tr><td>Intensitas cahaya</td><td>candela</td><td>cd</td></tr></table>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Dimensi</span><h3>Dimensi Fisik</h3></div><div class="card-body">
+<div class="formula">[Gaya] = M L T⁻²</div>
+<p class="desc">Dimensi menunjukkan susunan besaran dasar di balik suatu satuan. Contoh, gaya memiliki dimensi massa × panjang / waktu², sehingga satuannya kg·m/s² atau newton.</p>
+<table><tr><th>Besaran</th><th>Dimensi</th><th>Satuan</th></tr><tr><td>Panjang</td><td>L</td><td>m</td></tr><tr><td>Luas</td><td>L²</td><td>m²</td></tr><tr><td>Volume</td><td>L³</td><td>m³</td></tr><tr><td>Kecepatan</td><td>L/T</td><td>m/s</td></tr><tr><td>Percepatan</td><td>L/T²</td><td>m/s²</td></tr><tr><td>Gaya</td><td>ML/T²</td><td>N</td></tr><tr><td>Tekanan</td><td>M/LT²</td><td>Pa</td></tr></table>
+</div></div>
+</div></section>
+
+<section id="turunan"><div class="section-title"><div class="badge">2</div><h2>Satuan Turunan yang Sering Digunakan</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Turunan</span><h3>Gaya, Tekanan, Energi</h3></div><div class="card-body">
+<div class="formula">1 N = 1 kg·m/s²</div><div class="formula">1 Pa = 1 N/m²</div><div class="formula">1 J = 1 N·m</div>
+<p class="desc">Gaya digunakan dalam struktur dan geoteknik. Tekanan/tegangan digunakan untuk beban tanah, air, beton, baja, dan fondasi. Energi dan momen sama-sama memiliki satuan N·m, tetapi makna fisiknya berbeda.</p>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Hidrolika</span><h3>Debit dan Kecepatan</h3></div><div class="card-body">
+<div class="formula">Q = A V</div>
+<p class="desc">Debit memiliki satuan m³/s, luas m², dan kecepatan m/s. Konsistensi satuan sangat penting pada perhitungan drainase, sungai, pipa, dan saluran.</p>
+<table><tr><th>Besaran</th><th>Satuan</th><th>Contoh</th></tr><tr><td>Debit</td><td>m³/s</td><td>Q = 2,5 m³/s</td></tr><tr><td>Kecepatan</td><td>m/s</td><td>V = 1,2 m/s</td></tr><tr><td>Intensitas hujan</td><td>mm/jam</td><td>I = 100 mm/jam</td></tr></table>
+</div></div>
+</div></section>
+
+<section id="awalan"><div class="section-title"><div class="badge">3</div><h2>Awalan Metrik</h2></div>
+<div class="summary"><table>
+<tr><th>Awalan</th><th>Simbol</th><th>Faktor</th><th>Contoh</th></tr>
+<tr><td>giga</td><td>G</td><td>10⁹</td><td>GPa</td></tr>
+<tr><td>mega</td><td>M</td><td>10⁶</td><td>MPa</td></tr>
+<tr><td>kilo</td><td>k</td><td>10³</td><td>kN, kPa</td></tr>
+<tr><td>centi</td><td>c</td><td>10⁻²</td><td>cm</td></tr>
+<tr><td>milli</td><td>m</td><td>10⁻³</td><td>mm</td></tr>
+<tr><td>micro</td><td>µ</td><td>10⁻⁶</td><td>µm, microstrain</td></tr>
+</table></div></section>
+
+<section id="kalkulator"><div class="section-title"><div class="badge">4</div><h2>Kalkulator Konversi Satuan</h2></div>
+<div class="conv-card">
+<p>Masukkan nilai, pilih jenis konversi, lalu pilih satuan asal dan tujuan. Kalkulator ini mencakup satuan yang paling sering digunakan dalam perhitungan teknik sipil.</p>
+<div class="calc">
+<h4>Kalkulator Konversi Universal</h4>
+<div class="inputs">
+<label>Jenis besaran<select id="cat" onchange="populateUnits()"></select></label>
+<label>Nilai<input id="val" type="number" value="1" step="any"></label>
+<label>Dari<select id="from"></select></label>
+<label>Ke<select id="to"></select></label>
+</div>
+<button onclick="convert()">Konversi</button>
+<div class="result" id="convres"></div>
+</div>
+<div class="note">Untuk temperatur, kalkulator menggunakan rumus khusus °C, °F, dan K. Untuk satuan lain, kalkulator menggunakan faktor terhadap satuan basis SI.</div>
+</div></section>
+
+<section id="sipil"><div class="section-title"><div class="badge">5</div><h2>Kalkulator Cepat Teknik Sipil</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Berat</span><h3>Massa ke Berat</h3></div><div class="card-body">
+<div class="formula">W = m g</div><p class="desc">Massa dinyatakan dalam kg atau ton, sedangkan berat/gaya dinyatakan dalam N atau kN. Untuk pendekatan umum, 1 ton massa ≈ 9,81 kN berat.</p>
+<div class="calc"><h4>Kalkulator Massa → Berat</h4><div class="inputs"><label>Massa (ton)<input id="mass_ton" type="number" value="1"></label><label>g (m/s²)<input id="grav" type="number" value="9.81"></label></div><button onclick="massToWeight()">Hitung</button><div class="result" id="res_weight"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Tekanan</span><h3>Beban Merata ke Tekanan</h3></div><div class="card-body">
+<div class="formula">p = P / A</div><p class="desc">Tekanan atau tegangan diperoleh dari gaya dibagi luas. Dalam geoteknik dan struktur, hasil sering dinyatakan dalam kPa atau MPa.</p>
+<div class="calc"><h4>Kalkulator Tekanan</h4><div class="inputs"><label>P (kN)<input id="press_P" type="number" value="100"></label><label>A (m²)<input id="press_A" type="number" value="2"></label></div><button onclick="pressureCalc()">Hitung</button><div class="result" id="res_press"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Debit</span><h3>Debit dari Luas dan Kecepatan</h3></div><div class="card-body">
+<div class="formula">Q = A V</div><p class="desc">Perhitungan dasar hidrolika: debit sama dengan luas penampang basah dikalikan kecepatan rata-rata aliran.</p>
+<div class="calc"><h4>Kalkulator Debit</h4><div class="inputs"><label>A (m²)<input id="q_A" type="number" value="1.5"></label><label>V (m/s)<input id="q_V" type="number" value="1.2"></label></div><button onclick="flowCalc()">Hitung</button><div class="result" id="res_flow"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Slope</span><h3>Kemiringan</h3></div><div class="card-body">
+<div class="formula">Slope (%) = Δh / L × 100%</div><p class="desc">Kemiringan dipakai pada jalan, saluran, drainase, lereng, dan pekerjaan tanah.</p>
+<div class="calc"><h4>Kalkulator Kemiringan</h4><div class="inputs"><label>Δh (m)<input id="sl_dh" type="number" value="2"></label><label>L horizontal (m)<input id="sl_L" type="number" value="50"></label></div><button onclick="slopeCalc()">Hitung</button><div class="result" id="res_slope"></div></div>
+</div></div>
+</div></section>
+
+<section id="ringkasan"><div class="section-title"><div class="badge">Σ</div><h2>Ringkasan Konversi Penting</h2></div>
+<div class="summary"><table>
+<tr><th>Kelompok</th><th>Konversi Penting</th><th>Catatan Teknik Sipil</th></tr>
+<tr><td>Panjang</td><td>1 m = 100 cm = 1000 mm</td><td>Struktur sering memakai mm, sipil umum memakai m</td></tr>
+<tr><td>Luas</td><td>1 m² = 10.000 cm² = 1.000.000 mm²</td><td>Konversi luas berpangkat dua</td></tr>
+<tr><td>Volume</td><td>1 m³ = 1000 liter</td><td>Beton dan tanah biasa memakai m³</td></tr>
+<tr><td>Massa</td><td>1 ton = 1000 kg</td><td>Massa bukan gaya</td></tr>
+<tr><td>Gaya</td><td>1 kN = 1000 N</td><td>1 ton massa ≈ 9,81 kN berat</td></tr>
+<tr><td>Tekanan</td><td>1 kPa = 1 kN/m² ; 1 MPa = 1000 kPa</td><td>Geoteknik banyak memakai kPa, material memakai MPa</td></tr>
+<tr><td>Energi/Momen</td><td>1 kNm = 1000 Nm</td><td>Momen struktur umum memakai kNm</td></tr>
+<tr><td>Debit</td><td>1 m³/s = 1000 L/s</td><td>Drainase besar memakai m³/s, pipa kecil L/s</td></tr>
+<tr><td>Kecepatan</td><td>1 m/s = 3,6 km/jam</td><td>Transportasi sering km/jam</td></tr>
+</table></div></section>
+
+<footer><strong>Catatan:</strong> halaman ini untuk pembelajaran dasar. Dalam laporan teknik, tuliskan satuan pada setiap angka dan lakukan pengecekan dimensi sebelum menyimpulkan hasil perhitungan.</footer>
+</main>
+
+<script>
+const units={
+ "Panjang":{"m":1,"cm":0.01,"mm":0.001,"km":1000,"inch":0.0254,"ft":0.3048},
+ "Luas":{"m²":1,"cm²":0.0001,"mm²":0.000001,"ha":10000,"km²":1000000},
+ "Volume":{"m³":1,"liter":0.001,"mL":0.000001,"cm³":0.000001},
+ "Massa":{"kg":1,"gram":0.001,"ton":1000,"lb":0.45359237},
+ "Gaya":{"N":1,"kN":1000,"MN":1000000,"kgf":9.80665,"tonf":9806.65},
+ "Tekanan/Tegangan":{"Pa":1,"kPa":1000,"MPa":1000000,"GPa":1000000000,"N/mm²":1000000,"kg/cm²":98066.5,"bar":100000},
+ "Kecepatan":{"m/s":1,"km/jam":0.2777777778,"ft/s":0.3048},
+ "Debit":{"m³/s":1,"L/s":0.001,"m³/jam":1/3600,"L/menit":0.001/60},
+ "Energi/Momen":{"Nm":1,"kNm":1000,"J":1,"kJ":1000,"kgf.m":9.80665},
+ "Massa Jenis":{"kg/m³":1,"ton/m³":1000,"g/cm³":1000},
+ "Berat Isi":{"N/m³":1,"kN/m³":1000,"kg/m³ ekuiv":9.80665},
+ "Temperatur":{"°C":"C","°F":"F","K":"K"}
+};
+function el(id){return document.getElementById(id)}
+function fmt(x,n=6){return Number.isFinite(x)?x.toLocaleString('id-ID',{maximumFractionDigits:n}):'Input tidak valid'}
+function populateCat(){let c=el('cat');c.innerHTML='';Object.keys(units).forEach(k=>{let o=document.createElement('option');o.value=k;o.textContent=k;c.appendChild(o)});populateUnits()}
+function populateUnits(){let cat=el('cat').value, from=el('from'), to=el('to');from.innerHTML='';to.innerHTML='';Object.keys(units[cat]).forEach(k=>{let o1=document.createElement('option');o1.value=k;o1.textContent=k;from.appendChild(o1);let o2=document.createElement('option');o2.value=k;o2.textContent=k;to.appendChild(o2)}); if(Object.keys(units[cat]).length>1)to.selectedIndex=1; convert()}
+function toC(x,u){if(u==="°C")return x;if(u==="°F")return (x-32)*5/9;if(u==="K")return x-273.15}
+function fromC(c,u){if(u==="°C")return c;if(u==="°F")return c*9/5+32;if(u==="K")return c+273.15}
+function convert(){let cat=el('cat').value,x=parseFloat(el('val').value),f=el('from').value,t=el('to').value;if(cat==="Temperatur"){let c=toC(x,f),y=fromC(c,t);el('convres').innerHTML=`<b>${fmt(x)} ${f} = ${fmt(y)} ${t}</b>`;return}let y=x*units[cat][f]/units[cat][t];el('convres').innerHTML=`<b>${fmt(x)} ${f} = ${fmt(y)} ${t}</b><br><span style="color:#657486">Kategori: ${cat}</span>`}
+function massToWeight(){let m=parseFloat(el('mass_ton').value)*1000,g=parseFloat(el('grav').value),W=m*g/1000;el('res_weight').innerHTML=`<b>Berat = ${fmt(W,4)} kN</b><br>Dengan g = ${g} m/s².`}
+function pressureCalc(){let P=parseFloat(el('press_P').value),A=parseFloat(el('press_A').value),p=P/A;el('res_press').innerHTML=`<b>p = ${fmt(p,4)} kPa</b><br>Karena 1 kPa = 1 kN/m².`}
+function flowCalc(){let A=parseFloat(el('q_A').value),V=parseFloat(el('q_V').value),Q=A*V;el('res_flow').innerHTML=`<b>Q = ${fmt(Q,4)} m³/s</b><br>= ${fmt(Q*1000,2)} L/s.`}
+function slopeCalc(){let dh=parseFloat(el('sl_dh').value),L=parseFloat(el('sl_L').value),s=dh/L*100,deg=Math.atan(dh/L)*180/Math.PI;el('res_slope').innerHTML=`<b>Slope = ${fmt(s,4)}%</b><br>Sudut ≈ ${fmt(deg,4)}°.`}
+window.addEventListener('load',()=>{populateCat();massToWeight();pressureCalc();flowCalc();slopeCalc()})
+</script>
+</body>
+</html>

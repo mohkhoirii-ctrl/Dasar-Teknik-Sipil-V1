@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dasar Perencanaan Beton Bertulang Interaktif - Teknik Sipil</title>
+<style>
+:root{
+  --bg:#f6f7f8;--card:#fff;--ink:#22313d;--muted:#627280;--line:#dce3e8;
+  --accent:#345f7f;--accent2:#c9792d;--accent3:#2f7462;--soft:#eaf2f8;--soft2:#fff3e6;
+  --danger:#b4443d;--ok:#2f7462;--warn:#c9792d;--shadow:0 10px 25px rgba(25,45,62,.1);--radius:18px
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 7% 3%,rgba(52,95,127,.15),transparent 32%),radial-gradient(circle at 94% 2%,rgba(201,121,45,.16),transparent 30%),var(--bg);color:var(--ink);line-height:1.55}
+header{padding:46px 24px 34px;color:white;background:linear-gradient(135deg,#182f42,#345f7f 52%,#2f7462);position:relative;overflow:hidden}
+header:before{content:"";position:absolute;right:-140px;top:-190px;width:480px;height:480px;border-radius:50%;border:60px solid rgba(255,255,255,.10)}
+header:after{content:"";position:absolute;left:-80px;bottom:-130px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero{max-width:1240px;margin:auto;position:relative;z-index:2}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:13px;font-weight:800;opacity:.9}
+h1{margin:10px 0 14px;font-size:clamp(30px,5vw,54px);line-height:1.05}
+.subtitle{font-size:18px;max-width:1040px;opacity:.95}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:9px 13px;border-radius:999px;font-size:14px;font-weight:700}
+main{max-width:1240px;margin:0 auto;padding:28px 18px 60px}
+nav{margin-top:-26px;position:relative;z-index:5}
+.navbox{background:var(--card);box-shadow:var(--shadow);border-radius:var(--radius);padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;border:1px solid rgba(0,0,0,.05)}
+.navbox a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:12px;background:var(--soft);font-weight:750;font-size:14px}
+.navbox a:hover{background:#d9eafa}
+section{margin-top:28px}
+.section-title{display:flex;align-items:center;gap:12px;margin:34px 0 15px}
+.badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:white;font-weight:900;box-shadow:0 5px 12px rgba(52,95,127,.28);flex:0 0 auto}
+h2{margin:0;font-size:clamp(23px,3vw,34px)}
+.intro-card,.concept-card{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.concept-map{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto;padding:18px;background:#172633;color:#eef7ff;border-radius:14px;font-size:14px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(335px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--radius);border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);overflow:hidden}
+.card-head{padding:18px 18px 12px;background:linear-gradient(135deg,#fff,#eef5fb);border-bottom:1px solid var(--line)}
+.card-head h3{margin:0 0 6px;font-size:21px}
+.tag{display:inline-block;font-size:12px;color:#fff;background:var(--accent2);border-radius:999px;padding:4px 9px;font-weight:800}
+.card-body{padding:16px 18px 18px}
+.formula{text-align:center;font-size:21px;font-weight:900;color:#174b6f;background:var(--soft);border:1px solid #cfe0ef;padding:14px 8px;border-radius:12px;margin:8px 0 15px;overflow:auto}
+.desc{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid #dce3e8;padding:8px;text-align:left;vertical-align:top}
+th{background:#eaf2f8;color:#174b6f}
+.sketch{background:#fbfdff;border:1px dashed #c9d4df;border-radius:14px;padding:10px;margin:12px 0 14px;min-height:145px;display:grid;place-items:center}
+svg{max-width:100%;height:auto}
+.calc{margin-top:14px;padding:14px;border-radius:14px;background:#eef7f8;border:1px solid #c9dfe1}
+.calc h4{margin:0 0 10px;color:#174b55;font-size:16px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#3a5660}
+input,select{padding:9px 10px;border:1px solid #bfd4d8;border-radius:10px;font-size:14px;background:white;color:var(--ink);width:100%}
+button{margin-top:10px;width:100%;border:none;padding:11px 14px;border-radius:12px;font-weight:900;color:white;background:linear-gradient(135deg,var(--accent),#174b6f);cursor:pointer;font-size:14px}
+button:hover{filter:brightness(.95)}
+.result{margin-top:10px;background:#fff;border:1px solid #c9dfe1;border-radius:12px;padding:10px;min-height:42px;font-size:14px;color:#174b55}
+.note{font-size:13px;color:#6b552e;background:#fff7e7;border:1px solid #ead8b7;border-radius:12px;padding:10px;margin-top:10px}
+.summary{overflow:auto;background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06)}
+footer{padding:28px 18px 45px;color:var(--muted);text-align:center;font-size:14px}
+@media(max-width:520px){main{padding:22px 12px 50px}.grid{grid-template-columns:1fr}.concept-map{font-size:12px}header{padding:34px 18px 30px}.formula{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+  <div class="eyebrow">Teknik Sipil • Media Pembelajaran Interaktif</div>
+  <h1>Dasar-Dasar Perencanaan Beton Bertulang</h1>
+  <p class="subtitle">Media interaktif untuk memahami prinsip perencanaan beton bertulang: material beton dan baja tulangan, beban dan kombinasi, kekuatan nominal dan desain, balok lentur/geser, pelat satu arah dan dua arah, kolom, pedestal, konsol/corbel, penyaluran tulangan, detailing, serta kontrol daktilitas dan layan.</p>
+  <div class="toolbar"><span class="chip">Balok</span><span class="chip">Pelat</span><span class="chip">Kolom & Pedestal</span><span class="chip">Konsol/Corbel</span><span class="chip">Kalkulator Interaktif</span></div>
+</div>
+</header>
+
+<main>
+<nav><div class="navbox">
+<a href="#konsep">Peta Konsep</a><a href="#material">1. Material</a><a href="#beban">2. Beban</a><a href="#prinsip">3. Prinsip Desain</a><a href="#balok">4. Balok</a><a href="#geser">5. Geser Balok</a><a href="#pelat">6. Pelat</a><a href="#kolom">7. Kolom</a><a href="#pedestal">8. Pedestal</a><a href="#konsol">9. Konsol</a><a href="#detailing">10. Detailing</a><a href="#layan">11. Layan</a><a href="#ringkasan">Ringkasan</a>
+</div></nav>
+
+<section id="intro">
+<div class="intro-card">
+<h2>Pengantar Perencanaan Beton Bertulang</h2>
+<p>Beton bertulang adalah sistem komposit antara beton dan baja tulangan. Beton sangat baik menahan tekan, tetapi relatif lemah terhadap tarik. Baja tulangan dipasang untuk menahan tarik, meningkatkan daktilitas, mengontrol retak, dan membantu elemen struktur bekerja aman terhadap lentur, geser, aksial, torsi, serta kombinasi gaya-gaya tersebut.</p>
+<p>Perencanaan beton bertulang bertujuan memastikan elemen struktur memiliki kekuatan, kekakuan, stabilitas, daktilitas, dan durabilitas yang memadai selama masa layan. Dalam pembelajaran dasar, mahasiswa perlu memahami konsep beban terfaktor, kuat nominal, faktor reduksi kekuatan, keseimbangan gaya dalam, diagram regangan-tegangan, kebutuhan tulangan, jarak tulangan, selimut beton, panjang penyaluran, dan detail pengekangan.</p>
+<div class="note"><b>Catatan penting:</b> kalkulator pada halaman ini adalah alat pembelajaran awal berbasis rumus sederhana. Untuk desain nyata, gunakan standar beton bertulang yang berlaku, analisis struktur lengkap, kombinasi beban resmi, dan pemeriksaan detailing sesuai ketentuan.</div>
+</div>
+</section>
+
+<section id="konsep">
+<div class="section-title"><div class="badge">0</div><h2>Peta Konsep Perencanaan Beton Bertulang</h2></div>
+<div class="concept-card"><div class="concept-map">DASAR-DASAR PERENCANAAN BETON BERTULANG
+│
+├── 1. Material
+│   ├── Beton: f'c, Ec, kuat tarik, durabilitas
+│   ├── Baja tulangan: fy, Es, diameter, luas tulangan
+│   ├── Lekatan beton-baja
+│   ├── Selimut beton
+│   └── Sifat komposit
+│
+├── 2. Beban dan Kombinasi
+│   ├── Beban mati
+│   ├── Beban hidup
+│   ├── Beban angin
+│   ├── Beban gempa
+│   ├── Beban tanah/air
+│   └── Beban terfaktor
+│
+├── 3. Prinsip Desain
+│   ├── Kuat nominal Rn
+│   ├── Kuat desain φRn
+│   ├── Keseimbangan gaya
+│   ├── Kompatibilitas regangan
+│   ├── Daktilitas
+│   └── Kontrol layan
+│
+├── 4. Balok Beton Bertulang
+│   ├── Lentur tunggal
+│   ├── Tulangan tarik
+│   ├── Tulangan tekan
+│   ├── Geser dan sengkang
+│   ├── Torsi
+│   └── Detail penyaluran
+│
+├── 5. Pelat Beton Bertulang
+│   ├── Pelat satu arah
+│   ├── Pelat dua arah
+│   ├── Momen lapangan dan tumpuan
+│   ├── Tulangan utama dan bagi
+│   └── Kontrol lendutan/retak
+│
+├── 6. Kolom Beton Bertulang
+│   ├── Beban aksial
+│   ├── Momen lentur
+│   ├── Diagram interaksi P-M
+│   ├── Tulangan longitudinal
+│   ├── Sengkang/spiral
+│   └── Kelangsingan
+│
+├── 7. Pedestal
+│   ├── Elemen pendek tekan
+│   ├── Beban terpusat
+│   ├── Bearing stress
+│   ├── Dowel
+│   └── Penyaluran ke fondasi
+│
+├── 8. Konsol / Corbel
+│   ├── Strut-and-tie
+│   ├── Tulangan tarik utama
+│   ├── Geser friksi
+│   ├── Bearing pada area tumpuan
+│   └── Anchorage
+│
+└── 9. Detailing dan Durabilitas
+    ├── Selimut beton
+    ├── Spasi tulangan
+    ├── Panjang penyaluran
+    ├── Sambungan lewatan
+    ├── Kait
+    ├── Pengekangan
+    └── Kontrol retak</div></div>
+</section>
+
+<section id="material">
+<div class="section-title"><div class="badge">1</div><h2>Material Beton dan Baja Tulangan</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Material</span><h3>Peran Beton dan Baja</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<rect x="70" y="55" width="220" height="70" rx="8" fill="#d9dde0" stroke="#345f7f" stroke-width="3"/>
+<circle cx="105" cy="107" r="6" fill="#333"/><circle cx="150" cy="107" r="6" fill="#333"/><circle cx="210" cy="107" r="6" fill="#333"/><circle cx="255" cy="107" r="6" fill="#333"/>
+<path d="M70 72 C125 45,230 45,290 72" fill="none" stroke="#c9792d" stroke-width="4"/>
+<text x="88" y="145" font-size="13">beton tekan + tulangan tarik</text>
+</svg></div>
+<p class="desc">Beton menahan tekan dan melindungi tulangan dari api serta korosi. Baja tulangan menahan tarik dan meningkatkan daktilitas struktur.</p>
+<table><tr><th>Parameter</th><th>Makna</th></tr><tr><td>f'c</td><td>Kuat tekan beton</td></tr><tr><td>fy</td><td>Kuat leleh baja tulangan</td></tr><tr><td>Ec</td><td>Modulus elastisitas beton</td></tr><tr><td>Es</td><td>Modulus elastisitas baja, umum sekitar 200.000 MPa</td></tr><tr><td>Selimut</td><td>Jarak permukaan beton ke tulangan terluar</td></tr></table>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Concrete</span><h3>Modulus Elastisitas Beton</h3></div><div class="card-body">
+<div class="formula">E<sub>c</sub> ≈ 4700√f′<sub>c</sub> MPa</div>
+<p class="desc">Pendekatan modulus elastisitas beton normal berdasarkan kuat tekan. Nilai aktual dipengaruhi agregat, umur, dan mutu beton.</p>
+<div class="calc"><h4>Kalkulator Ec</h4><div class="inputs"><label>f'c (MPa)<input id="ec_fc" type="number" value="30"></label></div><button onclick="calcEc()">Hitung</button><div class="result" id="res_ec"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Steel</span><h3>Luas Tulangan Bulat</h3></div><div class="card-body">
+<div class="formula">A<sub>bar</sub> = πd²/4</div>
+<p class="desc">Luas tulangan diperlukan untuk menghitung kapasitas tarik, rasio tulangan, dan kebutuhan jumlah batang.</p>
+<div class="calc"><h4>Kalkulator Luas Tulangan</h4><div class="inputs"><label>Diameter d (mm)<input id="bar_d" type="number" value="16"></label><label>Jumlah batang<input id="bar_n" type="number" value="4"></label></div><button onclick="calcBarArea()">Hitung</button><div class="result" id="res_bar"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Cover</span><h3>Tinggi Efektif Balok/Pelat</h3></div><div class="card-body">
+<div class="formula">d = h − cover − Ø<sub>sengkang</sub> − Ø<sub>utama</sub>/2</div>
+<p class="desc">Tinggi efektif adalah jarak dari serat tekan terluar ke pusat tulangan tarik. Nilai d sangat memengaruhi kapasitas lentur.</p>
+<div class="calc"><h4>Kalkulator Tinggi Efektif</h4><div class="inputs"><label>h total (mm)<input id="eff_h" type="number" value="500"></label><label>Cover (mm)<input id="eff_cov" type="number" value="40"></label><label>Ø sengkang (mm)<input id="eff_st" type="number" value="10"></label><label>Ø tulangan utama (mm)<input id="eff_bar" type="number" value="16"></label></div><button onclick="calcEffectiveDepth()">Hitung</button><div class="result" id="res_eff"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="beban">
+<div class="section-title"><div class="badge">2</div><h2>Beban dan Kombinasi Dasar</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Load</span><h3>Beban Garis pada Balok dari Beban Luas</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<line x1="65" y1="115" x2="295" y2="115" stroke="#345f7f" stroke-width="8"/>
+<g stroke="#c9792d" stroke-width="3" marker-end="url(#ld)">
+<line x1="85" y1="50" x2="85" y2="104"/><line x1="125" y1="50" x2="125" y2="104"/><line x1="165" y1="50" x2="165" y2="104"/><line x1="205" y1="50" x2="205" y2="104"/><line x1="245" y1="50" x2="245" y2="104"/><line x1="285" y1="50" x2="285" y2="104"/>
+</g><text x="133" y="38" font-size="13">q area × tributary width</text>
+<defs><marker id="ld" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#c9792d"/></marker></defs>
+</svg></div>
+<div class="formula">w = q × b<sub>tributary</sub></div>
+<p class="desc">Beban area dari pelat dapat diubah menjadi beban garis pada balok dengan mengalikan lebar tributari.</p>
+<div class="calc"><h4>Kalkulator Beban Garis</h4><div class="inputs"><label>q area (kN/m²)<input id="line_q" type="number" value="8"></label><label>Lebar tributari (m)<input id="line_b" type="number" value="3"></label></div><button onclick="calcLineLoad()">Hitung</button><div class="result" id="res_line"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Ultimate</span><h3>Beban Terfaktor Sederhana</h3></div><div class="card-body">
+<div class="formula">U = 1,2D + 1,6L</div>
+<p class="desc">Contoh kombinasi gravitasi dasar untuk pembelajaran. Dalam desain nyata, kombinasi beban harus mengikuti standar yang berlaku dan mencakup beban relevan lain.</p>
+<div class="calc"><h4>Kalkulator Beban Terfaktor</h4><div class="inputs"><label>D (kN/m² atau kN/m)<input id="u_D" type="number" value="5"></label><label>L (kN/m² atau kN/m)<input id="u_L" type="number" value="3"></label></div><button onclick="calcFactoredLoad()">Hitung</button><div class="result" id="res_u"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Moment</span><h3>Momen Balok Sederhana Beban Merata</h3></div><div class="card-body">
+<div class="formula">M<sub>u</sub> = w<sub>u</sub>L²/8 ; V<sub>u</sub> = w<sub>u</sub>L/2</div>
+<p class="desc">Untuk balok sederhana dengan beban merata penuh, momen maksimum terjadi di tengah bentang dan geser maksimum di tumpuan.</p>
+<div class="calc"><h4>Kalkulator Mu dan Vu</h4><div class="inputs"><label>wu (kN/m)<input id="beam_wu" type="number" value="25"></label><label>L (m)<input id="beam_L" type="number" value="6"></label></div><button onclick="calcBeamActions()">Hitung</button><div class="result" id="res_beamact"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="prinsip">
+<div class="section-title"><div class="badge">3</div><h2>Prinsip Kuat Desain</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Strength</span><h3>Kuat Nominal dan Kuat Desain</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 160">
+<rect x="70" y="45" width="220" height="70" fill="#d9dde0" stroke="#345f7f" stroke-width="3"/>
+<line x1="70" y1="80" x2="290" y2="80" stroke="#c9792d" stroke-width="5"/>
+<text x="118" y="35" font-size="13">φ Rn ≥ Ru</text>
+<path d="M180 30 v28" stroke="#b4443d" stroke-width="4" marker-end="url(#st1)"/>
+<defs><marker id="st1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b4443d"/></marker></defs>
+</svg></div>
+<div class="formula">φR<sub>n</sub> ≥ R<sub>u</sub></div>
+<p class="desc">Kuat desain adalah kuat nominal dikalikan faktor reduksi kekuatan. Elemen dinyatakan aman jika kuat desain tidak kurang dari efek beban terfaktor.</p>
+<div class="calc"><h4>Cek Kuat Desain</h4><div class="inputs"><label>Rn nominal<input id="phi_Rn" type="number" value="250"></label><label>φ<input id="phi_phi" type="number" value="0.9" step="0.01"></label><label>Ru terfaktor<input id="phi_Ru" type="number" value="180"></label></div><button onclick="calcStrengthCheck()">Cek</button><div class="result" id="res_phi"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Strain</span><h3>Asumsi Regangan Dasar Lentur</h3></div><div class="card-body">
+<div class="formula">ε<sub>c,u</sub> ≈ 0,003 ; ε<sub>s</sub> = (d−c)/c × ε<sub>c,u</sub></div>
+<p class="desc">Pada lentur, distribusi regangan dianggap linier. Beton tekan maksimum di serat tekan, sedangkan tulangan tarik mengalami regangan sesuai letak terhadap garis netral.</p>
+<div class="calc"><h4>Kalkulator Regangan Tulangan Tarik</h4><div class="inputs"><label>d (mm)<input id="strain_d" type="number" value="450"></label><label>c garis netral (mm)<input id="strain_c" type="number" value="120"></label><label>εcu<input id="strain_ecu" type="number" value="0.003" step="0.0001"></label></div><button onclick="calcSteelStrain()">Hitung</button><div class="result" id="res_strain"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Balance</span><h3>Gaya Tekan dan Tarik</h3></div><div class="card-body">
+<div class="formula">C = 0,85f′<sub>c</sub>ab ; T = A<sub>s</sub>f<sub>y</sub></div>
+<p class="desc">Untuk balok tulangan tunggal, keseimbangan gaya horizontal menuntut gaya tekan beton sama dengan gaya tarik baja pada kondisi nominal.</p>
+<div class="calc"><h4>Kalkulator C dan T</h4><div class="inputs"><label>f'c (MPa)<input id="ct_fc" type="number" value="30"></label><label>a (mm)<input id="ct_a" type="number" value="90"></label><label>b (mm)<input id="ct_b" type="number" value="300"></label><label>As (mm²)<input id="ct_As" type="number" value="1200"></label><label>fy (MPa)<input id="ct_fy" type="number" value="420"></label></div><button onclick="calcCT()">Hitung</button><div class="result" id="res_ct"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="balok">
+<div class="section-title"><div class="badge">4</div><h2>Balok Beton Bertulang: Lentur</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Beam Flexure</span><h3>Kapasitas Momen Balok Tulangan Tunggal</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<rect x="95" y="35" width="170" height="110" fill="#d9dde0" stroke="#345f7f" stroke-width="3"/>
+<circle cx="130" cy="122" r="7" fill="#333"/><circle cx="180" cy="122" r="7" fill="#333"/><circle cx="230" cy="122" r="7" fill="#333"/>
+<rect x="95" y="35" width="170" height="28" fill="#c9792d" opacity=".25"/>
+<line x1="75" y1="122" x2="285" y2="122" stroke="#333" stroke-dasharray="6 5"/>
+<text x="275" y="126" font-size="12">As</text><text x="270" y="55" font-size="12">C</text>
+</svg></div>
+<div class="formula">a = A<sub>s</sub>f<sub>y</sub>/(0,85f′<sub>c</sub>b) ; M<sub>n</sub> = A<sub>s</sub>f<sub>y</sub>(d−a/2)</div>
+<p class="desc">Rumus dasar untuk balok persegi tulangan tunggal. Hasil Mn dalam Nmm jika input menggunakan MPa dan mm.</p>
+<div class="calc"><h4>Kalkulator Kapasitas Lentur Balok</h4><div class="inputs"><label>b (mm)<input id="flex_b" type="number" value="300"></label><label>d (mm)<input id="flex_d" type="number" value="450"></label><label>As (mm²)<input id="flex_As" type="number" value="1200"></label><label>f'c (MPa)<input id="flex_fc" type="number" value="30"></label><label>fy (MPa)<input id="flex_fy" type="number" value="420"></label><label>φ<input id="flex_phi" type="number" value="0.9" step="0.01"></label></div><button onclick="calcBeamFlexure()">Hitung</button><div class="result" id="res_flex"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">As Required</span><h3>Estimasi Kebutuhan Tulangan Lentur</h3></div><div class="card-body">
+<div class="formula">A<sub>s,est</sub> ≈ M<sub>u</sub> / (φ f<sub>y</sub> j d) ; j≈0,9</div>
+<p class="desc">Rumus pendekatan awal untuk memperkirakan kebutuhan tulangan tarik. Setelah itu kapasitas harus dicek ulang dengan blok tekan beton.</p>
+<div class="calc"><h4>Kalkulator As Perkiraan</h4><div class="inputs"><label>Mu (kNm)<input id="as_Mu" type="number" value="160"></label><label>d (mm)<input id="as_d" type="number" value="450"></label><label>fy (MPa)<input id="as_fy" type="number" value="420"></label><label>φ<input id="as_phi" type="number" value="0.9" step="0.01"></label><label>j<input id="as_j" type="number" value="0.9" step="0.01"></label></div><button onclick="calcAsRequired()">Hitung</button><div class="result" id="res_asreq"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Bar Selection</span><h3>Pemilihan Jumlah Tulangan</h3></div><div class="card-body">
+<div class="formula">n = A<sub>s,req</sub> / A<sub>bar</sub></div>
+<p class="desc">Jumlah batang dibulatkan ke atas. Setelah pemilihan batang, perlu dicek spasi bersih, selimut, dan kapasitas aktual.</p>
+<div class="calc"><h4>Kalkulator Jumlah Batang</h4><div class="inputs"><label>As perlu (mm²)<input id="sel_As" type="number" value="1200"></label><label>Diameter batang (mm)<input id="sel_d" type="number" value="16"></label></div><button onclick="calcBarSelection()">Hitung</button><div class="result" id="res_sel"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Ratio</span><h3>Rasio Tulangan Tarik</h3></div><div class="card-body">
+<div class="formula">ρ = A<sub>s</sub>/(bd)</div>
+<p class="desc">Rasio tulangan menggambarkan proporsi baja tarik terhadap luas efektif beton. Rasio terlalu kecil dapat menyebabkan retak berlebihan; terlalu besar dapat mengurangi daktilitas.</p>
+<div class="calc"><h4>Kalkulator Rasio Tulangan</h4><div class="inputs"><label>As (mm²)<input id="rho_As" type="number" value="1200"></label><label>b (mm)<input id="rho_b" type="number" value="300"></label><label>d (mm)<input id="rho_d" type="number" value="450"></label></div><button onclick="calcRho()">Hitung</button><div class="result" id="res_rho"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="geser">
+<div class="section-title"><div class="badge">5</div><h2>Geser Balok dan Sengkang</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Shear</span><h3>Kapasitas Geser Beton Sederhana</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<rect x="65" y="65" width="230" height="50" fill="#d9dde0" stroke="#345f7f" stroke-width="3"/>
+<path d="M90 115 L130 65 M135 115 L175 65 M180 115 L220 65 M225 115 L265 65" stroke="#c9792d" stroke-width="4"/>
+<text x="120" y="145" font-size="13">retak geser diagonal</text>
+</svg></div>
+<div class="formula">V<sub>c</sub> ≈ 0,17√f′<sub>c</sub> b<sub>w</sub>d</div>
+<p class="desc">Pendekatan kapasitas geser beton untuk pembelajaran. Hasil dalam N jika f'c MPa dan dimensi mm.</p>
+<div class="calc"><h4>Kalkulator Vc</h4><div class="inputs"><label>f'c (MPa)<input id="vc_fc" type="number" value="30"></label><label>bw (mm)<input id="vc_bw" type="number" value="300"></label><label>d (mm)<input id="vc_d" type="number" value="450"></label><label>φ geser<input id="vc_phi" type="number" value="0.75" step="0.01"></label></div><button onclick="calcVc()">Hitung</button><div class="result" id="res_vc"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Stirrups</span><h3>Kebutuhan Sengkang Vertikal</h3></div><div class="card-body">
+<div class="formula">V<sub>s,req</sub> = V<sub>u</sub>/φ − V<sub>c</sub> ; s = A<sub>v</sub>f<sub>yt</sub>d/V<sub>s</sub></div>
+<p class="desc">Jika gaya geser terfaktor melebihi kontribusi beton, sengkang diperlukan untuk menahan selisih gaya geser.</p>
+<div class="calc"><h4>Kalkulator Spasi Sengkang</h4><div class="inputs"><label>Vu (kN)<input id="st_Vu" type="number" value="160"></label><label>Vc (kN)<input id="st_Vc" type="number" value="120"></label><label>φ<input id="st_phi" type="number" value="0.75" step="0.01"></label><label>Av total (mm²)<input id="st_Av" type="number" value="157"></label><label>fyt (MPa)<input id="st_fyt" type="number" value="420"></label><label>d (mm)<input id="st_d" type="number" value="450"></label></div><button onclick="calcStirrupSpacing()">Hitung</button><div class="result" id="res_st"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Spacing</span><h3>Kontrol Spasi Sengkang</h3></div><div class="card-body">
+<div class="formula">s<sub>pakai</sub> ≤ s<sub>izin</sub></div>
+<p class="desc">Spasi sengkang harus memenuhi kebutuhan kekuatan dan batas maksimum detailing.</p>
+<div class="calc"><h4>Cek Spasi Sengkang</h4><div class="inputs"><label>s pakai (mm)<input id="scheck_s" type="number" value="150"></label><label>s izin (mm)<input id="scheck_lim" type="number" value="225"></label></div><button onclick="calcSpacingCheck()">Cek</button><div class="result" id="res_scheck"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="pelat">
+<div class="section-title"><div class="badge">6</div><h2>Pelat Beton Bertulang</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Slab Type</span><h3>Klasifikasi Pelat Satu Arah / Dua Arah</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<rect x="70" y="35" width="220" height="100" fill="#d9dde0" stroke="#345f7f" stroke-width="3"/>
+<line x1="70" y1="85" x2="290" y2="85" stroke="#c9792d" stroke-dasharray="12 8" stroke-width="3"/>
+<line x1="180" y1="35" x2="180" y2="135" stroke="#2f7462" stroke-dasharray="12 8" stroke-width="3"/>
+<text x="145" y="158" font-size="13">rasio bentang menentukan perilaku</text>
+</svg></div>
+<div class="formula">Jika L<sub>panjang</sub>/L<sub>pendek</sub> ≥ 2 → pelat satu arah</div>
+<p class="desc">Pelat satu arah dominan melentur pada arah pendek. Pelat dua arah mendistribusikan beban ke dua arah.</p>
+<div class="calc"><h4>Kalkulator Jenis Pelat</h4><div class="inputs"><label>L pendek (m)<input id="slab_lx" type="number" value="3"></label><label>L panjang (m)<input id="slab_ly" type="number" value="5"></label></div><button onclick="calcSlabType()">Cek</button><div class="result" id="res_slabtype"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">One-way</span><h3>Momen Pelat Satu Arah Sederhana</h3></div><div class="card-body">
+<div class="formula">M<sub>u</sub> = w<sub>u</sub>L²/8 per meter lebar</div>
+<p class="desc">Untuk pelat satu arah sederhana, analisis dapat dilakukan per strip 1 meter lebar.</p>
+<div class="calc"><h4>Kalkulator Mu Pelat 1 Arah</h4><div class="inputs"><label>wu (kN/m²)<input id="slab_wu" type="number" value="10"></label><label>L pendek (m)<input id="slab_L" type="number" value="3"></label></div><button onclick="calcOneWaySlabMoment()">Hitung</button><div class="result" id="res_slabM"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Slab As</span><h3>Tulangan Pelat per Meter</h3></div><div class="card-body">
+<div class="formula">A<sub>s</sub>/m = 1000 × A<sub>bar</sub>/s</div>
+<p class="desc">Tulangan pelat umumnya dinyatakan sebagai luas tulangan per meter lebar.</p>
+<div class="calc"><h4>Kalkulator As Pelat</h4><div class="inputs"><label>Diameter tulangan (mm)<input id="slabas_d" type="number" value="10"></label><label>Spasi s (mm)<input id="slabas_s" type="number" value="150"></label></div><button onclick="calcSlabAs()">Hitung</button><div class="result" id="res_slabAs"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Temp/Shrink</span><h3>Tulangan Susut dan Suhu Minimum</h3></div><div class="card-body">
+<div class="formula">A<sub>s,min</sub> = ρ<sub>min</sub> b h</div>
+<p class="desc">Tulangan minimum membantu mengontrol retak akibat susut dan perubahan temperatur.</p>
+<div class="calc"><h4>Kalkulator As Minimum Pelat</h4><div class="inputs"><label>ρmin<input id="slabmin_rho" type="number" value="0.0018" step="0.0001"></label><label>b strip (mm)<input id="slabmin_b" type="number" value="1000"></label><label>h pelat (mm)<input id="slabmin_h" type="number" value="120"></label></div><button onclick="calcSlabMinAs()">Hitung</button><div class="result" id="res_slabmin"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="kolom">
+<div class="section-title"><div class="badge">7</div><h2>Kolom Beton Bertulang</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Column</span><h3>Kapasitas Aksial Nominal Pendek</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<rect x="125" y="35" width="110" height="115" fill="#d9dde0" stroke="#345f7f" stroke-width="3"/>
+<circle cx="150" cy="60" r="6" fill="#333"/><circle cx="210" cy="60" r="6" fill="#333"/><circle cx="150" cy="125" r="6" fill="#333"/><circle cx="210" cy="125" r="6" fill="#333"/>
+<rect x="142" y="52" width="76" height="81" fill="none" stroke="#c9792d" stroke-width="3"/>
+<path d="M180 15 v35" stroke="#b4443d" stroke-width="5" marker-end="url(#colp)"/>
+<defs><marker id="colp" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b4443d"/></marker></defs>
+</svg></div>
+<div class="formula">P<sub>n0</sub> = 0,85f′<sub>c</sub>(A<sub>g</sub>−A<sub>st</sub>) + f<sub>y</sub>A<sub>st</sub></div>
+<p class="desc">Kapasitas aksial nominal konsentris kolom pendek. Dalam desain, kapasitas perlu direduksi dan dibatasi serta harus mempertimbangkan momen.</p>
+<div class="calc"><h4>Kalkulator Pn0 Kolom</h4><div class="inputs"><label>b (mm)<input id="col_b" type="number" value="400"></label><label>h (mm)<input id="col_h" type="number" value="400"></label><label>Ast (mm²)<input id="col_Ast" type="number" value="2400"></label><label>f'c (MPa)<input id="col_fc" type="number" value="30"></label><label>fy (MPa)<input id="col_fy" type="number" value="420"></label><label>φ<input id="col_phi" type="number" value="0.65" step="0.01"></label></div><button onclick="calcColumnAxial()">Hitung</button><div class="result" id="res_col"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Ratio</span><h3>Rasio Tulangan Kolom</h3></div><div class="card-body">
+<div class="formula">ρ<sub>g</sub> = A<sub>st</sub>/A<sub>g</sub></div>
+<p class="desc">Rasio tulangan longitudinal kolom harus cukup untuk kekuatan dan daktilitas, namun tidak terlalu padat agar beton dapat dipadatkan dengan baik.</p>
+<div class="calc"><h4>Kalkulator Rasio Kolom</h4><div class="inputs"><label>Ast (mm²)<input id="colrho_Ast" type="number" value="2400"></label><label>b (mm)<input id="colrho_b" type="number" value="400"></label><label>h (mm)<input id="colrho_h" type="number" value="400"></label></div><button onclick="calcColumnRho()">Hitung</button><div class="result" id="res_colrho"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Interaction</span><h3>Eksentrisitas Beban Kolom</h3></div><div class="card-body">
+<div class="formula">e = M<sub>u</sub>/P<sub>u</sub></div>
+<p class="desc">Kolom hampir selalu mengalami kombinasi aksial dan momen. Eksentrisitas menunjukkan jarak resultan beban dari pusat penampang.</p>
+<div class="calc"><h4>Kalkulator Eksentrisitas</h4><div class="inputs"><label>Mu (kNm)<input id="ecc_Mu" type="number" value="120"></label><label>Pu (kN)<input id="ecc_Pu" type="number" value="900"></label></div><button onclick="calcEccentricity()">Hitung</button><div class="result" id="res_ecc"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Slenderness</span><h3>Kelangsingan Kolom Sederhana</h3></div><div class="card-body">
+<div class="formula">λ = kL/r ; r ≈ √(I/A)</div>
+<p class="desc">Kelangsingan memengaruhi efek orde dua. Kalkulator ini menghitung radius girasi dan rasio kelangsingan pendekatan.</p>
+<div class="calc"><h4>Kalkulator Kelangsingan</h4><div class="inputs"><label>k<input id="sl_k" type="number" value="1" step="0.1"></label><label>L kolom (m)<input id="sl_L" type="number" value="3.5"></label><label>b (mm)<input id="sl_b" type="number" value="400"></label><label>h arah tekuk (mm)<input id="sl_h" type="number" value="400"></label></div><button onclick="calcSlenderness()">Hitung</button><div class="result" id="res_sl"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="pedestal">
+<div class="section-title"><div class="badge">8</div><h2>Pedestal Beton Bertulang</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Pedestal</span><h3>Tegangan Tekan/Bearing pada Pedestal</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<rect x="125" y="40" width="110" height="35" fill="#666" stroke="#333" stroke-width="3"/>
+<rect x="95" y="75" width="170" height="75" fill="#d9dde0" stroke="#345f7f" stroke-width="3"/>
+<path d="M180 18 v28" stroke="#b4443d" stroke-width="5" marker-end="url(#ped)"/>
+<text x="128" y="170" font-size="13">base plate / pedestal / fondasi</text>
+<defs><marker id="ped" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b4443d"/></marker></defs>
+</svg></div>
+<div class="formula">σ<sub>bearing</sub> = P/A<sub>bearing</sub></div>
+<p class="desc">Pedestal sering menerima beban terpusat dari kolom baja, base plate, mesin, atau elemen pracetak. Tegangan bearing harus dikontrol.</p>
+<div class="calc"><h4>Kalkulator Bearing Stress</h4><div class="inputs"><label>P (kN)<input id="bear_P" type="number" value="800"></label><label>Lebar bearing (mm)<input id="bear_b" type="number" value="300"></label><label>Panjang bearing (mm)<input id="bear_l" type="number" value="300"></label></div><button onclick="calcBearing()">Hitung</button><div class="result" id="res_bear"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Dowel</span><h3>Kapasitas Tarik Dowel Sederhana</h3></div><div class="card-body">
+<div class="formula">T<sub>y</sub> = A<sub>s</sub>f<sub>y</sub></div>
+<p class="desc">Dowel mentransfer gaya dari pedestal ke fondasi atau dari kolom ke pedestal. Kapasitas aktual juga bergantung pada penyaluran, angkur, dan detailing.</p>
+<div class="calc"><h4>Kalkulator Kapasitas Dowel</h4><div class="inputs"><label>Diameter dowel (mm)<input id="dow_d" type="number" value="16"></label><label>Jumlah dowel<input id="dow_n" type="number" value="4"></label><label>fy (MPa)<input id="dow_fy" type="number" value="420"></label><label>φ<input id="dow_phi" type="number" value="0.9" step="0.01"></label></div><button onclick="calcDowel()">Hitung</button><div class="result" id="res_dow"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Pedestal Size</span><h3>Estimasi Luas Pedestal Minimum</h3></div><div class="card-body">
+<div class="formula">A<sub>req</sub> = P/σ<sub>izin</sub></div>
+<p class="desc">Estimasi awal ukuran pedestal dapat dihitung dari beban tekan dibagi tegangan bearing izin.</p>
+<div class="calc"><h4>Kalkulator Area Pedestal</h4><div class="inputs"><label>P (kN)<input id="ped_P" type="number" value="800"></label><label>σ izin (MPa)<input id="ped_sig" type="number" value="10"></label></div><button onclick="calcPedArea()">Hitung</button><div class="result" id="res_pedarea"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="konsol">
+<div class="section-title"><div class="badge">9</div><h2>Konsol / Corbel Beton Bertulang</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Corbel</span><h3>Model Strut-and-Tie Sederhana</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<rect x="70" y="35" width="70" height="120" fill="#d9dde0" stroke="#345f7f" stroke-width="3"/>
+<polygon points="140,70 275,70 140,125" fill="#d9dde0" stroke="#345f7f" stroke-width="3"/>
+<line x1="140" y1="125" x2="275" y2="70" stroke="#c9792d" stroke-width="5"/>
+<line x1="140" y1="82" x2="268" y2="82" stroke="#333" stroke-width="5"/>
+<path d="M260 35 v40" stroke="#b4443d" stroke-width="5" marker-end="url(#cor)"/>
+<text x="160" y="150" font-size="13">tie horizontal + strut diagonal</text>
+<defs><marker id="cor" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b4443d"/></marker></defs>
+</svg></div>
+<div class="formula">T ≈ V<sub>u</sub>a/z</div>
+<p class="desc">Pada konsol pendek, gaya tarik utama dapat diperkirakan dari keseimbangan momen. a adalah jarak beban ke muka kolom, z lengan dalam.</p>
+<div class="calc"><h4>Kalkulator Gaya Tarik Konsol</h4><div class="inputs"><label>Vu (kN)<input id="cor_Vu" type="number" value="250"></label><label>a (mm)<input id="cor_a" type="number" value="250"></label><label>z (mm)<input id="cor_z" type="number" value="360"></label></div><button onclick="calcCorbelTie()">Hitung</button><div class="result" id="res_cor"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Corbel As</span><h3>Tulangan Tarik Utama Konsol</h3></div><div class="card-body">
+<div class="formula">A<sub>s</sub> ≈ T/(φf<sub>y</sub>)</div>
+<p class="desc">Tulangan utama konsol harus diangkur kuat ke kolom/elemen pendukung dan memenuhi detailing corbel.</p>
+<div class="calc"><h4>Kalkulator As Konsol</h4><div class="inputs"><label>T tarik (kN)<input id="coras_T" type="number" value="174"></label><label>fy (MPa)<input id="coras_fy" type="number" value="420"></label><label>φ<input id="coras_phi" type="number" value="0.9" step="0.01"></label></div><button onclick="calcCorbelAs()">Hitung</button><div class="result" id="res_coras"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Bearing</span><h3>Tekanan Bearing pada Konsol</h3></div><div class="card-body">
+<div class="formula">σ = V<sub>u</sub>/A<sub>bearing</sub></div>
+<p class="desc">Area tumpuan pada konsol perlu cukup agar tidak terjadi hancur lokal pada beton atau pelat dudukan.</p>
+<div class="calc"><h4>Kalkulator Bearing Konsol</h4><div class="inputs"><label>Vu (kN)<input id="corb_V" type="number" value="250"></label><label>Lebar bearing (mm)<input id="corb_b" type="number" value="200"></label><label>Panjang bearing (mm)<input id="corb_l" type="number" value="150"></label></div><button onclick="calcCorbelBearing()">Hitung</button><div class="result" id="res_corb"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="detailing">
+<div class="section-title"><div class="badge">10</div><h2>Detailing Tulangan</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Spacing</span><h3>Spasi Bersih Tulangan Balok</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<rect x="65" y="50" width="230" height="90" fill="#d9dde0" stroke="#345f7f" stroke-width="3"/>
+<circle cx="110" cy="115" r="9" fill="#333"/><circle cx="170" cy="115" r="9" fill="#333"/><circle cx="230" cy="115" r="9" fill="#333"/>
+<line x1="119" y1="135" x2="161" y2="135" stroke="#c9792d" stroke-width="3"/>
+<text x="128" y="155" font-size="13" fill="#c9792d">spasi bersih</text>
+</svg></div>
+<div class="formula">s<sub>bersih</sub> = [b − 2cover − 2Ø<sub>sengkang</sub> − nØ<sub>bar</sub>]/(n−1)</div>
+<p class="desc">Spasi bersih harus cukup agar beton dapat mengalir dan dipadatkan di antara tulangan.</p>
+<div class="calc"><h4>Kalkulator Spasi Bersih</h4><div class="inputs"><label>b balok (mm)<input id="clear_b" type="number" value="300"></label><label>cover (mm)<input id="clear_cov" type="number" value="40"></label><label>Ø sengkang (mm)<input id="clear_st" type="number" value="10"></label><label>n batang<input id="clear_n" type="number" value="3"></label><label>Ø bar (mm)<input id="clear_db" type="number" value="20"></label></div><button onclick="calcClearSpacing()">Hitung</button><div class="result" id="res_clear"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Development</span><h3>Panjang Penyaluran Pendekatan</h3></div><div class="card-body">
+<div class="formula">l<sub>d,est</sub> ≈ α d<sub>b</sub></div>
+<p class="desc">Pendekatan awal untuk memahami bahwa semakin besar diameter tulangan, semakin panjang kebutuhan penyaluran. Nilai resmi harus mengikuti standar.</p>
+<div class="calc"><h4>Kalkulator Panjang Penyaluran Estimasi</h4><div class="inputs"><label>Diameter db (mm)<input id="ld_db" type="number" value="16"></label><label>Faktor α<input id="ld_alpha" type="number" value="40"></label></div><button onclick="calcDevelopmentLength()">Hitung</button><div class="result" id="res_ld"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Lap Splice</span><h3>Sambungan Lewatan</h3></div><div class="card-body">
+<div class="formula">l<sub>splice</sub> ≈ faktor × l<sub>d</sub></div>
+<p class="desc">Sambungan lewatan memerlukan panjang cukup agar gaya dapat berpindah dari satu batang ke batang lainnya melalui lekatan beton.</p>
+<div class="calc"><h4>Kalkulator Lap Splice Estimasi</h4><div class="inputs"><label>ld (mm)<input id="lap_ld" type="number" value="640"></label><label>Faktor<input id="lap_fac" type="number" value="1.3" step="0.1"></label></div><button onclick="calcLapSplice()">Hitung</button><div class="result" id="res_lap"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Checklist</span><h3>Checklist Detailing Dasar</h3></div><div class="card-body">
+<table><tr><th>No.</th><th>Item pemeriksaan</th></tr><tr><td>1</td><td>Selimut beton sesuai kondisi lingkungan dan elemen</td></tr><tr><td>2</td><td>Spasi bersih tulangan cukup untuk pengecoran</td></tr><tr><td>3</td><td>Tulangan tarik, tekan, dan geser memenuhi kebutuhan</td></tr><tr><td>4</td><td>Sengkang rapat pada daerah tumpuan/plastis</td></tr><tr><td>5</td><td>Panjang penyaluran dan sambungan lewatan cukup</td></tr><tr><td>6</td><td>Kait, angkur, dan dowel digambar jelas</td></tr><tr><td>7</td><td>Detail tulangan tidak menyebabkan congestion</td></tr><tr><td>8</td><td>Detail sesuai urutan konstruksi dan kemudahan pemadatan beton</td></tr></table>
+</div></div>
+</div>
+</section>
+
+<section id="layan">
+<div class="section-title"><div class="badge">11</div><h2>Kontrol Layan: Lendutan dan Retak</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Deflection</span><h3>Rasio Bentang terhadap Tebal</h3></div><div class="card-body">
+<div class="formula">L/h</div>
+<p class="desc">Rasio bentang terhadap tebal sering digunakan sebagai kontrol awal lendutan. Rasio terlalu besar dapat menyebabkan lendutan berlebihan.</p>
+<div class="calc"><h4>Kalkulator L/h</h4><div class="inputs"><label>Bentang L (m)<input id="lh_L" type="number" value="6"></label><label>Tebal/tinggi h (mm)<input id="lh_h" type="number" value="500"></label></div><button onclick="calcLh()">Hitung</button><div class="result" id="res_lh"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Crack</span><h3>Estimasi Jarak Tulangan terhadap Retak</h3></div><div class="card-body">
+<div class="formula">Kontrol retak dipengaruhi spasi, diameter, tegangan baja, cover, dan mutu beton</div>
+<p class="desc">Kalkulator ini hanya memberi indikator sederhana bahwa spasi tulangan yang terlalu besar dapat memperbesar lebar retak.</p>
+<div class="calc"><h4>Indikator Spasi Tulangan</h4><div class="inputs"><label>Spasi tulangan (mm)<input id="cr_s" type="number" value="200"></label><label>Batas pembelajaran (mm)<input id="cr_lim" type="number" value="250"></label></div><button onclick="calcCrackIndicator()">Cek</button><div class="result" id="res_cr"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Durability</span><h3>Kontrol Selimut Beton</h3></div><div class="card-body">
+<div class="formula">cover<sub>pakai</sub> ≥ cover<sub>minimum</sub></div>
+<p class="desc">Selimut beton melindungi tulangan dari korosi dan api, serta membantu lekatan tulangan.</p>
+<div class="calc"><h4>Cek Cover</h4><div class="inputs"><label>Cover pakai (mm)<input id="cov_use" type="number" value="40"></label><label>Cover minimum (mm)<input id="cov_min" type="number" value="30"></label></div><button onclick="calcCoverCheck()">Cek</button><div class="result" id="res_cov"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="ringkasan">
+<div class="section-title"><div class="badge">Σ</div><h2>Ringkasan Rumus Dasar Perencanaan Beton Bertulang</h2></div>
+<div class="summary"><table>
+<tr><th>No.</th><th>Kelompok</th><th>Rumus</th><th>Kegunaan</th></tr>
+<tr><td>1</td><td>Beton</td><td>Ec≈4700√f'c</td><td>Modulus elastisitas beton normal</td></tr>
+<tr><td>2</td><td>Tulangan</td><td>Abar=πd²/4</td><td>Luas batang tulangan</td></tr>
+<tr><td>3</td><td>Tinggi efektif</td><td>d=h-cover-Øsengkang-Øbar/2</td><td>Jarak serat tekan ke pusat tulangan tarik</td></tr>
+<tr><td>4</td><td>Beban garis</td><td>w=q×btributary</td><td>Distribusi beban pelat ke balok</td></tr>
+<tr><td>5</td><td>Kombinasi</td><td>U=1,2D+1,6L</td><td>Contoh beban terfaktor gravitasi</td></tr>
+<tr><td>6</td><td>Balok sederhana</td><td>Mu=wuL²/8, Vu=wuL/2</td><td>Efek beban balok sederhana</td></tr>
+<tr><td>7</td><td>Kuat desain</td><td>φRn≥Ru</td><td>Syarat desain kekuatan</td></tr>
+<tr><td>8</td><td>Regangan</td><td>εs=(d-c)/c×εcu</td><td>Kontrol daktilitas lentur</td></tr>
+<tr><td>9</td><td>Gaya tekan</td><td>C=0,85f'cab</td><td>Blok tekan beton</td></tr>
+<tr><td>10</td><td>Lentur balok</td><td>Mn=Asfy(d-a/2)</td><td>Kapasitas momen nominal</td></tr>
+<tr><td>11</td><td>As estimasi</td><td>As≈Mu/(φfyjd)</td><td>Estimasi kebutuhan tulangan tarik</td></tr>
+<tr><td>12</td><td>Rasio tulangan</td><td>ρ=As/(bd)</td><td>Proporsi tulangan tarik</td></tr>
+<tr><td>13</td><td>Geser beton</td><td>Vc≈0,17√f'c bwd</td><td>Kapasitas geser beton pendekatan</td></tr>
+<tr><td>14</td><td>Sengkang</td><td>s=Avfytd/Vs</td><td>Spasi sengkang vertikal</td></tr>
+<tr><td>15</td><td>Pelat</td><td>Lpanjang/Lpendek≥2 → satu arah</td><td>Klasifikasi perilaku pelat</td></tr>
+<tr><td>16</td><td>As pelat</td><td>As/m=1000Abar/s</td><td>Luas tulangan per meter</td></tr>
+<tr><td>17</td><td>Kolom</td><td>Pn0=0,85f'c(Ag-Ast)+fyAst</td><td>Kapasitas aksial kolom pendek</td></tr>
+<tr><td>18</td><td>Kolom</td><td>ρg=Ast/Ag</td><td>Rasio tulangan longitudinal kolom</td></tr>
+<tr><td>19</td><td>Eksentrisitas</td><td>e=Mu/Pu</td><td>Indikasi kombinasi aksial-momen</td></tr>
+<tr><td>20</td><td>Pedestal</td><td>σ=P/Abearing</td><td>Tegangan bearing</td></tr>
+<tr><td>21</td><td>Konsol</td><td>T≈Vu a/z</td><td>Gaya tarik utama corbel</td></tr>
+<tr><td>22</td><td>Detailing</td><td>sbersih=[b-2c-2Øs-nØ]/(n-1)</td><td>Spasi bersih tulangan</td></tr>
+<tr><td>23</td><td>Penyaluran</td><td>ld,est≈αdb</td><td>Estimasi panjang penyaluran awal</td></tr>
+<tr><td>24</td><td>Layan</td><td>L/h</td><td>Indikator awal kontrol lendutan</td></tr>
+</table></div>
+</section>
+
+<footer><strong>Catatan:</strong> halaman ini merupakan media pembelajaran dasar. Untuk perencanaan struktur beton bertulang sebenarnya, gunakan standar beton bertulang yang berlaku, analisis struktur lengkap, kombinasi beban resmi, pemeriksaan kekuatan dan layan, serta detailing yang memenuhi ketentuan daktilitas dan durabilitas.</footer>
+</main>
+
+<script>
+function e(id){return document.getElementById(id)}
+function v(id){return parseFloat(e(id).value)}
+function put(id,html){e(id).innerHTML=html}
+function fmt(x,n=3){return Number.isFinite(x)?x.toLocaleString('id-ID',{maximumFractionDigits:n}):'Input tidak valid'}
+function okText(ok){return `<b style="color:${ok?'#2f7462':'#b4443d'}">${ok?'MEMENUHI':'TIDAK MEMENUHI'}</b>`}
+
+function calcEc(){let Ec=4700*Math.sqrt(v('ec_fc'));put('res_ec',`<b>Ec ≈ ${fmt(Ec,0)} MPa</b><br>≈ ${fmt(Ec/1000,2)} GPa.`)}
+function calcBarArea(){let A=Math.PI*Math.pow(v('bar_d'),2)/4,At=A*v('bar_n');put('res_bar',`<b>A 1 batang = ${fmt(A,2)} mm²</b><br><b>Total As = ${fmt(At,2)} mm²</b>`)}
+function calcEffectiveDepth(){let d=v('eff_h')-v('eff_cov')-v('eff_st')-v('eff_bar')/2;put('res_eff',`<b>d = ${fmt(d,2)} mm</b>`)}
+function calcLineLoad(){let w=v('line_q')*v('line_b');put('res_line',`<b>w = ${fmt(w,3)} kN/m</b>`)}
+function calcFactoredLoad(){let U=1.2*v('u_D')+1.6*v('u_L');put('res_u',`<b>U = ${fmt(U,3)}</b> satuan mengikuti input.`)}
+function calcBeamActions(){let w=v('beam_wu'),L=v('beam_L'),M=w*L*L/8,V=w*L/2;put('res_beamact',`<b>Mu = ${fmt(M,3)} kNm</b><br><b>Vu = ${fmt(V,3)} kN</b>`)}
+function calcStrengthCheck(){let cap=v('phi_Rn')*v('phi_phi'), ok=cap>=v('phi_Ru');put('res_phi',`<b>φRn = ${fmt(cap,3)}</b><br>Ru = ${fmt(v('phi_Ru'),3)} → ${okText(ok)}`)}
+function calcSteelStrain(){let eps=(v('strain_d')-v('strain_c'))/v('strain_c')*v('strain_ecu');put('res_strain',`<b>εs = ${fmt(eps,6)}</b><br>≈ ${fmt(eps*1e6,0)} microstrain.`)}
+function calcCT(){let C=0.85*v('ct_fc')*v('ct_a')*v('ct_b')/1000,T=v('ct_As')*v('ct_fy')/1000;put('res_ct',`<b>C = ${fmt(C,2)} kN</b><br><b>T = ${fmt(T,2)} kN</b><br>Selisih C−T = ${fmt(C-T,2)} kN.`)}
+function calcBeamFlexure(){let b=v('flex_b'),d=v('flex_d'),As=v('flex_As'),fc=v('flex_fc'),fy=v('flex_fy'),phi=v('flex_phi');let a=As*fy/(0.85*fc*b);let Mn=As*fy*(d-a/2)/1e6;let phMn=phi*Mn;put('res_flex',`<b>a = ${fmt(a,2)} mm</b><br><b>Mn = ${fmt(Mn,3)} kNm</b><br><b>φMn = ${fmt(phMn,3)} kNm</b>`)}
+function calcAsRequired(){let Mu=v('as_Mu')*1e6, As=Mu/(v('as_phi')*v('as_fy')*v('as_j')*v('as_d'));put('res_asreq',`<b>As estimasi = ${fmt(As,2)} mm²</b><br>Perlu cek ulang kapasitas nominal dan detailing.`)}
+function calcBarSelection(){let Abar=Math.PI*Math.pow(v('sel_d'),2)/4,n=v('sel_As')/Abar;put('res_sel',`<b>Abar = ${fmt(Abar,2)} mm²</b><br>Kebutuhan n = ${fmt(n,2)} batang → pakai minimal <b>${Math.ceil(n)} batang</b>. Total As pakai = ${fmt(Math.ceil(n)*Abar,2)} mm².`)}
+function calcRho(){let rho=v('rho_As')/(v('rho_b')*v('rho_d'));put('res_rho',`<b>ρ = ${fmt(rho,5)}</b><br>= ${fmt(rho*100,3)}%.`)}
+function calcVc(){let Vc=0.17*Math.sqrt(v('vc_fc'))*v('vc_bw')*v('vc_d')/1000;put('res_vc',`<b>Vc ≈ ${fmt(Vc,2)} kN</b><br><b>φVc ≈ ${fmt(Vc*v('vc_phi'),2)} kN</b>`)}
+function calcStirrupSpacing(){let Vu=v('st_Vu'),Vc=v('st_Vc'),phi=v('st_phi');let VsReq=Vu/phi-Vc;if(VsReq<=0){put('res_st',`<b>Vs required ≤ 0</b><br>Secara kekuatan sederhana, kontribusi beton cukup; tetap perlu sengkang minimum/detailing.`);return;}let s=v('st_Av')*v('st_fyt')*v('st_d')/(VsReq*1000);put('res_st',`<b>Vs required = ${fmt(VsReq,2)} kN</b><br><b>s teoritis = ${fmt(s,1)} mm</b><br>Pilih spasi lebih kecil dan cek batas maksimum.`)}
+function calcSpacingCheck(){let ok=v('scheck_s')<=v('scheck_lim');put('res_scheck',`s pakai = ${fmt(v('scheck_s'),1)} mm; s izin = ${fmt(v('scheck_lim'),1)} mm → ${okText(ok)}`)}
+function calcSlabType(){let lx=v('slab_lx'),ly=v('slab_ly'),ratio=Math.max(lx,ly)/Math.min(lx,ly);let type=ratio>=2?'pelat satu arah':'pelat dua arah';put('res_slabtype',`<b>Rasio bentang = ${fmt(ratio,3)}</b><br>Klasifikasi pendekatan: <b>${type}</b>.`)}
+function calcOneWaySlabMoment(){let M=v('slab_wu')*Math.pow(v('slab_L'),2)/8;put('res_slabM',`<b>Mu ≈ ${fmt(M,3)} kNm per meter lebar</b>`)}
+function calcSlabAs(){let Abar=Math.PI*Math.pow(v('slabas_d'),2)/4,Asm=1000*Abar/v('slabas_s');put('res_slabAs',`<b>As = ${fmt(Asm,2)} mm²/m</b><br>Abar = ${fmt(Abar,2)} mm².`)}
+function calcSlabMinAs(){let As=v('slabmin_rho')*v('slabmin_b')*v('slabmin_h');put('res_slabmin',`<b>As,min = ${fmt(As,2)} mm²</b> untuk strip yang dihitung.`)}
+function calcColumnAxial(){let Ag=v('col_b')*v('col_h'),Ast=v('col_Ast'),Pn=(0.85*v('col_fc')*(Ag-Ast)+v('col_fy')*Ast)/1000,phiPn=Pn*v('col_phi');put('res_col',`<b>Ag = ${fmt(Ag,0)} mm²</b><br><b>Pn0 = ${fmt(Pn,2)} kN</b><br><b>φPn0 = ${fmt(phiPn,2)} kN</b><br>Untuk desain nyata, cek juga momen dan batas kapasitas aksial.`)}
+function calcColumnRho(){let rho=v('colrho_Ast')/(v('colrho_b')*v('colrho_h'));put('res_colrho',`<b>ρg = ${fmt(rho,5)}</b><br>= ${fmt(rho*100,3)}%.`)}
+function calcEccentricity(){let e_mm=v('ecc_Mu')/v('ecc_Pu')*1000;put('res_ecc',`<b>e = ${fmt(e_mm,2)} mm</b><br>Semakin besar e, semakin dominan efek lentur pada kolom.`)}
+function calcSlenderness(){let L=v('sl_L')*1000,k=v('sl_k'),b=v('sl_b'),h=v('sl_h');let A=b*h,I=b*Math.pow(h,3)/12,r=Math.sqrt(I/A),lam=k*L/r;put('res_sl',`<b>r ≈ ${fmt(r,2)} mm</b><br><b>λ = kL/r ≈ ${fmt(lam,2)}</b>`)}
+function calcBearing(){let sig=v('bear_P')*1000/(v('bear_b')*v('bear_l'));put('res_bear',`<b>σbearing = ${fmt(sig,3)} MPa</b>`)}
+function calcDowel(){let Abar=Math.PI*Math.pow(v('dow_d'),2)/4,cap=v('dow_phi')*Abar*v('dow_n')*v('dow_fy')/1000;put('res_dow',`<b>Kapasitas tarik desain ≈ ${fmt(cap,2)} kN</b><br>Perlu cek penyaluran/angkur.`)}
+function calcPedArea(){let A=v('ped_P')*1000/v('ped_sig');let side=Math.sqrt(A);put('res_pedarea',`<b>Areq = ${fmt(A,1)} mm²</b><br>Jika persegi, sisi ≈ ${fmt(side,1)} mm.`)}
+function calcCorbelTie(){let T=v('cor_Vu')*v('cor_a')/v('cor_z');put('res_cor',`<b>T ≈ ${fmt(T,2)} kN</b>`);e('coras_T').value=T.toFixed(2)}
+function calcCorbelAs(){let As=v('coras_T')*1000/(v('coras_phi')*v('coras_fy'));put('res_coras',`<b>As utama ≈ ${fmt(As,2)} mm²</b>`)}
+function calcCorbelBearing(){let sig=v('corb_V')*1000/(v('corb_b')*v('corb_l'));put('res_corb',`<b>σ bearing = ${fmt(sig,3)} MPa</b>`)}
+function calcClearSpacing(){let b=v('clear_b'),cov=v('clear_cov'),st=v('clear_st'),n=v('clear_n'),db=v('clear_db');if(n<=1){put('res_clear','Jumlah batang harus lebih dari 1 untuk menghitung spasi antar batang.');return;}let s=(b-2*cov-2*st-n*db)/(n-1);put('res_clear',`<b>Spasi bersih = ${fmt(s,2)} mm</b>`)}
+function calcDevelopmentLength(){let ld=v('ld_alpha')*v('ld_db');put('res_ld',`<b>ld estimasi = ${fmt(ld,1)} mm</b><br>= ${fmt(ld/1000,3)} m.`)}
+function calcLapSplice(){let l=v('lap_ld')*v('lap_fac');put('res_lap',`<b>Lap splice estimasi = ${fmt(l,1)} mm</b><br>= ${fmt(l/1000,3)} m.`)}
+function calcLh(){let ratio=v('lh_L')*1000/v('lh_h');put('res_lh',`<b>L/h = ${fmt(ratio,2)}</b>`)}
+function calcCrackIndicator(){let ok=v('cr_s')<=v('cr_lim');put('res_cr',`Spasi = ${fmt(v('cr_s'),1)} mm; batas pembelajaran = ${fmt(v('cr_lim'),1)} mm → ${okText(ok)}`)}
+function calcCoverCheck(){let ok=v('cov_use')>=v('cov_min');put('res_cov',`Cover pakai = ${fmt(v('cov_use'),1)} mm; minimum = ${fmt(v('cov_min'),1)} mm → ${okText(ok)}`)}
+
+window.addEventListener('load',()=>{[
+calcEc,calcBarArea,calcEffectiveDepth,calcLineLoad,calcFactoredLoad,calcBeamActions,calcStrengthCheck,calcSteelStrain,calcCT,calcBeamFlexure,calcAsRequired,calcBarSelection,calcRho,calcVc,calcStirrupSpacing,calcSpacingCheck,calcSlabType,calcOneWaySlabMoment,calcSlabAs,calcSlabMinAs,calcColumnAxial,calcColumnRho,calcEccentricity,calcSlenderness,calcBearing,calcDowel,calcPedArea,calcCorbelTie,calcCorbelAs,calcCorbelBearing,calcClearSpacing,calcDevelopmentLength,calcLapSplice,calcLh,calcCrackIndicator,calcCoverCheck
+].forEach(fn=>{try{fn()}catch(err){}})})
+</script>
+</body>
+</html>

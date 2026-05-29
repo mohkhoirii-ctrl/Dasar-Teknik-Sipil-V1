@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dasar Gambar Teknik Interaktif - Teknik Sipil</title>
+<style>
+:root{
+  --bg:#f4f7fb;--card:#fff;--ink:#21313d;--muted:#637383;--line:#dce4ec;
+  --accent:#255f8f;--accent2:#d6862d;--accent3:#2f7669;--soft:#eaf3fb;--soft2:#fff3e6;
+  --danger:#b4443d;--shadow:0 10px 25px rgba(25,48,70,.1);--radius:18px
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 7% 3%,rgba(37,95,143,.15),transparent 31%),radial-gradient(circle at 94% 2%,rgba(214,134,45,.16),transparent 30%),var(--bg);color:var(--ink);line-height:1.55}
+header{padding:46px 24px 34px;color:white;background:linear-gradient(135deg,#13304b,#255f8f 52%,#2f7669);position:relative;overflow:hidden}
+header:before{content:"";position:absolute;right:-140px;top:-190px;width:480px;height:480px;border-radius:50%;border:60px solid rgba(255,255,255,.1)}
+header:after{content:"";position:absolute;left:-80px;bottom:-130px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero{max-width:1220px;margin:auto;position:relative;z-index:2}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:13px;font-weight:800;opacity:.9}
+h1{margin:10px 0 14px;font-size:clamp(30px,5vw,54px);line-height:1.05}
+.subtitle{font-size:18px;max-width:1000px;opacity:.95}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:9px 13px;border-radius:999px;font-size:14px;font-weight:700}
+main{max-width:1220px;margin:0 auto;padding:28px 18px 60px}
+nav{margin-top:-26px;position:relative;z-index:5}
+.navbox{background:var(--card);box-shadow:var(--shadow);border-radius:var(--radius);padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;border:1px solid rgba(0,0,0,.05)}
+.navbox a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:12px;background:var(--soft);font-weight:750;font-size:14px}
+.navbox a:hover{background:#d9eafa}
+section{margin-top:28px}.section-title{display:flex;align-items:center;gap:12px;margin:34px 0 15px}
+.badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:white;font-weight:900;box-shadow:0 5px 12px rgba(37,95,143,.28);flex:0 0 auto}
+h2{margin:0;font-size:clamp(23px,3vw,34px)}
+.intro-card,.concept-card{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.concept-map{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto;padding:18px;background:#14283a;color:#eef7ff;border-radius:14px;font-size:14px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--radius);border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);overflow:hidden}
+.card-head{padding:18px 18px 12px;background:linear-gradient(135deg,#fff,#eef6fb);border-bottom:1px solid var(--line)}
+.card-head h3{margin:0 0 6px;font-size:21px}
+.tag{display:inline-block;font-size:12px;color:#fff;background:var(--accent2);border-radius:999px;padding:4px 9px;font-weight:800}
+.card-body{padding:16px 18px 18px}.formula{text-align:center;font-size:22px;font-weight:900;color:#174b6f;background:var(--soft);border:1px solid #cfe0ef;padding:14px 8px;border-radius:12px;margin:8px 0 15px;overflow:auto}
+.desc{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid #dce4ec;padding:8px;text-align:left;vertical-align:top}
+th{background:#eaf3fb;color:#174b6f}
+.sketch{background:#fbfdff;border:1px dashed #c9d4df;border-radius:14px;padding:10px;margin:12px 0 14px;min-height:145px;display:grid;place-items:center}
+svg{max-width:100%;height:auto}.calc{margin-top:14px;padding:14px;border-radius:14px;background:#eef7f8;border:1px solid #c9dfe1}
+.calc h4{margin:0 0 10px;color:#174b55;font-size:16px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#3a5660}
+input,select{padding:9px 10px;border:1px solid #bfd4d8;border-radius:10px;font-size:14px;background:white;color:var(--ink);width:100%}
+button{margin-top:10px;width:100%;border:none;padding:11px 14px;border-radius:12px;font-weight:900;color:white;background:linear-gradient(135deg,var(--accent),#174b6f);cursor:pointer;font-size:14px}
+button:hover{filter:brightness(.95)}
+.result{margin-top:10px;background:#fff;border:1px solid #c9dfe1;border-radius:12px;padding:10px;min-height:42px;font-size:14px;color:#174b55}
+.note{font-size:13px;color:#6b552e;background:#fff7e7;border:1px solid #ead8b7;border-radius:12px;padding:10px;margin-top:10px}
+.summary{overflow:auto;background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06)}
+.diagram-wrap{background:white;border:1px solid #d9e0e6;border-radius:16px;padding:12px;box-shadow:0 5px 14px rgba(0,0,0,.05);margin-top:12px;overflow:auto}
+.diagram-wrap svg{min-width:700px}
+footer{padding:28px 18px 45px;color:var(--muted);text-align:center;font-size:14px}
+@media(max-width:520px){main{padding:22px 12px 50px}.grid{grid-template-columns:1fr}.concept-map{font-size:12px}header{padding:34px 18px 30px}.formula{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+  <div class="eyebrow">Teknik Sipil • Media Pembelajaran Interaktif</div>
+  <h1>Dasar-Dasar Gambar Teknik</h1>
+  <p class="subtitle">Media interaktif untuk memahami prinsip gambar teknik, standar garis, huruf dan angka, skala, proyeksi ortogonal, tampak, potongan, dimensi, simbol bahan, toleransi, etiket gambar, layout lembar, serta contoh kalkulator dasar untuk membaca dan menyusun gambar teknik.</p>
+  <div class="toolbar"><span class="chip">Standar Gambar</span><span class="chip">Skala & Proyeksi</span><span class="chip">Dimensi & Simbol</span><span class="chip">Kalkulator Interaktif</span></div>
+</div>
+</header>
+<main>
+<nav><div class="navbox">
+<a href="#konsep">Peta Konsep</a><a href="#standar">1. Standar</a><a href="#garis">2. Jenis Garis</a><a href="#skala">3. Skala</a><a href="#proyeksi">4. Proyeksi</a><a href="#tampak">5. Tampak</a><a href="#potongan">6. Potongan</a><a href="#dimensi">7. Dimensi</a><a href="#simbol">8. Simbol</a><a href="#toleransi">9. Toleransi</a><a href="#layout">10. Layout</a><a href="#ringkasan">Ringkasan</a>
+</div></nav>
+
+<section id="intro"><div class="intro-card">
+<h2>Pengantar Gambar Teknik</h2>
+<p>Gambar teknik adalah bahasa grafis yang digunakan untuk menyampaikan informasi bentuk, ukuran, posisi, material, spesifikasi, dan cara pelaksanaan suatu objek teknik secara jelas, terukur, dan tidak ambigu. Dalam teknik sipil, gambar teknik digunakan pada gambar arsitektur, struktur, jalan, jembatan, drainase, utilitas, mekanikal-elektrikal, detail sambungan, shop drawing, as-built drawing, dan dokumen pelaksanaan proyek.</p>
+<p>Tujuan utama gambar teknik adalah memastikan semua pihak memahami objek yang sama: perencana menggambarkan maksud desain, kontraktor menerjemahkan ke pekerjaan lapangan, pengawas memeriksa kesesuaian, dan owner menerima hasil pekerjaan. Karena itu, mahasiswa perlu memahami standar garis, skala, proyeksi, potongan, dimensi, simbol, toleransi, serta etiket gambar.</p>
+</div></section>
+
+<section id="konsep"><div class="section-title"><div class="badge">0</div><h2>Peta Konsep Gambar Teknik</h2></div>
+<div class="concept-card"><div class="concept-map">DASAR-DASAR GAMBAR TEKNIK
+│
+├── 1. Fungsi dan Standar Gambar
+│   ├── Bahasa teknik
+│   ├── Komunikasi desain
+│   ├── Standar nasional/internasional
+│   └── Konsistensi simbol dan ukuran
+│
+├── 2. Media, Format, dan Etiket
+│   ├── Ukuran kertas A0-A4
+│   ├── Orientasi portrait/landscape
+│   ├── Margin
+│   ├── Kop/etiket gambar
+│   └── Nomor revisi
+│
+├── 3. Garis, Huruf, dan Angka
+│   ├── Garis benda
+│   ├── Garis tersembunyi
+│   ├── Garis sumbu
+│   ├── Garis ukuran
+│   ├── Garis potong
+│   └── Lettering
+│
+├── 4. Skala Gambar
+│   ├── Skala pengecilan
+│   ├── Skala pembesaran
+│   ├── Skala nyata
+│   └── Konversi ukuran gambar-lapangan
+│
+├── 5. Proyeksi dan Tampak
+│   ├── Proyeksi ortogonal
+│   ├── Proyeksi isometri
+│   ├── Tampak depan
+│   ├── Tampak atas
+│   ├── Tampak samping
+│   └── Koordinasi antar tampak
+│
+├── 6. Potongan dan Detail
+│   ├── Section
+│   ├── Detail callout
+│   ├── Hatch material
+│   └── Potongan penuh/sebagian
+│
+├── 7. Dimensi dan Notasi
+│   ├── Garis ukur
+│   ├── Angka ukuran
+│   ├── Elevasi
+│   ├── Grid
+│   ├── Level
+│   └── Leader note
+│
+├── 8. Simbol Teknik Sipil
+│   ├── Beton
+│   ├── Baja
+│   ├── Tanah
+│   ├── Pasangan bata
+│   ├── Air/drainase
+│   └── Utilitas
+│
+└── 9. Kontrol Kualitas Gambar
+    ├── Kesesuaian skala
+    ├── Kelengkapan dimensi
+    ├── Konsistensi simbol
+    ├── Revisi
+    └── Clash antar disiplin</div></div></section>
+
+<section id="standar"><div class="section-title"><div class="badge">1</div><h2>Fungsi dan Standar Gambar Teknik</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Fungsi</span><h3>Gambar sebagai Bahasa Teknik</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 150">
+<rect x="50" y="38" width="260" height="84" rx="8" fill="#fff" stroke="#255f8f" stroke-width="3"/>
+<line x1="80" y1="95" x2="280" y2="95" stroke="#255f8f" stroke-width="4"/>
+<rect x="115" y="60" width="60" height="35" fill="#eaf3fb" stroke="#255f8f" stroke-width="3"/>
+<rect x="190" y="50" width="55" height="45" fill="#fff3e6" stroke="#d6862d" stroke-width="3"/>
+<text x="82" y="135" font-size="13">bentuk + ukuran + material + catatan</text>
+</svg></div>
+<p class="desc">Gambar teknik harus jelas, terukur, konsisten, dan dapat dibaca oleh semua pihak yang terlibat dalam proyek. Gambar yang baik mengurangi salah tafsir, pekerjaan ulang, klaim, dan kesalahan pelaksanaan.</p>
+<table><tr><th>Aspek</th><th>Makna</th></tr><tr><td>Objek</td><td>Menunjukkan bentuk dan posisi</td></tr><tr><td>Ukuran</td><td>Memberikan dimensi yang dapat dilaksanakan</td></tr><tr><td>Material</td><td>Menjelaskan jenis bahan</td></tr><tr><td>Spesifikasi</td><td>Menjelaskan mutu, toleransi, dan metode</td></tr><tr><td>Revisi</td><td>Mencatat perubahan desain</td></tr></table>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Kertas</span><h3>Ukuran Kertas Seri A</h3></div><div class="card-body">
+<div class="formula">A(n+1) = 1/2 × A(n)</div>
+<p class="desc">Ukuran kertas seri A memiliki rasio sisi √2. Setiap ukuran berikutnya adalah setengah dari ukuran sebelumnya.</p>
+<table><tr><th>Format</th><th>Ukuran mm</th><th>Penggunaan umum</th></tr><tr><td>A0</td><td>841 × 1189</td><td>Gambar besar/master plan</td></tr><tr><td>A1</td><td>594 × 841</td><td>Denah/site plan</td></tr><tr><td>A2</td><td>420 × 594</td><td>Gambar kerja</td></tr><tr><td>A3</td><td>297 × 420</td><td>Detail dan laporan</td></tr><tr><td>A4</td><td>210 × 297</td><td>Dokumen teks</td></tr></table>
+<div class="calc"><h4>Kalkulator Luas Kertas</h4><div class="inputs"><label>Format<select id="paper"><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="A4">A4</option></select></label></div><button onclick="calcPaper()">Hitung</button><div class="result" id="res_paper"></div></div>
+</div></div>
+</div></section>
+
+<section id="garis"><div class="section-title"><div class="badge">2</div><h2>Jenis Garis, Huruf, dan Angka</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Line Type</span><h3>Standar Jenis Garis</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<line x1="50" y1="30" x2="310" y2="30" stroke="#21313d" stroke-width="5"/><text x="55" y="50" font-size="12">garis benda/nyata</text>
+<line x1="50" y1="70" x2="310" y2="70" stroke="#21313d" stroke-width="3" stroke-dasharray="12 8"/><text x="55" y="90" font-size="12">garis tersembunyi</text>
+<line x1="50" y1="110" x2="310" y2="110" stroke="#255f8f" stroke-width="3" stroke-dasharray="20 6 4 6"/><text x="55" y="130" font-size="12">garis sumbu</text>
+<line x1="50" y1="150" x2="310" y2="150" stroke="#d6862d" stroke-width="2"/><text x="55" y="166" font-size="12">garis ukuran/bantu</text>
+</svg></div>
+<p class="desc">Perbedaan jenis dan tebal garis membantu pembaca memahami mana bagian terlihat, tersembunyi, sumbu, potongan, ukuran, atau referensi.</p>
+<table><tr><th>Jenis garis</th><th>Fungsi</th></tr><tr><td>Garis tebal kontinu</td><td>Kontur/benda terlihat</td></tr><tr><td>Garis putus-putus</td><td>Bagian tersembunyi</td></tr><tr><td>Garis rantai</td><td>Sumbu/simetri</td></tr><tr><td>Garis tipis</td><td>Dimensi, hatch, leader, konstruksi</td></tr></table>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Lettering</span><h3>Tinggi Huruf dan Ketebalan Garis</h3></div><div class="card-body">
+<div class="formula">Tebal garis huruf ≈ h / 10</div>
+<p class="desc">Lettering harus terbaca saat dicetak. Tinggi huruf judul, subjudul, dimensi, dan catatan perlu konsisten.</p>
+<div class="calc"><h4>Kalkulator Tebal Garis Huruf</h4><div class="inputs"><label>Tinggi huruf h (mm)<input id="txt_h" type="number" value="3.5"></label></div><button onclick="calcText()">Hitung</button><div class="result" id="res_text"></div></div>
+</div></div>
+</div></section>
+
+<section id="skala"><div class="section-title"><div class="badge">3</div><h2>Skala Gambar</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Scale</span><h3>Hubungan Ukuran Gambar dan Ukuran Nyata</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 150">
+<rect x="70" y="45" width="90" height="55" fill="#eaf3fb" stroke="#255f8f" stroke-width="3"/><rect x="205" y="30" width="105" height="85" fill="#fff3e6" stroke="#d6862d" stroke-width="3"/>
+<line x1="70" y1="120" x2="160" y2="120" stroke="#255f8f" stroke-width="2"/><line x1="205" y1="130" x2="310" y2="130" stroke="#d6862d" stroke-width="2"/>
+<text x="80" y="138" font-size="12">gambar</text><text x="225" y="145" font-size="12">objek nyata</text>
+</svg></div>
+<div class="formula">Ukuran gambar = Ukuran nyata / N</div>
+<p class="desc">Pada skala 1:N, ukuran pada gambar adalah ukuran nyata dibagi N. Misalnya skala 1:100 berarti 1 cm pada gambar mewakili 100 cm di lapangan.</p>
+<div class="calc"><h4>Kalkulator Ukuran pada Gambar</h4><div class="inputs"><label>Ukuran nyata (m)<input id="scale_real" type="number" value="12"></label><label>Skala 1 : N<input id="scale_N" type="number" value="100"></label></div><button onclick="calcDrawingSize()">Hitung</button><div class="result" id="res_scale"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Real Size</span><h3>Ukuran Nyata dari Gambar</h3></div><div class="card-body">
+<div class="formula">Ukuran nyata = Ukuran gambar × N</div>
+<p class="desc">Rumus ini digunakan saat membaca gambar cetak: ukuran yang diukur pada kertas dikalikan angka skala.</p>
+<div class="calc"><h4>Kalkulator Ukuran Nyata</h4><div class="inputs"><label>Ukuran gambar (cm)<input id="real_draw" type="number" value="8.5"></label><label>Skala 1 : N<input id="real_N" type="number" value="200"></label></div><button onclick="calcRealSize()">Hitung</button><div class="result" id="res_real"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Scale Bar</span><h3>Panjang Scale Bar</h3></div><div class="card-body">
+<div class="formula">Panjang di kertas = Panjang lapangan / N</div>
+<p class="desc">Scale bar tetap membantu pembacaan jika gambar diperbesar atau diperkecil, selama scale bar ikut tercetak.</p>
+<div class="calc"><h4>Kalkulator Scale Bar</h4><div class="inputs"><label>Panjang lapangan (m)<input id="bar_field" type="number" value="10"></label><label>Skala 1 : N<input id="bar_N" type="number" value="100"></label></div><button onclick="calcScaleBar()">Hitung</button><div class="result" id="res_bar"></div></div>
+</div></div>
+</div></section>
+
+<section id="proyeksi"><div class="section-title"><div class="badge">4</div><h2>Proyeksi Ortogonal dan Isometri</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Orthographic</span><h3>Proyeksi Ortogonal</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<rect x="40" y="65" width="90" height="60" fill="#eaf3fb" stroke="#255f8f" stroke-width="3"/><text x="55" y="145" font-size="12">tampak depan</text>
+<rect x="150" y="65" width="90" height="60" fill="#fff3e6" stroke="#d6862d" stroke-width="3"/><text x="168" y="145" font-size="12">samping</text>
+<rect x="40" y="15" width="90" height="35" fill="#eef7f5" stroke="#2f7669" stroke-width="3"/><text x="60" y="10" font-size="12">atas</text>
+<line x1="130" y1="95" x2="150" y2="95" stroke="#999" stroke-dasharray="5 5"/><line x1="85" y1="65" x2="85" y2="50" stroke="#999" stroke-dasharray="5 5"/>
+</svg></div>
+<p class="desc">Proyeksi ortogonal menyajikan objek tiga dimensi ke dalam tampak dua dimensi: tampak depan, atas, samping, belakang, dan potongan. Setiap tampak harus saling konsisten.</p>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Isometric</span><h3>Proyeksi Isometri</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<polygon points="115,55 185,25 255,55 185,85" fill="#eaf3fb" stroke="#255f8f" stroke-width="3"/>
+<polygon points="115,55 185,85 185,145 115,115" fill="#fff3e6" stroke="#d6862d" stroke-width="3"/>
+<polygon points="185,85 255,55 255,115 185,145" fill="#eef7f5" stroke="#2f7669" stroke-width="3"/>
+<line x1="185" y1="85" x2="185" y2="145" stroke="#333" stroke-width="2"/>
+<text x="128" y="160" font-size="12">tampilan 3D konseptual</text>
+</svg></div>
+<div class="formula">Sumbu isometri umumnya 30° - 30° - vertikal</div>
+<p class="desc">Isometri memudahkan visualisasi bentuk tiga dimensi, tetapi ukuran utama untuk pelaksanaan tetap perlu ditampilkan pada gambar ortogonal dan detail.</p>
+<div class="calc"><h4>Kalkulator Komponen Isometri 30°</h4><div class="inputs"><label>Panjang garis isometri (mm)<input id="iso_L" type="number" value="100"></label></div><button onclick="calcIso()">Hitung</button><div class="result" id="res_iso"></div></div>
+</div></div>
+</div></section>
+
+<section id="tampak"><div class="section-title"><div class="badge">5</div><h2>Tampak, Denah, dan Elevasi</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">View</span><h3>Denah, Tampak, dan Elevasi</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<rect x="45" y="40" width="105" height="80" fill="#eaf3fb" stroke="#255f8f" stroke-width="3"/><line x1="45" y1="70" x2="150" y2="70" stroke="#255f8f"/><line x1="85" y1="40" x2="85" y2="120" stroke="#255f8f"/><text x="75" y="142" font-size="12">Denah</text>
+<rect x="210" y="55" width="105" height="65" fill="#fff3e6" stroke="#d6862d" stroke-width="3"/><polygon points="210,55 262,25 315,55" fill="#fff3e6" stroke="#d6862d" stroke-width="3"/><text x="242" y="142" font-size="12">Tampak</text>
+</svg></div>
+<p class="desc">Denah menunjukkan objek dari atas. Tampak/elevasi menunjukkan wajah bangunan atau elemen dari arah tertentu. Potongan menunjukkan isi/struktur yang tidak terlihat dari luar.</p>
+<table><tr><th>Jenis gambar</th><th>Isi utama</th></tr><tr><td>Denah</td><td>Ruang, grid, sumbu, bukaan, ukuran horizontal</td></tr><tr><td>Tampak</td><td>Fasad, elevasi, tinggi, material luar</td></tr><tr><td>Potongan</td><td>Susunan vertikal, struktur, level, detail</td></tr><tr><td>Detail</td><td>Bagian kecil dengan skala lebih besar</td></tr></table>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Elevation</span><h3>Elevasi dan Level</h3></div><div class="card-body">
+<div class="formula">Level relatif = Elevasi titik − Elevasi acuan</div>
+<p class="desc">Level digunakan untuk menunjukkan ketinggian lantai, tanah, balok, plafon, saluran, dan struktur lainnya terhadap acuan tertentu.</p>
+<div class="calc"><h4>Kalkulator Level Relatif</h4><div class="inputs"><label>Elevasi titik (m)<input id="lvl_point" type="number" value="12.75"></label><label>Elevasi acuan (m)<input id="lvl_base" type="number" value="10.00"></label></div><button onclick="calcLevel()">Hitung</button><div class="result" id="res_level"></div></div>
+</div></div>
+</div></section>
+
+<section id="potongan"><div class="section-title"><div class="badge">6</div><h2>Potongan dan Detail</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Section</span><h3>Gambar Potongan</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<rect x="70" y="45" width="220" height="85" fill="#eaf3fb" stroke="#255f8f" stroke-width="3"/>
+<line x1="180" y1="25" x2="180" y2="150" stroke="#b4443d" stroke-width="4" stroke-dasharray="12 8"/>
+<polygon points="180,25 170,45 190,45" fill="#b4443d"/><polygon points="180,150 170,130 190,130" fill="#b4443d"/>
+<path d="M90 60 l20 20 M110 60 l20 20 M130 60 l20 20 M150 60 l20 20 M190 60 l20 20 M210 60 l20 20 M230 60 l20 20" stroke="#d6862d" stroke-width="2"/>
+<text x="190" y="35" font-size="13" fill="#b4443d">A-A</text>
+</svg></div>
+<p class="desc">Potongan memperlihatkan bagian dalam objek yang tidak terlihat pada tampak biasa. Bidang potong ditandai dengan garis potong dan arah pandang.</p>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Hatch</span><h3>Hatch Material</h3></div><div class="card-body">
+<div class="formula">Hatch = pola arsiran untuk membedakan material</div>
+<p class="desc">Arsiran material membantu pembaca membedakan beton, tanah, pasangan bata, baja, kayu, dan material lainnya pada gambar potongan.</p>
+<table><tr><th>Material</th><th>Pola umum</th></tr><tr><td>Beton</td><td>Titik dan fragmen acak</td></tr><tr><td>Tanah</td><td>Garis/tekstur alami</td></tr><tr><td>Baja</td><td>Arsiran rapat</td></tr><tr><td>Bata</td><td>Pola susunan bata</td></tr><tr><td>Kayu</td><td>Garis serat</td></tr></table>
+</div></div>
+</div></section>
+
+<section id="dimensi"><div class="section-title"><div class="badge">7</div><h2>Dimensi dan Notasi</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Dimension</span><h3>Elemen Dimensi</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<rect x="95" y="55" width="170" height="65" fill="#eaf3fb" stroke="#255f8f" stroke-width="3"/>
+<line x1="95" y1="140" x2="265" y2="140" stroke="#d6862d" stroke-width="2"/>
+<line x1="95" y1="130" x2="95" y2="150" stroke="#d6862d" stroke-width="2"/><line x1="265" y1="130" x2="265" y2="150" stroke="#d6862d" stroke-width="2"/>
+<polygon points="95,140 105,135 105,145" fill="#d6862d"/><polygon points="265,140 255,135 255,145" fill="#d6862d"/>
+<text x="160" y="135" font-size="13" fill="#d6862d">3000</text>
+<text x="95" y="35" font-size="12">garis bantu</text>
+</svg></div>
+<p class="desc">Dimensi harus cukup, jelas, tidak berulang secara membingungkan, dan diletakkan pada tampak yang paling menjelaskan bentuk objek.</p>
+<table><tr><th>Komponen</th><th>Fungsi</th></tr><tr><td>Garis ukuran</td><td>Menunjukkan arah ukuran</td></tr><tr><td>Garis bantu</td><td>Menghubungkan objek ke garis ukuran</td></tr><tr><td>Angka ukuran</td><td>Nilai ukuran sebenarnya</td></tr><tr><td>Leader</td><td>Menunjukkan catatan ke bagian tertentu</td></tr></table>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Chain</span><h3>Dimensi Rantai dan Total</h3></div><div class="card-body">
+<div class="formula">Dimensi total = Σ dimensi parsial</div>
+<p class="desc">Dimensi total harus konsisten dengan dimensi parsial. Perbedaan dapat menunjukkan kesalahan gambar atau pembulatan.</p>
+<div class="calc"><h4>Kalkulator Cek Dimensi Rantai</h4><div class="inputs"><label>Dimensi 1 (mm)<input id="dim_1" type="number" value="3000"></label><label>Dimensi 2 (mm)<input id="dim_2" type="number" value="2500"></label><label>Dimensi 3 (mm)<input id="dim_3" type="number" value="1500"></label><label>Dimensi total tertulis (mm)<input id="dim_total" type="number" value="7000"></label></div><button onclick="calcDimChain()">Hitung</button><div class="result" id="res_dim"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Slope</span><h3>Notasi Kemiringan</h3></div><div class="card-body">
+<div class="formula">Slope (%) = Δh / L × 100%</div>
+<p class="desc">Notasi kemiringan digunakan pada atap, ramp, jalan, saluran, drainase, dan lantai basah.</p>
+<div class="calc"><h4>Kalkulator Kemiringan</h4><div class="inputs"><label>Δh (mm)<input id="slope_dh" type="number" value="150"></label><label>Panjang horizontal L (mm)<input id="slope_L" type="number" value="3000"></label></div><button onclick="calcSlope()">Hitung</button><div class="result" id="res_slope"></div></div>
+</div></div>
+</div></section>
+
+<section id="simbol"><div class="section-title"><div class="badge">8</div><h2>Simbol Gambar Teknik Sipil</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Symbol</span><h3>Simbol Material Sederhana</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<rect x="45" y="35" width="70" height="45" fill="#eaf3fb" stroke="#255f8f"/><circle cx="60" cy="50" r="3" fill="#777"/><circle cx="85" cy="65" r="4" fill="#777"/><path d="M50 72 l12 -10 M78 45 l15 15" stroke="#777"/>
+<text x="55" y="98" font-size="12">Beton</text>
+<rect x="145" y="35" width="70" height="45" fill="#fff3e6" stroke="#d6862d"/><path d="M145 50 h70 M145 65 h70 M160 35 v15 M190 50 v15 M160 65 v15" stroke="#d6862d"/>
+<text x="155" y="98" font-size="12">Bata</text>
+<rect x="245" y="35" width="70" height="45" fill="#eef7f5" stroke="#2f7669"/><path d="M250 75 C265 55,285 70,310 45" fill="none" stroke="#2f7669"/>
+<text x="255" y="98" font-size="12">Tanah</text>
+<line x1="55" y1="135" x2="115" y2="135" stroke="#333" stroke-width="8"/><text x="55" y="158" font-size="12">Baja</text>
+<path d="M160 130 C170 120,190 120,205 130 C190 140,170 140,160 130Z" fill="#d7b98d" stroke="#6b4b2a"/><text x="160" y="158" font-size="12">Kayu</text>
+</svg></div>
+<p class="desc">Simbol material memudahkan pembacaan gambar potongan dan detail. Setiap proyek sebaiknya memiliki legenda agar simbol tidak ambigu.</p>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Legend</span><h3>Legenda Gambar</h3></div><div class="card-body">
+<div class="formula">Legenda = daftar simbol + arti + keterangan</div>
+<p class="desc">Legenda diperlukan terutama untuk gambar site plan, utilitas, drainase, MEP, struktur, dan peta teknis yang memiliki banyak simbol.</p>
+<table><tr><th>Simbol</th><th>Contoh arti</th></tr><tr><td>EL. +0.000</td><td>Level/elevasi acuan</td></tr><tr><td>Grid A-1</td><td>Sumbu bangunan</td></tr><tr><td>Ø</td><td>Diameter</td></tr><tr><td>CL</td><td>Center line</td></tr><tr><td>FFL</td><td>Finished floor level</td></tr><tr><td>TOC</td><td>Top of concrete</td></tr></table>
+</div></div>
+</div></section>
+
+<section id="toleransi"><div class="section-title"><div class="badge">9</div><h2>Toleransi dan Akurasi Gambar</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Tolerance</span><h3>Toleransi Ukuran</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 150">
+<line x1="70" y1="90" x2="290" y2="90" stroke="#255f8f" stroke-width="5"/>
+<line x1="70" y1="70" x2="70" y2="110" stroke="#d6862d" stroke-width="3"/><line x1="290" y1="70" x2="290" y2="110" stroke="#d6862d" stroke-width="3"/>
+<text x="140" y="75" font-size="13">3000 ± 5 mm</text>
+<path d="M70 120 h220" stroke="#d6862d" stroke-width="2"/>
+</svg></div>
+<div class="formula">Ukuran diterima jika nominal − tol ≤ aktual ≤ nominal + tol</div>
+<p class="desc">Toleransi menunjukkan batas penyimpangan yang masih dapat diterima. Toleransi harus realistis sesuai material, metode kerja, dan fungsi elemen.</p>
+<div class="calc"><h4>Kalkulator Cek Toleransi</h4><div class="inputs"><label>Ukuran nominal (mm)<input id="tol_nom" type="number" value="3000"></label><label>Toleransi ± (mm)<input id="tol_t" type="number" value="5"></label><label>Ukuran aktual (mm)<input id="tol_act" type="number" value="3003"></label></div><button onclick="calcTolerance()">Cek</button><div class="result" id="res_tol"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Accuracy</span><h3>Akurasi Plotting</h3></div><div class="card-body">
+<div class="formula">Akurasi lapangan = Akurasi gambar × N</div>
+<p class="desc">Kesalahan kecil pada kertas dapat menjadi besar di lapangan jika skala sangat kecil. Karena itu gambar berskala kecil tidak boleh digunakan untuk mengukur detail kecil.</p>
+<div class="calc"><h4>Kalkulator Akurasi Skala</h4><div class="inputs"><label>Akurasi ukur di gambar (mm)<input id="acc_draw" type="number" value="0.5"></label><label>Skala 1 : N<input id="acc_N" type="number" value="100"></label></div><button onclick="calcAccuracy()">Hitung</button><div class="result" id="res_acc"></div></div>
+</div></div>
+</div></section>
+
+<section id="layout"><div class="section-title"><div class="badge">10</div><h2>Layout, Etiket, dan Pemeriksaan Gambar</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Title Block</span><h3>Etiket Gambar</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<rect x="45" y="25" width="270" height="120" fill="#fff" stroke="#255f8f" stroke-width="3"/>
+<rect x="180" y="95" width="135" height="50" fill="#eaf3fb" stroke="#255f8f" stroke-width="2"/>
+<line x1="180" y1="112" x2="315" y2="112" stroke="#255f8f"/><line x1="180" y1="128" x2="315" y2="128" stroke="#255f8f"/><line x1="235" y1="95" x2="235" y2="145" stroke="#255f8f"/>
+<text x="195" y="108" font-size="10">Judul</text><text x="195" y="124" font-size="10">Skala</text><text x="195" y="140" font-size="10">No. Gbr</text>
+<text x="85" y="78" font-size="13" fill="#637383">Area gambar</text>
+</svg></div>
+<p class="desc">Etiket berisi informasi identitas gambar, proyek, judul, skala, nomor gambar, revisi, tanggal, pembuat, pemeriksa, dan persetujuan.</p>
+<table><tr><th>Elemen etiket</th><th>Fungsi</th></tr><tr><td>Judul gambar</td><td>Menjelaskan isi gambar</td></tr><tr><td>Nomor gambar</td><td>Identifikasi dokumen</td></tr><tr><td>Skala</td><td>Rasio gambar terhadap ukuran nyata</td></tr><tr><td>Revisi</td><td>Riwayat perubahan</td></tr><tr><td>Disetujui/diperiksa</td><td>Kontrol mutu dokumen</td></tr></table>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Layout</span><h3>Estimasi Area Gambar Efektif</h3></div><div class="card-body">
+<div class="formula">Area efektif = (W − margin kiri − margin kanan) × (H − margin atas − margin bawah)</div>
+<p class="desc">Area efektif membantu memperkirakan apakah tampak, denah, dan detail dapat dimuat pada satu lembar gambar.</p>
+<div class="calc"><h4>Kalkulator Area Efektif Kertas</h4><div class="inputs"><label>Lebar kertas (mm)<input id="lay_w" type="number" value="420"></label><label>Tinggi kertas (mm)<input id="lay_h" type="number" value="297"></label><label>Margin kiri (mm)<input id="lay_ml" type="number" value="20"></label><label>Margin kanan (mm)<input id="lay_mr" type="number" value="10"></label><label>Margin atas (mm)<input id="lay_mt" type="number" value="10"></label><label>Margin bawah (mm)<input id="lay_mb" type="number" value="10"></label></div><button onclick="calcLayout()">Hitung</button><div class="result" id="res_layout"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">QC</span><h3>Checklist Pemeriksaan Gambar</h3></div><div class="card-body">
+<table><tr><th>No.</th><th>Item pemeriksaan</th></tr><tr><td>1</td><td>Judul, nomor gambar, skala, dan revisi jelas</td></tr><tr><td>2</td><td>Dimensi lengkap dan tidak bertentangan</td></tr><tr><td>3</td><td>Simbol dan legenda konsisten</td></tr><tr><td>4</td><td>Grid, level, dan koordinat sesuai antar gambar</td></tr><tr><td>5</td><td>Potongan/detail merujuk ke nomor gambar yang benar</td></tr><tr><td>6</td><td>Tidak ada clash antar disiplin</td></tr><tr><td>7</td><td>Catatan teknis dan spesifikasi cukup</td></tr></table>
+</div></div>
+</div></section>
+
+<section id="ringkasan"><div class="section-title"><div class="badge">Σ</div><h2>Ringkasan Rumus dan Konsep Gambar Teknik</h2></div>
+<div class="summary"><table>
+<tr><th>No.</th><th>Kelompok</th><th>Rumus/Konsep</th><th>Kegunaan</th></tr>
+<tr><td>1</td><td>Standar</td><td>Gambar = bahasa teknik</td><td>Komunikasi desain dan pelaksanaan</td></tr>
+<tr><td>2</td><td>Kertas</td><td>A(n+1)=1/2 A(n)</td><td>Format kertas seri A</td></tr>
+<tr><td>3</td><td>Garis</td><td>Garis benda, tersembunyi, sumbu, ukuran</td><td>Membedakan informasi gambar</td></tr>
+<tr><td>4</td><td>Lettering</td><td>Tebal garis huruf ≈ h/10</td><td>Keterbacaan teks</td></tr>
+<tr><td>5</td><td>Skala</td><td>Ukuran gambar = nyata/N</td><td>Menggambar objek besar pada kertas</td></tr>
+<tr><td>6</td><td>Skala</td><td>Ukuran nyata = gambar×N</td><td>Membaca gambar cetak</td></tr>
+<tr><td>7</td><td>Isometri</td><td>Sumbu 30°-30°-vertikal</td><td>Visualisasi 3D</td></tr>
+<tr><td>8</td><td>Level</td><td>Level relatif = elevasi titik−acuan</td><td>Menentukan ketinggian</td></tr>
+<tr><td>9</td><td>Dimensi</td><td>Total = Σ parsial</td><td>Cek konsistensi ukuran</td></tr>
+<tr><td>10</td><td>Slope</td><td>Slope=Δh/L×100%</td><td>Kemiringan jalan, ramp, atap, saluran</td></tr>
+<tr><td>11</td><td>Toleransi</td><td>nominal±toleransi</td><td>Batas penerimaan ukuran</td></tr>
+<tr><td>12</td><td>Akurasi</td><td>Akurasi lapangan=akurasi gambar×N</td><td>Risiko pengukuran dari gambar</td></tr>
+<tr><td>13</td><td>Layout</td><td>Area efektif=(W−margins)(H−margins)</td><td>Menata gambar dalam lembar</td></tr>
+<tr><td>14</td><td>Etiket</td><td>Judul, skala, nomor, revisi, tanggal</td><td>Identitas dokumen gambar</td></tr>
+</table></div></section>
+
+<footer><strong>Catatan:</strong> media ini untuk pembelajaran dasar. Untuk gambar kerja nyata, gunakan standar gambar yang berlaku di proyek, standar CAD/BIM, sistem layer, template etiket, penomoran dokumen, dan prosedur review/revisi resmi.</footer>
+</main>
+
+<script>
+function e(id){return document.getElementById(id)} function v(id){return parseFloat(e(id).value)} function put(id,html){e(id).innerHTML=html} function fmt(x,n=3){return Number.isFinite(x)?x.toLocaleString('id-ID',{maximumFractionDigits:n}):'Input tidak valid'}
+const papers={A0:[841,1189],A1:[594,841],A2:[420,594],A3:[297,420],A4:[210,297]};
+function calcPaper(){let p=e('paper').value, w=papers[p][0], h=papers[p][1], area=w*h/1e6;put('res_paper',`<b>${p} = ${w} × ${h} mm</b><br>Luas = ${fmt(area,4)} m².`)}
+function calcText(){let h=v('txt_h'),t=h/10;put('res_text',`<b>Perkiraan tebal garis huruf = ${fmt(t,2)} mm</b><br>Untuk h = ${fmt(h,2)} mm.`)}
+function calcDrawingSize(){let real=v('scale_real'),N=v('scale_N'),draw_m=real/N,draw_cm=draw_m*100,draw_mm=draw_m*1000;put('res_scale',`<b>Ukuran pada gambar = ${fmt(draw_mm,2)} mm</b><br>= ${fmt(draw_cm,2)} cm pada kertas.`)}
+function calcRealSize(){let draw_cm=v('real_draw'),N=v('real_N'),real_m=draw_cm/100*N;put('res_real',`<b>Ukuran nyata = ${fmt(real_m,3)} m</b>`)}
+function calcScaleBar(){let field=v('bar_field'),N=v('bar_N'),paper_mm=field/N*1000;put('res_bar',`<b>Panjang scale bar di kertas = ${fmt(paper_mm,2)} mm</b><br>Untuk mewakili ${fmt(field,2)} m di lapangan.`)}
+function calcIso(){let L=v('iso_L'),x=L*Math.cos(Math.PI/6),y=L*Math.sin(Math.PI/6);put('res_iso',`<b>Komponen horizontal = ${fmt(x,2)} mm</b><br>Komponen vertikal pada kertas = ${fmt(y,2)} mm untuk sumbu 30°.`)}
+function calcLevel(){let r=v('lvl_point')-v('lvl_base');put('res_level',`<b>Level relatif = ${r>=0?'+':''}${fmt(r,3)} m</b>`)}
+function calcDimChain(){let sum=v('dim_1')+v('dim_2')+v('dim_3'),diff=sum-v('dim_total');put('res_dim',`<b>Jumlah dimensi parsial = ${fmt(sum,1)} mm</b><br>Selisih terhadap total tertulis = ${fmt(diff,1)} mm.<br>${Math.abs(diff)<0.001?'Dimensi konsisten.':'Perlu cek ulang dimensi.'}`)}
+function calcSlope(){let s=v('slope_dh')/v('slope_L')*100,deg=Math.atan(v('slope_dh')/v('slope_L'))*180/Math.PI;put('res_slope',`<b>Slope = ${fmt(s,3)}%</b><br>Sudut ≈ ${fmt(deg,3)}°.`)}
+function calcTolerance(){let nom=v('tol_nom'),t=v('tol_t'),act=v('tol_act'),lo=nom-t,hi=nom+t,ok=act>=lo&&act<=hi;put('res_tol',`<b>Rentang diterima = ${fmt(lo,2)} s.d. ${fmt(hi,2)} mm</b><br>Ukuran aktual ${fmt(act,2)} mm: <b style="color:${ok?'#2f7669':'#b4443d'}">${ok?'DITERIMA':'TIDAK DITERIMA'}</b>.`)}
+function calcAccuracy(){let acc=v('acc_draw')*v('acc_N');put('res_acc',`<b>Akurasi/ketidakpastian lapangan = ${fmt(acc,2)} mm</b><br>= ${fmt(acc/1000,4)} m.`)}
+function calcLayout(){let W=v('lay_w'),H=v('lay_h'),ew=W-v('lay_ml')-v('lay_mr'),eh=H-v('lay_mt')-v('lay_mb'),area=ew*eh/1e6;put('res_layout',`<b>Area efektif = ${fmt(ew,1)} × ${fmt(eh,1)} mm</b><br>Luas efektif = ${fmt(area,4)} m².`)}
+window.addEventListener('load',()=>{[calcPaper,calcText,calcDrawingSize,calcRealSize,calcScaleBar,calcIso,calcLevel,calcDimChain,calcSlope,calcTolerance,calcAccuracy,calcLayout].forEach(fn=>{try{fn()}catch(err){}})})
+</script>
+</body>
+</html>

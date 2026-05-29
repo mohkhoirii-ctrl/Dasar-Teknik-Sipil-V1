@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dasar Geometri Jalan Interaktif - Teknik Sipil</title>
+<style>
+:root{
+  --bg:#f5f7f4;--card:#fff;--ink:#22313d;--muted:#627280;--line:#dce3dd;
+  --accent:#2e6472;--accent2:#d48a28;--accent3:#3f7d4c;--soft:#eaf4f5;--soft2:#fff4e6;
+  --danger:#b4443d;--ok:#2f7d4c;--warn:#d48a28;--shadow:0 10px 25px rgba(25,48,55,.1);--radius:18px
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 7% 3%,rgba(46,100,114,.15),transparent 32%),radial-gradient(circle at 94% 2%,rgba(212,138,40,.16),transparent 30%),var(--bg);color:var(--ink);line-height:1.55}
+header{padding:46px 24px 34px;color:white;background:linear-gradient(135deg,#17333a,#2e6472 52%,#3f7d4c);position:relative;overflow:hidden}
+header:before{content:"";position:absolute;right:-140px;top:-190px;width:480px;height:480px;border-radius:50%;border:60px solid rgba(255,255,255,.10)}
+header:after{content:"";position:absolute;left:-80px;bottom:-130px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero{max-width:1220px;margin:auto;position:relative;z-index:2}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:13px;font-weight:800;opacity:.9}
+h1{margin:10px 0 14px;font-size:clamp(30px,5vw,54px);line-height:1.05}
+.subtitle{font-size:18px;max-width:1000px;opacity:.95}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:9px 13px;border-radius:999px;font-size:14px;font-weight:700}
+main{max-width:1220px;margin:0 auto;padding:28px 18px 60px}
+nav{margin-top:-26px;position:relative;z-index:5}
+.navbox{background:var(--card);box-shadow:var(--shadow);border-radius:var(--radius);padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;border:1px solid rgba(0,0,0,.05)}
+.navbox a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:12px;background:var(--soft);font-weight:750;font-size:14px}
+.navbox a:hover{background:#d9edef}
+section{margin-top:28px}
+.section-title{display:flex;align-items:center;gap:12px;margin:34px 0 15px}
+.badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:white;font-weight:900;box-shadow:0 5px 12px rgba(46,100,114,.28);flex:0 0 auto}
+h2{margin:0;font-size:clamp(23px,3vw,34px)}
+.intro-card,.concept-card{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.concept-map{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto;padding:18px;background:#16282d;color:#eef8f6;border-radius:14px;font-size:14px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--radius);border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);overflow:hidden}
+.card-head{padding:18px 18px 12px;background:linear-gradient(135deg,#fff,#edf7f6);border-bottom:1px solid var(--line)}
+.card-head h3{margin:0 0 6px;font-size:21px}
+.tag{display:inline-block;font-size:12px;color:#fff;background:var(--accent2);border-radius:999px;padding:4px 9px;font-weight:800}
+.card-body{padding:16px 18px 18px}
+.formula{text-align:center;font-size:22px;font-weight:900;color:#174b55;background:var(--soft);border:1px solid #cbe1e3;padding:14px 8px;border-radius:12px;margin:8px 0 15px;overflow:auto}
+.desc{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid #dce3dd;padding:8px;text-align:left;vertical-align:top}
+th{background:#eaf4f5;color:#174b55}
+.sketch{background:#fbfdfc;border:1px dashed #c9d3ce;border-radius:14px;padding:10px;margin:12px 0 14px;min-height:145px;display:grid;place-items:center}
+svg{max-width:100%;height:auto}
+.calc{margin-top:14px;padding:14px;border-radius:14px;background:#eef7f8;border:1px solid #c9dfe1}
+.calc h4{margin:0 0 10px;color:#174b55;font-size:16px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#3a5660}
+input,select{padding:9px 10px;border:1px solid #bfd4d8;border-radius:10px;font-size:14px;background:white;color:var(--ink);width:100%}
+button{margin-top:10px;width:100%;border:none;padding:11px 14px;border-radius:12px;font-weight:900;color:white;background:linear-gradient(135deg,var(--accent),#174b55);cursor:pointer;font-size:14px}
+button:hover{filter:brightness(.95)}
+.result{margin-top:10px;background:#fff;border:1px solid #c9dfe1;border-radius:12px;padding:10px;min-height:42px;font-size:14px;color:#174b55}
+.note{font-size:13px;color:#6b552e;background:#fff7e7;border:1px solid #ead8b7;border-radius:12px;padding:10px;margin-top:10px}
+.summary{overflow:auto;background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06)}
+.diagram-wrap{background:white;border:1px solid #d9e0e6;border-radius:16px;padding:12px;box-shadow:0 5px 14px rgba(0,0,0,.05);margin-top:12px;overflow:auto}
+.diagram-wrap svg{min-width:720px}
+footer{padding:28px 18px 45px;color:var(--muted);text-align:center;font-size:14px}
+@media(max-width:520px){main{padding:22px 12px 50px}.grid{grid-template-columns:1fr}.concept-map{font-size:12px}header{padding:34px 18px 30px}.formula{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+  <div class="eyebrow">Teknik Sipil • Media Pembelajaran Interaktif</div>
+  <h1>Dasar-Dasar Geometri Jalan</h1>
+  <p class="subtitle">Media pembelajaran interaktif untuk memahami komponen desain geometrik jalan: klasifikasi dan kecepatan rencana, alinyemen horizontal, tikungan, superelevasi, jarak pandang henti dan menyiap, alinyemen vertikal, lengkung vertikal, kelandaian, penampang melintang, crossfall, drainase tepi, pelebaran tikungan, dan kontrol keselamatan desain.</p>
+  <div class="toolbar"><span class="chip">Alinyemen Horizontal</span><span class="chip">Alinyemen Vertikal</span><span class="chip">Penampang Jalan</span><span class="chip">Kalkulator Interaktif</span></div>
+</div>
+</header>
+
+<main>
+<nav><div class="navbox">
+<a href="#konsep">Peta Konsep</a><a href="#klasifikasi">1. Klasifikasi</a><a href="#kecepatan">2. Kecepatan</a><a href="#horizontal">3. Tikungan</a><a href="#superelevasi">4. Superelevasi</a><a href="#jarakpandang">5. Jarak Pandang</a><a href="#vertikal">6. Vertikal</a><a href="#lengkungv">7. Lengkung Vertikal</a><a href="#penampang">8. Penampang</a><a href="#pelebaran">9. Pelebaran</a><a href="#kontrol">10. Kontrol</a><a href="#ringkasan">Ringkasan</a>
+</div></nav>
+
+<section id="intro">
+<div class="intro-card">
+<h2>Pengantar Geometri Jalan</h2>
+<p>Geometri jalan adalah cabang rekayasa jalan yang membahas bentuk fisik jalan agar kendaraan dapat bergerak dengan aman, nyaman, efisien, dan ekonomis. Perencanaan geometri jalan mencakup alinyemen horizontal, alinyemen vertikal, penampang melintang, tikungan, superelevasi, jarak pandang, kelandaian, lebar lajur, bahu jalan, median, drainase, serta ruang bebas samping.</p>
+<p>Dalam teknik sipil, pemahaman geometri jalan sangat penting karena desain yang kurang tepat dapat menyebabkan penurunan keselamatan, ketidaknyamanan pengguna, konflik lalu lintas, masalah drainase, biaya konstruksi tinggi, dan pemeliharaan yang sulit. Mahasiswa perlu memahami hubungan antara kecepatan rencana, radius tikungan, superelevasi, gesekan samping, jarak pandang, kelandaian, dan bentuk penampang jalan.</p>
+<div class="note"><b>Catatan:</b> angka hasil kalkulator adalah pendekatan pembelajaran. Untuk desain nyata, gunakan pedoman/geometri jalan resmi yang berlaku dan data lokasi aktual.</div>
+</div>
+</section>
+
+<section id="konsep">
+<div class="section-title"><div class="badge">0</div><h2>Peta Konsep Dasar Geometri Jalan</h2></div>
+<div class="concept-card"><div class="concept-map">DASAR-DASAR GEOMETRI JALAN
+│
+├── 1. Klasifikasi dan Fungsi Jalan
+│   ├── Jalan arteri
+│   ├── Jalan kolektor
+│   ├── Jalan lokal
+│   ├── Jalan lingkungan
+│   └── Medan datar, bukit, pegunungan
+│
+├── 2. Kecepatan Rencana
+│   ├── Fungsi jalan
+│   ├── Kondisi medan
+│   ├── Keselamatan
+│   ├── Kenyamanan
+│   └── Biaya konstruksi
+│
+├── 3. Alinyemen Horizontal
+│   ├── Garis lurus / tangent
+│   ├── Tikungan sederhana
+│   ├── Lengkung peralihan
+│   ├── Radius tikungan
+│   └── Panjang lengkung
+│
+├── 4. Superelevasi dan Gesekan Samping
+│   ├── Kemiringan melintang pada tikungan
+│   ├── Gaya sentrifugal
+│   ├── Koefisien gesekan samping
+│   └── Radius minimum
+│
+├── 5. Jarak Pandang
+│   ├── Jarak pandang henti
+│   ├── Waktu reaksi
+│   ├── Jarak pengereman
+│   ├── Jarak pandang menyiap
+│   └── Ruang bebas samping
+│
+├── 6. Alinyemen Vertikal
+│   ├── Kelandaian
+│   ├── Lengkung vertikal cembung
+│   ├── Lengkung vertikal cekung
+│   ├── K-value
+│   └── Elevasi rencana
+│
+├── 7. Penampang Melintang
+│   ├── Lebar lajur
+│   ├── Bahu jalan
+│   ├── Median
+│   ├── Crossfall / kemiringan melintang
+│   ├── Drainase tepi
+│   └── Ruang manfaat jalan
+│
+├── 8. Pelebaran Tikungan
+│   ├── Off-tracking
+│   ├── Kendaraan rencana
+│   ├── Radius tikungan
+│   └── Jumlah lajur
+│
+└── 9. Kontrol Desain
+    ├── Keselamatan
+    ├── Konsistensi kecepatan
+    ├── Koordinasi horizontal-vertikal
+    ├── Drainase
+    ├── Konstruktabilitas
+    └── Biaya</div></div>
+</section>
+
+<section id="klasifikasi">
+<div class="section-title"><div class="badge">1</div><h2>Klasifikasi dan Elemen Jalan</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Road Class</span><h3>Fungsi Jalan</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 160">
+<rect x="40" y="65" width="280" height="38" fill="#444"/>
+<line x1="40" y1="84" x2="320" y2="84" stroke="#fff" stroke-dasharray="18 12" stroke-width="3"/>
+<path d="M70 65 C110 25,160 30,205 65" fill="none" stroke="#2e6472" stroke-width="6"/>
+<path d="M210 103 C245 135,285 130,310 103" fill="none" stroke="#d48a28" stroke-width="6"/>
+<text x="88" y="35" font-size="12" fill="#2e6472">akses</text><text x="250" y="145" font-size="12" fill="#d48a28">mobilitas</text>
+</svg></div>
+<p class="desc">Klasifikasi jalan ditentukan oleh fungsi pelayanan, peran dalam jaringan, volume lalu lintas, kecepatan, akses, dan lingkungan sekitarnya.</p>
+<table><tr><th>Fungsi</th><th>Ciri umum</th></tr><tr><td>Arteri</td><td>Mobilitas tinggi, akses dibatasi, kecepatan lebih tinggi</td></tr><tr><td>Kolektor</td><td>Mengumpulkan dan membagi lalu lintas</td></tr><tr><td>Lokal</td><td>Akses lebih dominan, kecepatan lebih rendah</td></tr><tr><td>Lingkungan</td><td>Pelayanan kawasan/permukiman</td></tr></table>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Terrain</span><h3>Klasifikasi Medan</h3></div><div class="card-body">
+<div class="formula">Medan dipengaruhi kemiringan topografi dan tingkat kesulitan alinyemen</div>
+<p class="desc">Medan datar memungkinkan radius lebih besar dan kelandaian kecil. Medan pegunungan sering membutuhkan radius lebih kecil, kelandaian lebih besar, dan biaya konstruksi lebih tinggi.</p>
+<div class="calc"><h4>Kalkulator Kemiringan Medan</h4><div class="inputs"><label>Beda tinggi Δh (m)<input id="terr_dh" type="number" value="20"></label><label>Jarak horizontal L (m)<input id="terr_L" type="number" value="1000"></label></div><button onclick="calcTerrain()">Hitung</button><div class="result" id="res_terrain"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="kecepatan">
+<div class="section-title"><div class="badge">2</div><h2>Kecepatan Rencana</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Design Speed</span><h3>Kecepatan Rencana</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 160">
+<path d="M45 115 C110 55,170 55,230 85 S300 105,320 45" fill="none" stroke="#444" stroke-width="18"/>
+<path d="M45 115 C110 55,170 55,230 85 S300 105,320 45" fill="none" stroke="#fff" stroke-dasharray="18 14" stroke-width="3"/>
+<circle cx="155" cy="75" r="9" fill="#d48a28"/>
+<text x="120" y="35" font-size="13">V rencana</text>
+</svg></div>
+<div class="formula">V<sub>r</sub> = kecepatan acuan untuk menentukan elemen geometri</div>
+<p class="desc">Kecepatan rencana memengaruhi radius tikungan, superelevasi, jarak pandang, panjang lengkung vertikal, lebar lajur, serta kebutuhan ruang jalan.</p>
+<div class="calc"><h4>Konversi Kecepatan</h4><div class="inputs"><label>Kecepatan (km/jam)<input id="spd_kmh" type="number" value="60"></label></div><button onclick="calcSpeed()">Hitung</button><div class="result" id="res_speed"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Consistency</span><h3>Konsistensi Kecepatan</h3></div><div class="card-body">
+<div class="formula">ΔV = |V<sub>segmen 1</sub> − V<sub>segmen 2</sub>|</div>
+<p class="desc">Perubahan kecepatan rencana antar segmen sebaiknya tidak terlalu mendadak. Perubahan tajam dapat mengganggu kenyamanan dan keselamatan.</p>
+<div class="calc"><h4>Kalkulator Perbedaan Kecepatan</h4><div class="inputs"><label>V segmen 1 (km/jam)<input id="dv_v1" type="number" value="80"></label><label>V segmen 2 (km/jam)<input id="dv_v2" type="number" value="50"></label></div><button onclick="calcDeltaV()">Hitung</button><div class="result" id="res_dv"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="horizontal">
+<div class="section-title"><div class="badge">3</div><h2>Alinyemen Horizontal dan Tikungan</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Curve</span><h3>Radius Tikungan Minimum</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 160">
+<path d="M70 130 A95 95 0 0 1 285 35" fill="none" stroke="#444" stroke-width="18"/>
+<path d="M70 130 A95 95 0 0 1 285 35" fill="none" stroke="#fff" stroke-dasharray="18 14" stroke-width="3"/>
+<line x1="185" y1="125" x2="245" y2="65" stroke="#d48a28" stroke-width="3"/>
+<text x="210" y="105" font-size="13" fill="#d48a28">R</text>
+</svg></div>
+<div class="formula">R = V² / [127(e + f)]</div>
+<p class="desc">Radius minimum dipengaruhi oleh kecepatan, superelevasi, dan gesekan samping. V dalam km/jam, e dan f dalam desimal.</p>
+<div class="calc"><h4>Kalkulator Radius Minimum</h4><div class="inputs"><label>V (km/jam)<input id="rad_V" type="number" value="60"></label><label>Superelevasi e<input id="rad_e" type="number" value="0.08" step="0.01"></label><label>Gesekan samping f<input id="rad_f" type="number" value="0.15" step="0.01"></label></div><button onclick="calcRadius()">Hitung</button><div class="result" id="res_radius"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Circular Curve</span><h3>Panjang Lengkung Lingkaran</h3></div><div class="card-body">
+<div class="formula">L<sub>c</sub> = π R Δ / 180</div>
+<p class="desc">Panjang lengkung lingkaran dihitung dari radius dan sudut defleksi tikungan. Δ dalam derajat.</p>
+<div class="calc"><h4>Kalkulator Panjang Lengkung</h4><div class="inputs"><label>Radius R (m)<input id="lc_R" type="number" value="150"></label><label>Sudut Δ (°)<input id="lc_D" type="number" value="45"></label></div><button onclick="calcCurveLength()">Hitung</button><div class="result" id="res_lc"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Tangent</span><h3>Panjang Tangen Tikungan</h3></div><div class="card-body">
+<div class="formula">T = R tan(Δ/2)</div>
+<p class="desc">Tangen tikungan adalah jarak dari titik perpotongan tangen ke awal atau akhir lengkung pada tikungan sederhana.</p>
+<div class="calc"><h4>Kalkulator Panjang Tangen</h4><div class="inputs"><label>Radius R (m)<input id="tan_R" type="number" value="150"></label><label>Sudut Δ (°)<input id="tan_D" type="number" value="45"></label></div><button onclick="calcTangent()">Hitung</button><div class="result" id="res_tan"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">External</span><h3>External Distance</h3></div><div class="card-body">
+<div class="formula">E = R[sec(Δ/2) − 1]</div>
+<p class="desc">External distance menunjukkan jarak dari PI ke titik tengah lengkung. Berguna untuk layout tikungan dan pengecekan ruang.</p>
+<div class="calc"><h4>Kalkulator External Distance</h4><div class="inputs"><label>Radius R (m)<input id="ext_R" type="number" value="150"></label><label>Sudut Δ (°)<input id="ext_D" type="number" value="45"></label></div><button onclick="calcExternal()">Hitung</button><div class="result" id="res_ext"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="superelevasi">
+<div class="section-title"><div class="badge">4</div><h2>Superelevasi dan Crossfall</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Superelevation</span><h3>Kebutuhan Superelevasi</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 160">
+<polygon points="70,105 290,65 290,95 70,135" fill="#444"/>
+<line x1="70" y1="135" x2="290" y2="95" stroke="#fff" stroke-dasharray="18 14" stroke-width="3"/>
+<line x1="70" y1="140" x2="290" y2="140" stroke="#aaa"/>
+<line x1="290" y1="95" x2="290" y2="140" stroke="#d48a28" stroke-width="3"/>
+<text x="296" y="122" font-size="13" fill="#d48a28">e</text>
+</svg></div>
+<div class="formula">e + f = V² / (127R)</div>
+<p class="desc">Pada tikungan, superelevasi dan gesekan samping bersama-sama menahan efek gaya sentrifugal kendaraan.</p>
+<div class="calc"><h4>Kalkulator e yang Dibutuhkan</h4><div class="inputs"><label>V (km/jam)<input id="se_V" type="number" value="60"></label><label>R (m)<input id="se_R" type="number" value="180"></label><label>f yang dipakai<input id="se_f" type="number" value="0.12" step="0.01"></label></div><button onclick="calcSuperelevation()">Hitung</button><div class="result" id="res_se"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Runoff</span><h3>Panjang Transisi Superelevasi Sederhana</h3></div><div class="card-body">
+<div class="formula">L<sub>runoff</sub> = W × e / p</div>
+<p class="desc">Panjang transisi superelevasi dapat diperkirakan dari lebar perkerasan yang diputar, nilai superelevasi, dan gradien relatif p.</p>
+<div class="calc"><h4>Kalkulator Runoff</h4><div class="inputs"><label>Lebar diputar W (m)<input id="run_W" type="number" value="7"></label><label>Superelevasi e<input id="run_e" type="number" value="0.08" step="0.01"></label><label>Gradien relatif p<input id="run_p" type="number" value="0.005" step="0.001"></label></div><button onclick="calcRunoff()">Hitung</button><div class="result" id="res_run"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Crossfall</span><h3>Kemiringan Melintang Normal</h3></div><div class="card-body">
+<div class="formula">Δh = i × W</div>
+<p class="desc">Crossfall atau kemiringan melintang membantu mengalirkan air dari permukaan jalan ke tepi/drainase.</p>
+<div class="calc"><h4>Kalkulator Beda Tinggi Crossfall</h4><div class="inputs"><label>Crossfall i (%)<input id="cf_i" type="number" value="2"></label><label>Lebar W (m)<input id="cf_W" type="number" value="3.5"></label></div><button onclick="calcCrossfall()">Hitung</button><div class="result" id="res_cf"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="jarakpandang">
+<div class="section-title"><div class="badge">5</div><h2>Jarak Pandang</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">SSD</span><h3>Jarak Pandang Henti</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 160">
+<rect x="45" y="95" width="270" height="38" fill="#444"/>
+<rect x="80" y="105" width="40" height="16" rx="3" fill="#d48a28"/>
+<line x1="120" y1="90" x2="275" y2="90" stroke="#2e6472" stroke-width="4" marker-end="url(#ssd)"/>
+<circle cx="285" cy="113" r="10" fill="#b4443d"/>
+<text x="145" y="78" font-size="13" fill="#2e6472">SSD</text>
+<defs><marker id="ssd" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2e6472"/></marker></defs>
+</svg></div>
+<div class="formula">SSD ≈ vt + v²/(2a)</div>
+<p class="desc">Jarak pandang henti terdiri dari jarak reaksi dan jarak pengereman. v dalam m/s, t dalam detik, a dalam m/s².</p>
+<div class="calc"><h4>Kalkulator SSD</h4><div class="inputs"><label>V (km/jam)<input id="ssd_V" type="number" value="60"></label><label>Waktu reaksi t (s)<input id="ssd_t" type="number" value="2.5"></label><label>Perlambatan a (m/s²)<input id="ssd_a" type="number" value="3.4"></label></div><button onclick="calcSSD()">Hitung</button><div class="result" id="res_ssd"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Grade Correction</span><h3>SSD dengan Pengaruh Kelandaian</h3></div><div class="card-body">
+<div class="formula">SSD ≈ 0,278 Vt + V²/[254(f ± G)]</div>
+<p class="desc">Pendekatan berbasis V dalam km/jam. Gunakan tanda plus untuk tanjakan dan minus untuk turunan pada komponen pengereman.</p>
+<div class="calc"><h4>Kalkulator SSD dengan Grade</h4><div class="inputs"><label>V (km/jam)<input id="ssdg_V" type="number" value="60"></label><label>t (s)<input id="ssdg_t" type="number" value="2.5"></label><label>f pengereman<input id="ssdg_f" type="number" value="0.35" step="0.01"></label><label>Grade G (%)<input id="ssdg_G" type="number" value="-3"></label></div><button onclick="calcSSDGrade()">Hitung</button><div class="result" id="res_ssdg"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Sight Offset</span><h3>Ruang Bebas Samping Tikungan</h3></div><div class="card-body">
+<div class="formula">m ≈ R[1 − cos(S/(2R))]</div>
+<p class="desc">Ruang bebas samping diperlukan agar pengemudi memiliki jarak pandang memadai pada tikungan. S dan R dalam meter, sudut dalam radian.</p>
+<div class="calc"><h4>Kalkulator Middle Ordinate</h4><div class="inputs"><label>Radius R (m)<input id="mo_R" type="number" value="150"></label><label>Jarak pandang S (m)<input id="mo_S" type="number" value="80"></label></div><button onclick="calcMiddleOrdinate()">Hitung</button><div class="result" id="res_mo"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="vertikal">
+<div class="section-title"><div class="badge">6</div><h2>Alinyemen Vertikal dan Kelandaian</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Grade</span><h3>Kelandaian Memanjang</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 160">
+<line x1="60" y1="125" x2="300" y2="65" stroke="#444" stroke-width="10"/>
+<line x1="60" y1="125" x2="300" y2="125" stroke="#aaa" stroke-width="2"/>
+<line x1="300" y1="65" x2="300" y2="125" stroke="#d48a28" stroke-width="3"/>
+<text x="170" y="145" font-size="13">L horizontal</text><text x="306" y="100" font-size="13" fill="#d48a28">Δh</text>
+</svg></div>
+<div class="formula">Grade (%) = Δh / L × 100%</div>
+<p class="desc">Kelandaian memanjang memengaruhi operasi kendaraan, drainase, pekerjaan tanah, dan kenyamanan berkendara.</p>
+<div class="calc"><h4>Kalkulator Kelandaian</h4><div class="inputs"><label>Δh (m)<input id="grade_dh" type="number" value="5"></label><label>L horizontal (m)<input id="grade_L" type="number" value="200"></label></div><button onclick="calcGrade()">Hitung</button><div class="result" id="res_grade"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Elevation</span><h3>Elevasi pada Grade Konstan</h3></div><div class="card-body">
+<div class="formula">Elevasi(x) = Elevasi awal + g × x</div>
+<p class="desc">Jika grade g konstan, elevasi pada jarak x dapat dihitung langsung. g dinyatakan dalam desimal.</p>
+<div class="calc"><h4>Kalkulator Elevasi Rencana</h4><div class="inputs"><label>Elevasi awal (m)<input id="elev_z0" type="number" value="100"></label><label>Grade (%)<input id="elev_g" type="number" value="2.5"></label><label>Jarak x (m)<input id="elev_x" type="number" value="120"></label></div><button onclick="calcElevation()">Hitung</button><div class="result" id="res_elev"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Earthwork</span><h3>Selisih Elevasi Tanah dan Rencana</h3></div><div class="card-body">
+<div class="formula">Cut/Fill = Elevasi tanah − Elevasi rencana</div>
+<p class="desc">Jika elevasi tanah lebih tinggi dari rencana, terjadi galian. Jika lebih rendah, terjadi timbunan.</p>
+<div class="calc"><h4>Kalkulator Cut/Fill Titik</h4><div class="inputs"><label>Elevasi tanah (m)<input id="cf_ground" type="number" value="102.2"></label><label>Elevasi rencana (m)<input id="cf_design" type="number" value="101.5"></label></div><button onclick="calcCutFill()">Hitung</button><div class="result" id="res_cutfill"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="lengkungv">
+<div class="section-title"><div class="badge">7</div><h2>Lengkung Vertikal</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Vertical Curve</span><h3>Parameter K Lengkung Vertikal</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 160">
+<path d="M55 115 C125 70,220 70,305 115" fill="none" stroke="#444" stroke-width="8"/>
+<line x1="55" y1="115" x2="145" y2="70" stroke="#d48a28" stroke-dasharray="8 6"/>
+<line x1="215" y1="70" x2="305" y2="115" stroke="#2e6472" stroke-dasharray="8 6"/>
+<text x="94" y="62" font-size="13" fill="#d48a28">g1</text><text x="250" y="62" font-size="13" fill="#2e6472">g2</text>
+</svg></div>
+<div class="formula">K = L / A ; A = |g₂ − g₁|</div>
+<p class="desc">K adalah panjang lengkung vertikal per persen perubahan kelandaian. A dalam persen, L dalam meter.</p>
+<div class="calc"><h4>Kalkulator K Lengkung Vertikal</h4><div class="inputs"><label>Panjang L (m)<input id="k_L" type="number" value="120"></label><label>Grade g1 (%)<input id="k_g1" type="number" value="3"></label><label>Grade g2 (%)<input id="k_g2" type="number" value="-2"></label></div><button onclick="calcKValue()">Hitung</button><div class="result" id="res_k"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Curve Elevation</span><h3>Elevasi pada Lengkung Vertikal Parabolik</h3></div><div class="card-body">
+<div class="formula">y = y₀ + g₁x + [(g₂−g₁)/(2L)]x²</div>
+<p class="desc">Rumus parabolik sederhana untuk elevasi pada lengkung vertikal. g1 dan g2 dalam desimal, x diukur dari awal lengkung.</p>
+<div class="calc"><h4>Kalkulator Elevasi Lengkung Vertikal</h4><div class="inputs"><label>Elevasi awal y0 (m)<input id="vc_y0" type="number" value="100"></label><label>g1 (%)<input id="vc_g1" type="number" value="3"></label><label>g2 (%)<input id="vc_g2" type="number" value="-2"></label><label>L (m)<input id="vc_L" type="number" value="120"></label><label>x dari PVC (m)<input id="vc_x" type="number" value="60"></label></div><button onclick="calcVerticalCurveElevation()">Hitung</button><div class="result" id="res_vc"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Low/High Point</span><h3>Titik Puncak/Lembah Lengkung Vertikal</h3></div><div class="card-body">
+<div class="formula">x = −g₁L/(g₂−g₁)</div>
+<p class="desc">Pada lengkung vertikal, titik puncak atau lembah terjadi ketika grade sesaat sama dengan nol. g1 dan g2 dalam desimal.</p>
+<div class="calc"><h4>Kalkulator Titik Ekstrem</h4><div class="inputs"><label>g1 (%)<input id="ex_g1" type="number" value="3"></label><label>g2 (%)<input id="ex_g2" type="number" value="-2"></label><label>L (m)<input id="ex_L" type="number" value="120"></label></div><button onclick="calcExtremePoint()">Hitung</button><div class="result" id="res_ex"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="penampang">
+<div class="section-title"><div class="badge">8</div><h2>Penampang Melintang Jalan</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Cross Section</span><h3>Komponen Penampang Jalan</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 180">
+<polygon points="40,115 320,115 300,135 60,135" fill="#444"/>
+<line x1="180" y1="115" x2="180" y2="135" stroke="#fff" stroke-dasharray="8 6" stroke-width="2"/>
+<polygon points="40,115 15,130 60,135" fill="#777"/>
+<polygon points="320,115 345,130 300,135" fill="#777"/>
+<path d="M10 140 C55 128,80 145,120 135" fill="none" stroke="#2f7d4c" stroke-width="3"/>
+<path d="M240 135 C280 145,305 128,350 140" fill="none" stroke="#2f7d4c" stroke-width="3"/>
+<text x="132" y="105" fill="#fff" font-size="12">lajur</text><text x="215" y="105" fill="#fff" font-size="12">lajur</text><text x="42" y="155" font-size="12">bahu</text><text x="285" y="155" font-size="12">bahu</text>
+</svg></div>
+<p class="desc">Penampang melintang jalan terdiri dari lajur lalu lintas, bahu, median, drainase, lereng, trotoar, jalur sepeda, dan ruang utilitas tergantung fungsi jalan.</p>
+<table><tr><th>Elemen</th><th>Fungsi</th></tr><tr><td>Lajur</td><td>Ruang utama kendaraan</td></tr><tr><td>Bahu</td><td>Ruang darurat, lateral support, keselamatan</td></tr><tr><td>Median</td><td>Pemisah arah dan ruang keselamatan</td></tr><tr><td>Crossfall</td><td>Mengalirkan air permukaan</td></tr><tr><td>Drainase</td><td>Membuang air dari badan jalan</td></tr></table>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Width</span><h3>Lebar Perkerasan</h3></div><div class="card-body">
+<div class="formula">Lebar perkerasan = n × lebar lajur</div>
+<p class="desc">Lebar perkerasan utama dihitung dari jumlah lajur dikalikan lebar tiap lajur. Bahu dan median dihitung terpisah.</p>
+<div class="calc"><h4>Kalkulator Lebar Jalan</h4><div class="inputs"><label>Jumlah lajur<input id="width_n" type="number" value="2"></label><label>Lebar lajur (m)<input id="width_lane" type="number" value="3.5"></label><label>Bahu kiri (m)<input id="width_shl" type="number" value="1.5"></label><label>Bahu kanan (m)<input id="width_shr" type="number" value="1.5"></label><label>Median (m)<input id="width_med" type="number" value="0"></label></div><button onclick="calcRoadWidth()">Hitung</button><div class="result" id="res_width"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Drainage</span><h3>Kapasitas Aliran Permukaan Sederhana</h3></div><div class="card-body">
+<div class="formula">Q = C i A</div>
+<p class="desc">Untuk pendekatan awal drainase permukaan jalan dapat digunakan konsep rasional sederhana: koefisien limpasan, intensitas hujan, dan luas tangkapan.</p>
+<div class="calc"><h4>Kalkulator Limpasan Permukaan</h4><div class="inputs"><label>C limpasan<input id="runoff_C" type="number" value="0.9" step="0.01"></label><label>i hujan (mm/jam)<input id="runoff_i" type="number" value="100"></label><label>A area (ha)<input id="runoff_A" type="number" value="0.5"></label></div><button onclick="calcRunoffQ()">Hitung</button><div class="result" id="res_runoffQ"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="pelebaran">
+<div class="section-title"><div class="badge">9</div><h2>Pelebaran Tikungan</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Widening</span><h3>Pelebaran Mekanis Sederhana</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 160">
+<path d="M60 130 A100 100 0 0 1 300 55" fill="none" stroke="#444" stroke-width="24"/>
+<path d="M60 130 A100 100 0 0 1 300 55" fill="none" stroke="#fff" stroke-dasharray="20 14" stroke-width="3"/>
+<path d="M85 120 A78 78 0 0 1 275 62" fill="none" stroke="#d48a28" stroke-width="4"/>
+<text x="145" y="70" font-size="13" fill="#d48a28">off-tracking</text>
+</svg></div>
+<div class="formula">W<sub>m</sub> ≈ n × l²/(2R)</div>
+<p class="desc">Pelebaran mekanis sederhana memperhitungkan off-tracking kendaraan pada tikungan. n jumlah lajur, l panjang wheelbase/kendaraan rencana, R radius tikungan.</p>
+<div class="calc"><h4>Kalkulator Pelebaran Tikungan</h4><div class="inputs"><label>Jumlah lajur n<input id="wid_n" type="number" value="2"></label><label>Wheelbase l (m)<input id="wid_l" type="number" value="6"></label><label>Radius R (m)<input id="wid_R" type="number" value="80"></label></div><button onclick="calcWidening()">Hitung</button><div class="result" id="res_wid"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Extra Width</span><h3>Lebar Total pada Tikungan</h3></div><div class="card-body">
+<div class="formula">W<sub>tikungan</sub> = W<sub>normal</sub> + W<sub>tambahan</sub></div>
+<p class="desc">Pelebaran tambahan diberikan untuk mempertahankan kenyamanan dan keamanan kendaraan pada tikungan, terutama untuk kendaraan berat.</p>
+<div class="calc"><h4>Kalkulator Lebar Tikungan</h4><div class="inputs"><label>Lebar normal (m)<input id="tw_norm" type="number" value="7"></label><label>Pelebaran tambahan (m)<input id="tw_extra" type="number" value="0.45"></label></div><button onclick="calcCurveWidth()">Hitung</button><div class="result" id="res_tw"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="kontrol">
+<div class="section-title"><div class="badge">10</div><h2>Kontrol Keselamatan dan Konstruktabilitas</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Check</span><h3>Cek Radius terhadap Kebutuhan Minimum</h3></div><div class="card-body">
+<div class="formula">Aman jika R<sub>tersedia</sub> ≥ R<sub>minimum</sub></div>
+<p class="desc">Radius tersedia harus lebih besar atau sama dengan radius minimum berdasarkan kecepatan, superelevasi, dan gesekan samping.</p>
+<div class="calc"><h4>Kalkulator Cek Radius</h4><div class="inputs"><label>R tersedia (m)<input id="chk_R" type="number" value="180"></label><label>V (km/jam)<input id="chk_V" type="number" value="60"></label><label>e<input id="chk_e" type="number" value="0.08" step="0.01"></label><label>f<input id="chk_f" type="number" value="0.15" step="0.01"></label></div><button onclick="calcRadiusCheck()">Cek</button><div class="result" id="res_chkR"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Sight Check</span><h3>Cek Jarak Pandang Tersedia</h3></div><div class="card-body">
+<div class="formula">Aman jika S<sub>tersedia</sub> ≥ SSD</div>
+<p class="desc">Jarak pandang tersedia harus cukup agar kendaraan dapat berhenti sebelum mencapai hambatan.</p>
+<div class="calc"><h4>Kalkulator Cek SSD</h4><div class="inputs"><label>S tersedia (m)<input id="chkS_av" type="number" value="90"></label><label>V (km/jam)<input id="chkS_V" type="number" value="60"></label><label>t (s)<input id="chkS_t" type="number" value="2.5"></label><label>a (m/s²)<input id="chkS_a" type="number" value="3.4"></label></div><button onclick="calcSightCheck()">Cek</button><div class="result" id="res_chkS"></div></div>
+</div></div>
+<div class="card"><div class="card-head"><span class="tag">Checklist</span><h3>Checklist Review Geometri Jalan</h3></div><div class="card-body">
+<table><tr><th>No.</th><th>Item pemeriksaan</th></tr><tr><td>1</td><td>Kecepatan rencana konsisten dengan fungsi jalan dan medan</td></tr><tr><td>2</td><td>Radius tikungan memenuhi minimum</td></tr><tr><td>3</td><td>Superelevasi dan transisi cukup</td></tr><tr><td>4</td><td>Jarak pandang henti tersedia</td></tr><tr><td>5</td><td>Kelandaian memanjang tidak berlebihan</td></tr><tr><td>6</td><td>Lengkung vertikal cukup nyaman dan aman</td></tr><tr><td>7</td><td>Crossfall mendukung drainase permukaan</td></tr><tr><td>8</td><td>Pelebaran tikungan mempertimbangkan kendaraan rencana</td></tr><tr><td>9</td><td>Koordinasi horizontal dan vertikal tidak menciptakan blind spot</td></tr><tr><td>10</td><td>Desain dapat dibangun dan dipelihara secara ekonomis</td></tr></table>
+</div></div>
+</div>
+</section>
+
+<section id="ringkasan">
+<div class="section-title"><div class="badge">Σ</div><h2>Ringkasan Rumus Dasar Geometri Jalan</h2></div>
+<div class="summary"><table>
+<tr><th>No.</th><th>Kelompok</th><th>Rumus</th><th>Kegunaan</th></tr>
+<tr><td>1</td><td>Medan</td><td>Slope = Δh/L × 100%</td><td>Identifikasi kemiringan medan</td></tr>
+<tr><td>2</td><td>Kecepatan</td><td>v = V/3,6</td><td>Konversi km/jam ke m/s</td></tr>
+<tr><td>3</td><td>Radius</td><td>R = V²/[127(e+f)]</td><td>Radius tikungan minimum</td></tr>
+<tr><td>4</td><td>Lengkung horizontal</td><td>Lc = πRΔ/180</td><td>Panjang busur tikungan</td></tr>
+<tr><td>5</td><td>Tangen</td><td>T = R tan(Δ/2)</td><td>Jarak PI ke PC/PT</td></tr>
+<tr><td>6</td><td>External</td><td>E = R[sec(Δ/2)-1]</td><td>Jarak PI ke tengah lengkung</td></tr>
+<tr><td>7</td><td>Superelevasi</td><td>e+f = V²/(127R)</td><td>Keseimbangan gaya pada tikungan</td></tr>
+<tr><td>8</td><td>Runoff</td><td>L = We/p</td><td>Transisi superelevasi</td></tr>
+<tr><td>9</td><td>Crossfall</td><td>Δh = iW</td><td>Beda tinggi melintang</td></tr>
+<tr><td>10</td><td>SSD</td><td>SSD ≈ vt + v²/(2a)</td><td>Jarak pandang henti</td></tr>
+<tr><td>11</td><td>SSD grade</td><td>SSD≈0,278Vt+V²/[254(f±G)]</td><td>Pengaruh kelandaian</td></tr>
+<tr><td>12</td><td>Ruang bebas</td><td>m≈R[1−cos(S/2R)]</td><td>Offset pandang di tikungan</td></tr>
+<tr><td>13</td><td>Grade</td><td>g=Δh/L×100%</td><td>Kelandaian memanjang</td></tr>
+<tr><td>14</td><td>Elevasi</td><td>Z=Z0+gx</td><td>Elevasi pada grade konstan</td></tr>
+<tr><td>15</td><td>K lengkung</td><td>K=L/A</td><td>Parameter lengkung vertikal</td></tr>
+<tr><td>16</td><td>Lengkung vertikal</td><td>y=y0+g1x+[(g2−g1)/2L]x²</td><td>Elevasi pada parabola vertikal</td></tr>
+<tr><td>17</td><td>Pelebaran</td><td>Wm≈nl²/(2R)</td><td>Pelebaran tikungan sederhana</td></tr>
+<tr><td>18</td><td>Drainase</td><td>Q=CiA</td><td>Limpasan permukaan pendekatan rasional</td></tr>
+</table></div>
+</section>
+
+<footer><strong>Catatan:</strong> media ini untuk pembelajaran dasar. Untuk desain jalan nyata, gunakan pedoman desain geometrik jalan yang berlaku, survei topografi, data lalu lintas, kendaraan rencana, kondisi keselamatan, drainase, geoteknik, dan evaluasi lingkungan.</footer>
+</main>
+
+<script>
+function e(id){return document.getElementById(id)} 
+function v(id){return parseFloat(e(id).value)} 
+function put(id,html){e(id).innerHTML=html} 
+function fmt(x,n=3){return Number.isFinite(x)?x.toLocaleString('id-ID',{maximumFractionDigits:n}):'Input tidak valid'}
+function rad(d){return d*Math.PI/180}
+function deg(r){return r*180/Math.PI}
+
+function calcTerrain(){
+  let s=v('terr_dh')/v('terr_L')*100;
+  let cls=s<3?'datar':s<25?'berbukit':'pegunungan/curam';
+  put('res_terrain',`<b>Kemiringan medan = ${fmt(s,2)}%</b><br>Klasifikasi pendekatan: <b>${cls}</b>.`);
+}
+function calcSpeed(){
+  let vm=v('spd_kmh')/3.6;
+  put('res_speed',`<b>${fmt(v('spd_kmh'),1)} km/jam = ${fmt(vm,3)} m/s</b>`);
+}
+function calcDeltaV(){
+  let d=Math.abs(v('dv_v1')-v('dv_v2'));
+  let note=d<=10?'perubahan kecil':d<=20?'perlu perhatian transisi':'perubahan besar, perlu evaluasi konsistensi desain';
+  put('res_dv',`<b>ΔV = ${fmt(d,1)} km/jam</b><br>${note}.`);
+}
+function calcRadius(){
+  let R=Math.pow(v('rad_V'),2)/(127*(v('rad_e')+v('rad_f')));
+  put('res_radius',`<b>R minimum ≈ ${fmt(R,2)} m</b>`);
+}
+function calcCurveLength(){
+  let L=Math.PI*v('lc_R')*v('lc_D')/180;
+  put('res_lc',`<b>Lc = ${fmt(L,2)} m</b>`);
+}
+function calcTangent(){
+  let T=v('tan_R')*Math.tan(rad(v('tan_D')/2));
+  put('res_tan',`<b>T = ${fmt(T,2)} m</b>`);
+}
+function calcExternal(){
+  let E=v('ext_R')*(1/Math.cos(rad(v('ext_D')/2))-1);
+  put('res_ext',`<b>E = ${fmt(E,2)} m</b>`);
+}
+function calcSuperelevation(){
+  let req=Math.pow(v('se_V'),2)/(127*v('se_R'));
+  let eNeed=req-v('se_f');
+  put('res_se',`<b>e yang dibutuhkan ≈ ${fmt(eNeed,4)}</b><br>= ${fmt(eNeed*100,2)}%. ${eNeed<0?'Gesekan yang diasumsikan sudah cukup secara matematis, namun crossfall/superelevasi minimum tetap perlu diperiksa.':''}`);
+}
+function calcRunoff(){
+  let L=v('run_W')*v('run_e')/v('run_p');
+  put('res_run',`<b>Panjang runoff ≈ ${fmt(L,2)} m</b>`);
+}
+function calcCrossfall(){
+  let dh=v('cf_i')/100*v('cf_W');
+  put('res_cf',`<b>Δh = ${fmt(dh,4)} m</b><br>= ${fmt(dh*1000,1)} mm.`);
+}
+function calcSSD(){
+  let vm=v('ssd_V')/3.6, reaction=vm*v('ssd_t'), brake=vm*vm/(2*v('ssd_a')), ssd=reaction+brake;
+  put('res_ssd',`<b>SSD ≈ ${fmt(ssd,2)} m</b><br>Jarak reaksi = ${fmt(reaction,2)} m; jarak pengereman = ${fmt(brake,2)} m.`);
+}
+function calcSSDGrade(){
+  let V=v('ssdg_V'), t=v('ssdg_t'), f=v('ssdg_f'), G=v('ssdg_G')/100;
+  let denom=254*(f+G);
+  if(denom<=0){put('res_ssdg','<b>Input tidak valid:</b> f + G harus lebih besar dari 0. Untuk turunan curam, nilai f harus cukup besar.');return;}
+  let s=0.278*V*t+V*V/denom;
+  put('res_ssdg',`<b>SSD dengan grade ≈ ${fmt(s,2)} m</b><br>Grade positif = tanjakan, negatif = turunan.`);
+}
+function calcMiddleOrdinate(){
+  let R=v('mo_R'), S=v('mo_S'), m=R*(1-Math.cos(S/(2*R)));
+  put('res_mo',`<b>Ruang bebas samping m ≈ ${fmt(m,2)} m</b>`);
+}
+function calcGrade(){
+  let g=v('grade_dh')/v('grade_L')*100;
+  put('res_grade',`<b>Grade = ${fmt(g,3)}%</b>`);
+}
+function calcElevation(){
+  let z=v('elev_z0')+(v('elev_g')/100)*v('elev_x');
+  put('res_elev',`<b>Elevasi rencana = ${fmt(z,3)} m</b>`);
+}
+function calcCutFill(){
+  let d=v('cf_ground')-v('cf_design');
+  put('res_cutfill',`<b>Selisih = ${fmt(d,3)} m</b><br>${d>0?'Galian/cut sebesar nilai tersebut.':d<0?'Timbunan/fill sebesar '+fmt(Math.abs(d),3)+' m.':'Tanah sama dengan rencana.'}`);
+}
+function calcKValue(){
+  let A=Math.abs(v('k_g2')-v('k_g1')), K=v('k_L')/A;
+  put('res_k',`<b>A = ${fmt(A,3)}%</b><br><b>K = ${fmt(K,3)} m/%</b>`);
+}
+function calcVerticalCurveElevation(){
+  let y0=v('vc_y0'), g1=v('vc_g1')/100, g2=v('vc_g2')/100, L=v('vc_L'), x=v('vc_x');
+  let y=y0+g1*x+((g2-g1)/(2*L))*x*x;
+  let grade=(g1+(g2-g1)*x/L)*100;
+  put('res_vc',`<b>Elevasi pada x = ${fmt(y,3)} m</b><br>Grade sesaat ≈ ${fmt(grade,3)}%.`);
+}
+function calcExtremePoint(){
+  let g1=v('ex_g1')/100, g2=v('ex_g2')/100, L=v('ex_L');
+  let x=-g1*L/(g2-g1);
+  let msg=(x>=0&&x<=L)?`Titik ekstrem berada pada x = ${fmt(x,2)} m dari PVC.`:`Titik ekstrem berada di luar lengkung. Tidak ada puncak/lembah di dalam segmen.`;
+  put('res_ex',`<b>${msg}</b>`);
+}
+function calcRoadWidth(){
+  let pavement=v('width_n')*v('width_lane');
+  let total=pavement+v('width_shl')+v('width_shr')+v('width_med');
+  put('res_width',`<b>Lebar perkerasan lajur = ${fmt(pavement,2)} m</b><br><b>Lebar total termasuk bahu/median = ${fmt(total,2)} m</b>`);
+}
+function calcRunoffQ(){
+  let C=v('runoff_C'), i=v('runoff_i'), A=v('runoff_A');
+  let Q=0.00278*C*i*A; // m3/s for i mm/hr and A ha
+  put('res_runoffQ',`<b>Q ≈ ${fmt(Q,4)} m³/s</b><br>= ${fmt(Q*1000,2)} L/s.`);
+}
+function calcWidening(){
+  let W=v('wid_n')*Math.pow(v('wid_l'),2)/(2*v('wid_R'));
+  put('res_wid',`<b>Pelebaran mekanis ≈ ${fmt(W,3)} m</b>`);
+}
+function calcCurveWidth(){
+  let W=v('tw_norm')+v('tw_extra');
+  put('res_tw',`<b>Lebar pada tikungan = ${fmt(W,3)} m</b>`);
+}
+function calcRadiusCheck(){
+  let Rmin=Math.pow(v('chk_V'),2)/(127*(v('chk_e')+v('chk_f')));
+  let ok=v('chk_R')>=Rmin;
+  put('res_chkR',`<b>R minimum = ${fmt(Rmin,2)} m</b><br>R tersedia = ${fmt(v('chk_R'),2)} m → <b style="color:${ok?'#2f7d4c':'#b4443d'}">${ok?'MEMENUHI':'TIDAK MEMENUHI'}</b>.`);
+}
+function calcSightCheck(){
+  let vm=v('chkS_V')/3.6;
+  let ssd=vm*v('chkS_t')+vm*vm/(2*v('chkS_a'));
+  let ok=v('chkS_av')>=ssd;
+  put('res_chkS',`<b>SSD kebutuhan = ${fmt(ssd,2)} m</b><br>S tersedia = ${fmt(v('chkS_av'),2)} m → <b style="color:${ok?'#2f7d4c':'#b4443d'}">${ok?'MEMENUHI':'TIDAK MEMENUHI'}</b>.`);
+}
+window.addEventListener('load',()=>{
+  [calcTerrain,calcSpeed,calcDeltaV,calcRadius,calcCurveLength,calcTangent,calcExternal,calcSuperelevation,calcRunoff,calcCrossfall,calcSSD,calcSSDGrade,calcMiddleOrdinate,calcGrade,calcElevation,calcCutFill,calcKValue,calcVerticalCurveElevation,calcExtremePoint,calcRoadWidth,calcRunoffQ,calcWidening,calcCurveWidth,calcRadiusCheck,calcSightCheck].forEach(fn=>{try{fn()}catch(err){}})
+})
+</script>
+</body>
+</html>

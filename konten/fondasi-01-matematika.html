@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Matematika Teknik Dasar Interaktif - Teknik Sipil</title>
+<style>
+:root{
+  --bg:#f6f7fb;--card:#fff;--ink:#22313d;--muted:#627280;--line:#dce3ec;
+  --accent:#3d5f8f;--accent2:#c77a2b;--accent3:#2f7462;--soft:#eaf1fb;--soft2:#fff3e6;
+  --danger:#b4443d;--ok:#2f7462;--warn:#c77a2b;--shadow:0 10px 25px rgba(25,45,72,.1);--radius:18px
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 7% 3%,rgba(61,95,143,.15),transparent 32%),radial-gradient(circle at 94% 2%,rgba(199,122,43,.16),transparent 30%),var(--bg);color:var(--ink);line-height:1.55}
+header{padding:46px 24px 34px;color:white;background:linear-gradient(135deg,#1c2d45,#3d5f8f 52%,#2f7462);position:relative;overflow:hidden}
+header:before{content:"";position:absolute;right:-140px;top:-190px;width:480px;height:480px;border-radius:50%;border:60px solid rgba(255,255,255,.10)}
+header:after{content:"";position:absolute;left:-80px;bottom:-130px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero{max-width:1240px;margin:auto;position:relative;z-index:2}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:13px;font-weight:800;opacity:.9}
+h1{margin:10px 0 14px;font-size:clamp(30px,5vw,54px);line-height:1.05}
+.subtitle{font-size:18px;max-width:1040px;opacity:.95}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:9px 13px;border-radius:999px;font-size:14px;font-weight:700}
+main{max-width:1240px;margin:0 auto;padding:28px 18px 60px}
+nav{margin-top:-26px;position:relative;z-index:5}
+.navbox{background:var(--card);box-shadow:var(--shadow);border-radius:var(--radius);padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;border:1px solid rgba(0,0,0,.05)}
+.navbox a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:12px;background:var(--soft);font-weight:750;font-size:14px}
+.navbox a:hover{background:#d9e6fa}
+section{margin-top:28px}
+.section-title{display:flex;align-items:center;gap:12px;margin:34px 0 15px}
+.badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:white;font-weight:900;box-shadow:0 5px 12px rgba(61,95,143,.28);flex:0 0 auto}
+h2{margin:0;font-size:clamp(23px,3vw,34px)}
+.intro-card,.concept-card{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.concept-map{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto;padding:18px;background:#172638;color:#eef7ff;border-radius:14px;font-size:14px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(335px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--radius);border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);overflow:hidden}
+.card-head{padding:18px 18px 12px;background:linear-gradient(135deg,#fff,#eef5fb);border-bottom:1px solid var(--line)}
+.card-head h3{margin:0 0 6px;font-size:21px}
+.tag{display:inline-block;font-size:12px;color:#fff;background:var(--accent2);border-radius:999px;padding:4px 9px;font-weight:800}
+.card-body{padding:16px 18px 18px}
+.formula{text-align:center;font-size:21px;font-weight:900;color:#214f76;background:var(--soft);border:1px solid #cfe0ef;padding:14px 8px;border-radius:12px;margin:8px 0 15px;overflow:auto}
+.desc{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid #dce3ec;padding:8px;text-align:left;vertical-align:top}
+th{background:#eaf1fb;color:#214f76}
+.sketch{background:#fbfdff;border:1px dashed #c9d4df;border-radius:14px;padding:10px;margin:12px 0 14px;min-height:145px;display:grid;place-items:center}
+svg{max-width:100%;height:auto}
+.calc{margin-top:14px;padding:14px;border-radius:14px;background:#eef7f5;border:1px solid #c9ddda}
+.calc h4{margin:0 0 10px;color:#2f5f58;font-size:16px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#4f5d62}
+input,select{padding:9px 10px;border:1px solid #c3d2d0;border-radius:10px;font-size:14px;background:white;color:var(--ink);width:100%}
+button{margin-top:10px;width:100%;border:none;padding:11px 14px;border-radius:12px;font-weight:900;color:white;background:linear-gradient(135deg,var(--accent3),#2d5f55);cursor:pointer;font-size:14px}
+button:hover{filter:brightness(.95)}
+.result{margin-top:10px;background:#fff;border:1px solid #ccddda;border-radius:12px;padding:10px;min-height:42px;font-size:14px;color:#2f5f58}
+.note{font-size:13px;color:#6b552e;background:#fff7e7;border:1px solid #ead8b7;border-radius:12px;padding:10px;margin-top:10px}
+.summary{overflow:auto;background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06)}
+footer{padding:28px 18px 45px;color:var(--muted);text-align:center;font-size:14px}
+@media(max-width:520px){main{padding:22px 12px 50px}.grid{grid-template-columns:1fr}.concept-map{font-size:12px}header{padding:34px 18px 30px}.formula{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+  <div class="eyebrow">Teknik Sipil • Media Pembelajaran Interaktif</div>
+  <h1>Matematika Teknik Dasar</h1>
+  <p class="subtitle">Media interaktif untuk memahami fondasi matematika teknik: aljabar, fungsi, trigonometri, geometri analitik, vektor, matriks, sistem persamaan linear, kalkulus diferensial dan integral, persamaan diferensial dasar, statistik, probabilitas, dan metode numerik sederhana yang sering digunakan dalam rekayasa sipil.</p>
+  <div class="toolbar"><span class="chip">Aljabar</span><span class="chip">Trigonometri</span><span class="chip">Vektor & Matriks</span><span class="chip">Kalkulus</span><span class="chip">Statistik & Numerik</span></div>
+</div>
+</header>
+
+<main>
+<nav><div class="navbox">
+<a href="#konsep">Peta Konsep</a><a href="#aljabar">1. Aljabar</a><a href="#fungsi">2. Fungsi</a><a href="#trigonometri">3. Trigonometri</a><a href="#geometri">4. Geometri Analitik</a><a href="#vektor">5. Vektor</a><a href="#matriks">6. Matriks</a><a href="#kalkulus">7. Turunan</a><a href="#integral">8. Integral</a><a href="#diferensial">9. Pers. Diferensial</a><a href="#statistik">10. Statistik</a><a href="#numerik">11. Numerik</a><a href="#ringkasan">Ringkasan</a>
+</div></nav>
+
+<section id="intro">
+<div class="intro-card">
+<h2>Pengantar Matematika Teknik</h2>
+<p>Matematika teknik adalah bahasa dasar untuk memodelkan, menganalisis, dan menyelesaikan persoalan rekayasa. Dalam teknik sipil, matematika digunakan untuk menghitung gaya, momen, tegangan, lendutan, debit, tekanan tanah, stabilitas lereng, optimasi biaya, analisis data uji laboratorium, pemodelan struktur, serta simulasi numerik.</p>
+<p>Materi matematika teknik dasar tidak hanya menekankan hafalan rumus, tetapi juga pemahaman makna fisik: aljabar untuk menyusun persamaan, trigonometri untuk sudut dan komponen gaya, vektor untuk resultan, matriks untuk sistem struktur, kalkulus untuk perubahan dan akumulasi, statistik untuk data, serta metode numerik untuk menyelesaikan masalah yang sulit diselesaikan secara eksak.</p>
+<div class="note"><b>Catatan:</b> kalkulator pada halaman ini dibuat untuk pembelajaran dasar. Untuk perhitungan rekayasa profesional, gunakan satuan yang konsisten, validasi model, dan pemeriksaan kewajaran hasil.</div>
+</div>
+</section>
+
+<section id="konsep">
+<div class="section-title"><div class="badge">0</div><h2>Peta Konsep Matematika Teknik Dasar</h2></div>
+<div class="concept-card"><div class="concept-map">MATEMATIKA TEKNIK DASAR
+│
+├── 1. Aljabar Dasar
+│   ├── Operasi bilangan
+│   ├── Persamaan linear
+│   ├── Persamaan kuadrat
+│   ├── Pangkat dan akar
+│   ├── Logaritma
+│   └── Manipulasi rumus teknik
+│
+├── 2. Fungsi dan Grafik
+│   ├── Fungsi linear
+│   ├── Fungsi kuadrat
+│   ├── Fungsi eksponensial
+│   ├── Fungsi logaritmik
+│   └── Interpretasi grafik
+│
+├── 3. Trigonometri
+│   ├── Sinus, cosinus, tangen
+│   ├── Sudut derajat dan radian
+│   ├── Komponen gaya
+│   ├── Kemiringan
+│   └── Identitas trigonometri
+│
+├── 4. Geometri Analitik
+│   ├── Jarak dua titik
+│   ├── Titik tengah
+│   ├── Gradien garis
+│   ├── Persamaan garis
+│   └── Luas bidang sederhana
+│
+├── 5. Vektor
+│   ├── Besar dan arah
+│   ├── Komponen x-y
+│   ├── Penjumlahan vektor
+│   ├── Dot product
+│   └── Cross product dasar
+│
+├── 6. Matriks dan Sistem Persamaan
+│   ├── Operasi matriks
+│   ├── Determinan
+│   ├── Invers matriks
+│   ├── Sistem persamaan linear
+│   └── Aplikasi metode kekakuan struktur
+│
+├── 7. Kalkulus Diferensial
+│   ├── Limit
+│   ├── Turunan
+│   ├── Gradien kurva
+│   ├── Maksimum-minimum
+│   └── Laju perubahan
+│
+├── 8. Kalkulus Integral
+│   ├── Integral tak tentu
+│   ├── Integral tentu
+│   ├── Luas di bawah kurva
+│   ├── Volume/akumulasi
+│   └── Momen statis
+│
+├── 9. Persamaan Diferensial Dasar
+│   ├── Model pertumbuhan/peluruhan
+│   ├── Getaran sederhana
+│   ├── Aliran/penyimpanan
+│   └── Penyelesaian orde satu sederhana
+│
+├── 10. Statistik dan Probabilitas
+│   ├── Rata-rata
+│   ├── Varians dan standar deviasi
+│   ├── Distribusi data
+│   ├── Regresi linear
+│   └── Probabilitas sederhana
+│
+└── 11. Metode Numerik
+    ├── Interpolasi
+    ├── Akar persamaan
+    ├── Integrasi numerik
+    ├── Iterasi
+    └── Galat/error</div></div>
+</section>
+
+<section id="aljabar">
+<div class="section-title"><div class="badge">1</div><h2>Aljabar Dasar</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Linear</span><h3>Persamaan Linear Satu Variabel</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170"><line x1="55" y1="130" x2="310" y2="130" stroke="#24313d" stroke-width="2"/><line x1="70" y1="145" x2="70" y2="35" stroke="#24313d" stroke-width="2"/><line x1="75" y1="125" x2="290" y2="45" stroke="#3d5f8f" stroke-width="5"/><text x="235" y="62" fill="#3d5f8f" font-size="13">y = ax + b</text></svg></div>
+<div class="formula">ax + b = 0 → x = −b/a</div>
+<p class="desc">Persamaan linear digunakan untuk hubungan proporsional, interpolasi sederhana, garis pengaruh, dan banyak formulasi teknik.</p>
+<div class="calc"><h4>Kalkulator Persamaan Linear</h4><div class="inputs"><label>a<input id="lin_a" type="number" value="2"></label><label>b<input id="lin_b" type="number" value="-8"></label></div><button onclick="calcLinear()">Hitung x</button><div class="result" id="res_lin"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Quadratic</span><h3>Persamaan Kuadrat</h3></div><div class="card-body">
+<div class="formula">ax² + bx + c = 0</div>
+<div class="formula">x = [-b ± √(b²−4ac)]/(2a)</div>
+<p class="desc">Persamaan kuadrat sering muncul pada lintasan parabola, optimasi, diagram momen sederhana, dan geometri kurva.</p>
+<div class="calc"><h4>Kalkulator Akar Kuadrat</h4><div class="inputs"><label>a<input id="quad_a" type="number" value="1"></label><label>b<input id="quad_b" type="number" value="-5"></label><label>c<input id="quad_c" type="number" value="6"></label></div><button onclick="calcQuadratic()">Hitung</button><div class="result" id="res_quad"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Log</span><h3>Logaritma dan Pangkat</h3></div><div class="card-body">
+<div class="formula">a<sup>x</sup> = y ⇔ x = log<sub>a</sub>(y)</div>
+<p class="desc">Logaritma dipakai untuk konsolidasi tanah, skala gempa, pertumbuhan, peluruhan, dan transformasi data.</p>
+<div class="calc"><h4>Kalkulator Log Basis a</h4><div class="inputs"><label>Basis a<input id="log_a" type="number" value="10"></label><label>Nilai y<input id="log_y" type="number" value="1000"></label></div><button onclick="calcLog()">Hitung</button><div class="result" id="res_log"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="fungsi">
+<div class="section-title"><div class="badge">2</div><h2>Fungsi dan Grafik</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Function</span><h3>Fungsi Linear</h3></div><div class="card-body">
+<div class="formula">y = mx + c</div>
+<p class="desc">m adalah gradien dan c adalah titik potong sumbu y. Fungsi linear banyak digunakan untuk kalibrasi alat, regresi sederhana, dan hubungan beban-perpindahan elastis.</p>
+<div class="calc"><h4>Kalkulator y = mx + c</h4><div class="inputs"><label>m<input id="fl_m" type="number" value="3"></label><label>x<input id="fl_x" type="number" value="4"></label><label>c<input id="fl_c" type="number" value="2"></label></div><button onclick="calcLinearFunction()">Hitung</button><div class="result" id="res_fl"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Parabola</span><h3>Fungsi Kuadrat dan Titik Puncak</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170"><line x1="60" y1="135" x2="310" y2="135" stroke="#24313d"/><line x1="180" y1="150" x2="180" y2="25" stroke="#24313d"/><path d="M80 45 C120 130,240 130,280 45" fill="none" stroke="#c77a2b" stroke-width="5"/><circle cx="180" cy="122" r="5" fill="#b4443d"/><text x="190" y="123" font-size="13">puncak</text></svg></div>
+<div class="formula">x<sub>p</sub> = −b/(2a)</div>
+<p class="desc">Titik puncak parabola berguna untuk memahami nilai maksimum atau minimum suatu fungsi kuadrat.</p>
+<div class="calc"><h4>Kalkulator Titik Puncak</h4><div class="inputs"><label>a<input id="pk_a" type="number" value="1"></label><label>b<input id="pk_b" type="number" value="-6"></label><label>c<input id="pk_c" type="number" value="5"></label></div><button onclick="calcPeak()">Hitung</button><div class="result" id="res_peak"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Exponential</span><h3>Fungsi Eksponensial</h3></div><div class="card-body">
+<div class="formula">y = y<sub>0</sub> e<sup>kt</sup></div>
+<p class="desc">Fungsi eksponensial digunakan untuk model pertumbuhan, peluruhan, proses konsolidasi ideal, dan respons dinamik sederhana.</p>
+<div class="calc"><h4>Kalkulator Eksponensial</h4><div class="inputs"><label>y0<input id="exp_y0" type="number" value="100"></label><label>k<input id="exp_k" type="number" value="-0.2" step="0.01"></label><label>t<input id="exp_t" type="number" value="5"></label></div><button onclick="calcExp()">Hitung</button><div class="result" id="res_exp"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="trigonometri">
+<div class="section-title"><div class="badge">3</div><h2>Trigonometri</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Triangle</span><h3>Sinus, Cosinus, dan Tangen</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170"><polygon points="85,125 275,125 275,55" fill="#eaf1fb" stroke="#3d5f8f" stroke-width="4"/><line x1="85" y1="125" x2="275" y2="55" stroke="#c77a2b" stroke-width="4"/><text x="175" y="145" font-size="13">samping</text><text x="285" y="95" font-size="13">depan</text><text x="165" y="85" font-size="13" fill="#c77a2b">miring</text><text x="100" y="118" font-size="16">θ</text></svg></div>
+<div class="formula">sinθ = depan/miring ; cosθ = samping/miring ; tanθ = depan/samping</div>
+<p class="desc">Trigonometri digunakan untuk kemiringan, komponen gaya, resultan, elevasi, dan geometri struktur.</p>
+<div class="calc"><h4>Kalkulator Trigonometri</h4><div class="inputs"><label>Sudut θ (°)<input id="tri_deg" type="number" value="30"></label></div><button onclick="calcTrig()">Hitung</button><div class="result" id="res_tri"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Components</span><h3>Komponen Gaya</h3></div><div class="card-body">
+<div class="formula">F<sub>x</sub> = F cosθ ; F<sub>y</sub> = F sinθ</div>
+<p class="desc">Gaya miring dapat diuraikan ke komponen horizontal dan vertikal untuk keseimbangan struktur.</p>
+<div class="calc"><h4>Kalkulator Komponen Gaya</h4><div class="inputs"><label>F (kN)<input id="force_F" type="number" value="100"></label><label>θ dari horizontal (°)<input id="force_t" type="number" value="30"></label></div><button onclick="calcForceComp()">Hitung</button><div class="result" id="res_force"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Slope</span><h3>Kemiringan dan Sudut</h3></div><div class="card-body">
+<div class="formula">slope (%) = tanθ × 100%</div>
+<p class="desc">Kemiringan digunakan pada jalan, drainase, atap, lereng, dan ramp.</p>
+<div class="calc"><h4>Kalkulator Slope</h4><div class="inputs"><label>Δh<input id="slope_dh" type="number" value="2"></label><label>L horizontal<input id="slope_L" type="number" value="50"></label></div><button onclick="calcSlope()">Hitung</button><div class="result" id="res_slope"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="geometri">
+<div class="section-title"><div class="badge">4</div><h2>Geometri Analitik</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Distance</span><h3>Jarak Dua Titik</h3></div><div class="card-body">
+<div class="formula">d = √[(x₂−x₁)² + (y₂−y₁)²]</div>
+<p class="desc">Rumus jarak digunakan pada koordinat survei, layout, peta, dan analisis geometri struktur.</p>
+<div class="calc"><h4>Kalkulator Jarak</h4><div class="inputs"><label>x1<input id="dist_x1" type="number" value="0"></label><label>y1<input id="dist_y1" type="number" value="0"></label><label>x2<input id="dist_x2" type="number" value="3"></label><label>y2<input id="dist_y2" type="number" value="4"></label></div><button onclick="calcDistance()">Hitung</button><div class="result" id="res_dist"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Line</span><h3>Gradien Garis</h3></div><div class="card-body">
+<div class="formula">m = (y₂−y₁)/(x₂−x₁)</div>
+<p class="desc">Gradien menunjukkan kemiringan garis. Dalam teknik sipil dapat merepresentasikan slope, grade, atau perubahan besaran terhadap jarak.</p>
+<div class="calc"><h4>Kalkulator Gradien</h4><div class="inputs"><label>x1<input id="grad_x1" type="number" value="0"></label><label>y1<input id="grad_y1" type="number" value="2"></label><label>x2<input id="grad_x2" type="number" value="5"></label><label>y2<input id="grad_y2" type="number" value="12"></label></div><button onclick="calcGradient()">Hitung</button><div class="result" id="res_grad"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Area</span><h3>Luas Poligon dari Koordinat</h3></div><div class="card-body">
+<div class="formula">A = 1/2 |Σ(xᵢyᵢ₊₁ − yᵢxᵢ₊₁)|</div>
+<p class="desc">Rumus shoelace digunakan untuk menghitung luas bidang dari titik koordinat poligon.</p>
+<div class="calc"><h4>Kalkulator Luas Segitiga Koordinat</h4><div class="inputs"><label>x1<input id="ar_x1" type="number" value="0"></label><label>y1<input id="ar_y1" type="number" value="0"></label><label>x2<input id="ar_x2" type="number" value="4"></label><label>y2<input id="ar_y2" type="number" value="0"></label><label>x3<input id="ar_x3" type="number" value="0"></label><label>y3<input id="ar_y3" type="number" value="3"></label></div><button onclick="calcTriangleArea()">Hitung</button><div class="result" id="res_area"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="vektor">
+<div class="section-title"><div class="badge">5</div><h2>Vektor</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Vector</span><h3>Besar Vektor 2D</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170"><line x1="80" y1="125" x2="290" y2="125" stroke="#24313d"/><line x1="80" y1="125" x2="80" y2="35" stroke="#24313d"/><line x1="80" y1="125" x2="250" y2="55" stroke="#3d5f8f" stroke-width="5" marker-end="url(#vec)"/><line x1="250" y1="55" x2="250" y2="125" stroke="#c77a2b" stroke-dasharray="6 5"/><line x1="80" y1="125" x2="250" y2="125" stroke="#2f7462" stroke-dasharray="6 5"/><text x="150" y="112" font-size="13">Vx</text><text x="258" y="92" font-size="13">Vy</text><defs><marker id="vec" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3d5f8f"/></marker></defs></svg></div>
+<div class="formula">|V| = √(Vx² + Vy²)</div>
+<p class="desc">Vektor digunakan untuk gaya, perpindahan, kecepatan, gradien, dan resultan.</p>
+<div class="calc"><h4>Kalkulator Besar dan Arah Vektor</h4><div class="inputs"><label>Vx<input id="vec_x" type="number" value="3"></label><label>Vy<input id="vec_y" type="number" value="4"></label></div><button onclick="calcVector()">Hitung</button><div class="result" id="res_vec"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Dot Product</span><h3>Dot Product</h3></div><div class="card-body">
+<div class="formula">A · B = A<sub>x</sub>B<sub>x</sub> + A<sub>y</sub>B<sub>y</sub></div>
+<p class="desc">Dot product dapat digunakan untuk menghitung proyeksi, sudut antar vektor, dan kerja gaya.</p>
+<div class="calc"><h4>Kalkulator Dot Product 2D</h4><div class="inputs"><label>Ax<input id="dot_ax" type="number" value="2"></label><label>Ay<input id="dot_ay" type="number" value="3"></label><label>Bx<input id="dot_bx" type="number" value="4"></label><label>By<input id="dot_by" type="number" value="1"></label></div><button onclick="calcDot()">Hitung</button><div class="result" id="res_dot"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Resultant</span><h3>Resultan Beberapa Gaya 2D</h3></div><div class="card-body">
+<div class="formula">R<sub>x</sub>=ΣF<sub>x</sub> ; R<sub>y</sub>=ΣF<sub>y</sub> ; R=√(R<sub>x</sub>²+R<sub>y</sub>²)</div>
+<p class="desc">Resultan gaya adalah dasar keseimbangan struktur dan mekanika teknik.</p>
+<div class="calc"><h4>Kalkulator Resultan 3 Gaya</h4><div class="inputs"><label>F1x<input id="res_f1x" type="number" value="10"></label><label>F1y<input id="res_f1y" type="number" value="0"></label><label>F2x<input id="res_f2x" type="number" value="0"></label><label>F2y<input id="res_f2y" type="number" value="5"></label><label>F3x<input id="res_f3x" type="number" value="-3"></label><label>F3y<input id="res_f3y" type="number" value="2"></label></div><button onclick="calcResultant()">Hitung</button><div class="result" id="res_resultant"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="matriks">
+<div class="section-title"><div class="badge">6</div><h2>Matriks dan Sistem Persamaan Linear</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Matrix</span><h3>Determinan Matriks 2×2</h3></div><div class="card-body">
+<div class="formula">|A| = ad − bc</div>
+<p class="desc">Determinan digunakan untuk mengetahui apakah matriks dapat diinvers dan untuk menyelesaikan sistem persamaan linear.</p>
+<div class="calc"><h4>Kalkulator Determinan</h4><div class="inputs"><label>a<input id="det_a" type="number" value="2"></label><label>b<input id="det_b" type="number" value="1"></label><label>c<input id="det_c" type="number" value="5"></label><label>d<input id="det_d" type="number" value="3"></label></div><button onclick="calcDet()">Hitung</button><div class="result" id="res_det"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Linear System</span><h3>Sistem 2 Persamaan Linear</h3></div><div class="card-body">
+<div class="formula">a₁x + b₁y = c₁ ; a₂x + b₂y = c₂</div>
+<p class="desc">Sistem persamaan linear muncul pada keseimbangan gaya, analisis rangka, metode kekakuan, dan jaringan aliran.</p>
+<div class="calc"><h4>Kalkulator SPL 2×2</h4><div class="inputs"><label>a1<input id="sp_a1" type="number" value="2"></label><label>b1<input id="sp_b1" type="number" value="1"></label><label>c1<input id="sp_c1" type="number" value="7"></label><label>a2<input id="sp_a2" type="number" value="1"></label><label>b2<input id="sp_b2" type="number" value="-1"></label><label>c2<input id="sp_c2" type="number" value="1"></label></div><button onclick="calcSystem2()">Hitung</button><div class="result" id="res_sp"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Multiply</span><h3>Perkalian Matriks 2×2 dengan Vektor</h3></div><div class="card-body">
+<div class="formula">[y] = [A][x]</div>
+<p class="desc">Operasi matriks-vektor adalah dasar analisis struktur berbasis kekakuan: gaya = kekakuan × perpindahan.</p>
+<div class="calc"><h4>Kalkulator y = A x</h4><div class="inputs"><label>a11<input id="mv_a11" type="number" value="10"></label><label>a12<input id="mv_a12" type="number" value="-4"></label><label>a21<input id="mv_a21" type="number" value="-4"></label><label>a22<input id="mv_a22" type="number" value="8"></label><label>x1<input id="mv_x1" type="number" value="2"></label><label>x2<input id="mv_x2" type="number" value="1"></label></div><button onclick="calcMatVec()">Hitung</button><div class="result" id="res_mv"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="kalkulus">
+<div class="section-title"><div class="badge">7</div><h2>Kalkulus Diferensial / Turunan</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Derivative</span><h3>Turunan Fungsi Pangkat</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170"><line x1="60" y1="135" x2="310" y2="135" stroke="#24313d"/><line x1="70" y1="145" x2="70" y2="35" stroke="#24313d"/><path d="M75 125 C120 115,170 85,255 45" fill="none" stroke="#3d5f8f" stroke-width="5"/><line x1="160" y1="90" x2="255" y2="52" stroke="#c77a2b" stroke-width="4"/><text x="230" y="80" font-size="13">kemiringan</text></svg></div>
+<div class="formula">Jika y = axⁿ, maka dy/dx = anxⁿ⁻¹</div>
+<p class="desc">Turunan menyatakan laju perubahan atau kemiringan kurva. Dalam teknik, turunan digunakan untuk gradien, kecepatan, rotasi, momen-geser, dan optimasi.</p>
+<div class="calc"><h4>Kalkulator Turunan y=ax^n di x</h4><div class="inputs"><label>a<input id="der_a" type="number" value="2"></label><label>n<input id="der_n" type="number" value="3"></label><label>x<input id="der_x" type="number" value="4"></label></div><button onclick="calcDerivativePower()">Hitung</button><div class="result" id="res_der"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Optimization</span><h3>Maksimum-Minimum Fungsi Kuadrat</h3></div><div class="card-body">
+<div class="formula">f′(x)=0 → kandidat ekstrem</div>
+<p class="desc">Optimasi digunakan untuk mencari nilai maksimum/minimum, misalnya biaya minimum, kapasitas maksimum, atau posisi kritis.</p>
+<div class="calc"><h4>Kalkulator Ekstrem f=ax²+bx+c</h4><div class="inputs"><label>a<input id="opt_a" type="number" value="1"></label><label>b<input id="opt_b" type="number" value="-8"></label><label>c<input id="opt_c" type="number" value="12"></label></div><button onclick="calcOptimization()">Hitung</button><div class="result" id="res_opt"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Numerical Diff</span><h3>Turunan Numerik Beda Hingga</h3></div><div class="card-body">
+<div class="formula">f′(x) ≈ [f(x+h)−f(x−h)]/(2h)</div>
+<p class="desc">Beda hingga digunakan dalam metode numerik saat turunan analitik sulit diperoleh.</p>
+<div class="calc"><h4>Kalkulator Beda Hingga untuk f(x)=x²</h4><div class="inputs"><label>x<input id="fd_x" type="number" value="3"></label><label>h<input id="fd_h" type="number" value="0.01" step="0.001"></label></div><button onclick="calcFiniteDiff()">Hitung</button><div class="result" id="res_fd"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="integral">
+<div class="section-title"><div class="badge">8</div><h2>Kalkulus Integral</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Integral</span><h3>Integral Fungsi Pangkat</h3></div><div class="card-body">
+<div class="formula">∫ axⁿ dx = a xⁿ⁺¹/(n+1) + C</div>
+<p class="desc">Integral menyatakan akumulasi. Dalam teknik sipil, integral digunakan untuk luas, volume, resultan beban terdistribusi, momen, dan debit kumulatif.</p>
+<div class="calc"><h4>Kalkulator Integral Tentu ax^n</h4><div class="inputs"><label>a<input id="int_a" type="number" value="2"></label><label>n<input id="int_n" type="number" value="2"></label><label>batas bawah<input id="int_l" type="number" value="0"></label><label>batas atas<input id="int_u" type="number" value="3"></label></div><button onclick="calcIntegralPower()">Hitung</button><div class="result" id="res_int"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Trapezoid</span><h3>Aturan Trapesium</h3></div><div class="card-body">
+<div class="formula">A ≈ h/2 [y₀ + 2Σyᵢ + yₙ]</div>
+<p class="desc">Aturan trapesium digunakan untuk menghitung luas di bawah kurva dari data diskrit, misalnya hidrograf debit atau grafik beban.</p>
+<div class="calc"><h4>Kalkulator Trapesium 4 Titik Sama Jarak</h4><div class="inputs"><label>h jarak x<input id="trap_h" type="number" value="1"></label><label>y0<input id="trap_y0" type="number" value="0"></label><label>y1<input id="trap_y1" type="number" value="2"></label><label>y2<input id="trap_y2" type="number" value="3"></label><label>y3<input id="trap_y3" type="number" value="5"></label></div><button onclick="calcTrapezoid()">Hitung</button><div class="result" id="res_trap"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Centroid</span><h3>Titik Berat Luas Gabungan Sederhana</h3></div><div class="card-body">
+<div class="formula">x̄ = ΣAᵢxᵢ/ΣAᵢ</div>
+<p class="desc">Titik berat diperlukan dalam mekanika bahan, penampang komposit, dan perhitungan momen statis.</p>
+<div class="calc"><h4>Kalkulator Centroid 2 Luasan</h4><div class="inputs"><label>A1<input id="cent_A1" type="number" value="100"></label><label>x1<input id="cent_x1" type="number" value="2"></label><label>A2<input id="cent_A2" type="number" value="50"></label><label>x2<input id="cent_x2" type="number" value="6"></label></div><button onclick="calcCentroid()">Hitung</button><div class="result" id="res_cent"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="diferensial">
+<div class="section-title"><div class="badge">9</div><h2>Persamaan Diferensial Dasar</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">ODE</span><h3>Model Orde Satu Sederhana</h3></div><div class="card-body">
+<div class="formula">dy/dt = ky → y = y₀e<sup>kt</sup></div>
+<p class="desc">Model ini menjelaskan pertumbuhan atau peluruhan eksponensial. Dalam teknik dapat menjadi dasar model peluruhan, disipasi, dan respons sederhana.</p>
+<div class="calc"><h4>Kalkulator Solusi dy/dt=ky</h4><div class="inputs"><label>y0<input id="ode_y0" type="number" value="100"></label><label>k<input id="ode_k" type="number" value="-0.1" step="0.01"></label><label>t<input id="ode_t" type="number" value="10"></label></div><button onclick="calcODE1()">Hitung</button><div class="result" id="res_ode"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Euler</span><h3>Metode Euler</h3></div><div class="card-body">
+<div class="formula">y<sub>n+1</sub> = y<sub>n</sub> + h f(t<sub>n</sub>,y<sub>n</sub>)</div>
+<p class="desc">Metode Euler adalah pendekatan numerik sederhana untuk menyelesaikan persamaan diferensial.</p>
+<div class="calc"><h4>Satu Langkah Euler untuk dy/dt=ky</h4><div class="inputs"><label>yn<input id="eu_y" type="number" value="100"></label><label>k<input id="eu_k" type="number" value="-0.1" step="0.01"></label><label>h<input id="eu_h" type="number" value="1"></label></div><button onclick="calcEuler()">Hitung</button><div class="result" id="res_eu"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Oscillation</span><h3>Frekuensi Sudut Sistem Pegas-Massa</h3></div><div class="card-body">
+<div class="formula">ω = √(k/m) ; T = 2π/ω</div>
+<p class="desc">Konsep dasar getaran penting untuk dinamika struktur, respons gempa, dan sistem satu derajat kebebasan.</p>
+<div class="calc"><h4>Kalkulator Getaran SDOF</h4><div class="inputs"><label>k (N/m)<input id="osc_k" type="number" value="20000"></label><label>m (kg)<input id="osc_m" type="number" value="500"></label></div><button onclick="calcOsc()">Hitung</button><div class="result" id="res_osc"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="statistik">
+<div class="section-title"><div class="badge">10</div><h2>Statistik dan Probabilitas Dasar</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Mean</span><h3>Rata-Rata dan Standar Deviasi</h3></div><div class="card-body">
+<div class="formula">x̄ = Σx/n ; s = √[Σ(xᵢ−x̄)²/(n−1)]</div>
+<p class="desc">Statistik dasar digunakan untuk menganalisis data uji beton, tanah, lalu lintas, hujan, biaya, dan mutu konstruksi.</p>
+<div class="calc"><h4>Kalkulator Statistik 5 Data</h4><div class="inputs"><label>x1<input id="st_x1" type="number" value="28"></label><label>x2<input id="st_x2" type="number" value="30"></label><label>x3<input id="st_x3" type="number" value="31"></label><label>x4<input id="st_x4" type="number" value="29"></label><label>x5<input id="st_x5" type="number" value="32"></label></div><button onclick="calcStats()">Hitung</button><div class="result" id="res_stats"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Regression</span><h3>Regresi Linear Dua Titik</h3></div><div class="card-body">
+<div class="formula">y = mx + c</div>
+<p class="desc">Regresi linear sederhana membantu membuat hubungan empiris antara dua variabel, misalnya beban-lendutan atau umur-kuat tekan.</p>
+<div class="calc"><h4>Kalkulator Garis dari 2 Titik</h4><div class="inputs"><label>x1<input id="reg_x1" type="number" value="1"></label><label>y1<input id="reg_y1" type="number" value="3"></label><label>x2<input id="reg_x2" type="number" value="5"></label><label>y2<input id="reg_y2" type="number" value="11"></label><label>x prediksi<input id="reg_xp" type="number" value="8"></label></div><button onclick="calcRegression2()">Hitung</button><div class="result" id="res_reg"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Probability</span><h3>Probabilitas Gabungan Sederhana</h3></div><div class="card-body">
+<div class="formula">P(A∩B)=P(A)P(B) untuk kejadian independen</div>
+<p class="desc">Probabilitas digunakan dalam reliabilitas struktur, risiko konstruksi, hidrologi, dan analisis ketidakpastian.</p>
+<div class="calc"><h4>Kalkulator Probabilitas Independen</h4><div class="inputs"><label>P(A)<input id="pr_a" type="number" value="0.2" step="0.01"></label><label>P(B)<input id="pr_b" type="number" value="0.3" step="0.01"></label></div><button onclick="calcProbability()">Hitung</button><div class="result" id="res_pr"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="numerik">
+<div class="section-title"><div class="badge">11</div><h2>Metode Numerik Dasar</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Interpolation</span><h3>Interpolasi Linear</h3></div><div class="card-body">
+<div class="formula">y = y₁ + (x−x₁)(y₂−y₁)/(x₂−x₁)</div>
+<p class="desc">Interpolasi digunakan untuk membaca nilai antara dari tabel, grafik, atau data eksperimen.</p>
+<div class="calc"><h4>Kalkulator Interpolasi</h4><div class="inputs"><label>x1<input id="intp_x1" type="number" value="10"></label><label>y1<input id="intp_y1" type="number" value="100"></label><label>x2<input id="intp_x2" type="number" value="20"></label><label>y2<input id="intp_y2" type="number" value="180"></label><label>x<input id="intp_x" type="number" value="15"></label></div><button onclick="calcInterpolation()">Hitung</button><div class="result" id="res_intp"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Root</span><h3>Metode Bisection Satu Langkah</h3></div><div class="card-body">
+<div class="formula">x<sub>m</sub> = (a+b)/2</div>
+<p class="desc">Metode bisection mencari akar fungsi dengan membagi interval yang mengurung akar.</p>
+<div class="calc"><h4>Satu Langkah Bisection untuk f(x)=x²−C</h4><div class="inputs"><label>a<input id="bis_a" type="number" value="1"></label><label>b<input id="bis_b" type="number" value="2"></label><label>C<input id="bis_C" type="number" value="2"></label></div><button onclick="calcBisection()">Hitung</button><div class="result" id="res_bis"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Error</span><h3>Galat Relatif</h3></div><div class="card-body">
+<div class="formula">Error relatif = |nilai benar − pendekatan|/|nilai benar| × 100%</div>
+<p class="desc">Galat membantu mengevaluasi akurasi hasil pendekatan numerik atau pengukuran.</p>
+<div class="calc"><h4>Kalkulator Galat Relatif</h4><div class="inputs"><label>Nilai benar<input id="err_true" type="number" value="100"></label><label>Nilai pendekatan<input id="err_app" type="number" value="97"></label></div><button onclick="calcError()">Hitung</button><div class="result" id="res_err"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="ringkasan">
+<div class="section-title"><div class="badge">Σ</div><h2>Ringkasan Rumus Matematika Teknik Dasar</h2></div>
+<div class="summary"><table>
+<tr><th>No.</th><th>Kelompok</th><th>Rumus</th><th>Kegunaan Teknik</th></tr>
+<tr><td>1</td><td>Linear</td><td>ax+b=0</td><td>Manipulasi persamaan teknik</td></tr>
+<tr><td>2</td><td>Kuadrat</td><td>x=[-b±√(b²-4ac)]/2a</td><td>Optimasi, lintasan, kurva</td></tr>
+<tr><td>3</td><td>Logaritma</td><td>aˣ=y ⇔ x=logₐy</td><td>Skala log, konsolidasi, transformasi data</td></tr>
+<tr><td>4</td><td>Fungsi linear</td><td>y=mx+c</td><td>Regresi, kalibrasi, hubungan elastis</td></tr>
+<tr><td>5</td><td>Trigonometri</td><td>sin, cos, tan</td><td>Sudut, slope, komponen gaya</td></tr>
+<tr><td>6</td><td>Jarak</td><td>d=√[(x₂-x₁)²+(y₂-y₁)²]</td><td>Koordinat dan layout</td></tr>
+<tr><td>7</td><td>Gradien</td><td>m=(y₂-y₁)/(x₂-x₁)</td><td>Kemiringan dan perubahan</td></tr>
+<tr><td>8</td><td>Vektor</td><td>|V|=√(Vx²+Vy²)</td><td>Resultan gaya dan perpindahan</td></tr>
+<tr><td>9</td><td>Dot product</td><td>A·B=AxBx+AyBy</td><td>Sudut, proyeksi, kerja</td></tr>
+<tr><td>10</td><td>Determinan</td><td>|A|=ad-bc</td><td>Sistem persamaan linear</td></tr>
+<tr><td>11</td><td>SPL</td><td>Ax=b</td><td>Analisis struktur dan keseimbangan</td></tr>
+<tr><td>12</td><td>Turunan</td><td>d(axⁿ)/dx=anxⁿ⁻¹</td><td>Laju perubahan dan optimasi</td></tr>
+<tr><td>13</td><td>Integral</td><td>∫axⁿdx=axⁿ⁺¹/(n+1)+C</td><td>Luas, volume, resultan beban</td></tr>
+<tr><td>14</td><td>Trapesium</td><td>A≈h/2[y0+2Σyi+yn]</td><td>Integrasi data diskrit</td></tr>
+<tr><td>15</td><td>ODE</td><td>dy/dt=ky</td><td>Model peluruhan/pertumbuhan</td></tr>
+<tr><td>16</td><td>Euler</td><td>yₙ₊₁=yₙ+hf(tₙ,yₙ)</td><td>Penyelesaian numerik ODE</td></tr>
+<tr><td>17</td><td>Statistik</td><td>x̄=Σx/n, s=√Σ(x-x̄)²/(n-1)</td><td>Analisis data uji</td></tr>
+<tr><td>18</td><td>Probabilitas</td><td>P(A∩B)=P(A)P(B)</td><td>Risiko dan reliabilitas</td></tr>
+<tr><td>19</td><td>Interpolasi</td><td>y=y₁+(x-x₁)(y₂-y₁)/(x₂-x₁)</td><td>Baca tabel/grafik</td></tr>
+<tr><td>20</td><td>Error</td><td>|true-approx|/|true|×100%</td><td>Evaluasi akurasi</td></tr>
+</table></div>
+</section>
+
+<footer><strong>Catatan:</strong> halaman ini adalah media pembelajaran dasar. Gunakan satuan konsisten, periksa domain fungsi, dan validasi hasil sebelum digunakan dalam perhitungan teknik lanjutan.</footer>
+</main>
+
+<script>
+function e(id){return document.getElementById(id)}
+function v(id){return parseFloat(e(id).value)}
+function put(id,html){e(id).innerHTML=html}
+function fmt(x,n=4){return Number.isFinite(x)?x.toLocaleString('id-ID',{maximumFractionDigits:n}):'Input tidak valid'}
+function rad(d){return d*Math.PI/180}
+function deg(r){return r*180/Math.PI}
+
+function calcLinear(){let a=v('lin_a'),b=v('lin_b');if(a===0){put('res_lin','a tidak boleh nol.');return;}put('res_lin',`<b>x = ${fmt(-b/a,4)}</b>`)}
+function calcQuadratic(){let a=v('quad_a'),b=v('quad_b'),c=v('quad_c'),D=b*b-4*a*c;if(a===0){put('res_quad','a tidak boleh nol untuk persamaan kuadrat.');return;}if(D<0){put('res_quad',`<b>Diskriminan = ${fmt(D,4)}</b><br>Akar real tidak ada; akar kompleks.`);return;}let x1=(-b+Math.sqrt(D))/(2*a),x2=(-b-Math.sqrt(D))/(2*a);put('res_quad',`<b>D = ${fmt(D,4)}</b><br>x1 = ${fmt(x1,4)}; x2 = ${fmt(x2,4)}`)}
+function calcLog(){let a=v('log_a'),y=v('log_y');if(a<=0||a===1||y<=0){put('res_log','Basis harus >0 dan ≠1; y harus >0.');return;}put('res_log',`<b>log basis ${fmt(a,3)} dari ${fmt(y,3)} = ${fmt(Math.log(y)/Math.log(a),5)}</b>`)}
+function calcLinearFunction(){let y=v('fl_m')*v('fl_x')+v('fl_c');put('res_fl',`<b>y = ${fmt(y,4)}</b>`)}
+function calcPeak(){let a=v('pk_a'),b=v('pk_b'),c=v('pk_c');if(a===0){put('res_peak','a tidak boleh nol.');return;}let xp=-b/(2*a),yp=a*xp*xp+b*xp+c;put('res_peak',`<b>xp = ${fmt(xp,4)}</b><br><b>yp = ${fmt(yp,4)}</b><br>${a>0?'Minimum':'Maksimum'} pada titik tersebut.`)}
+function calcExp(){let y=v('exp_y0')*Math.exp(v('exp_k')*v('exp_t'));put('res_exp',`<b>y = ${fmt(y,5)}</b>`)}
+function calcTrig(){let t=rad(v('tri_deg'));put('res_tri',`sinθ=${fmt(Math.sin(t),5)}<br>cosθ=${fmt(Math.cos(t),5)}<br>tanθ=${fmt(Math.tan(t),5)}<br>θ=${fmt(t,5)} rad`)}
+function calcForceComp(){let F=v('force_F'),t=rad(v('force_t'));put('res_force',`<b>Fx = ${fmt(F*Math.cos(t),3)} kN</b><br><b>Fy = ${fmt(F*Math.sin(t),3)} kN</b>`)}
+function calcSlope(){let slope=v('slope_dh')/v('slope_L')*100,angle=deg(Math.atan(v('slope_dh')/v('slope_L')));put('res_slope',`<b>Slope = ${fmt(slope,3)}%</b><br>Sudut = ${fmt(angle,3)}°`)}
+function calcDistance(){let dx=v('dist_x2')-v('dist_x1'),dy=v('dist_y2')-v('dist_y1');put('res_dist',`<b>d = ${fmt(Math.hypot(dx,dy),4)}</b>`)}
+function calcGradient(){let dx=v('grad_x2')-v('grad_x1'),dy=v('grad_y2')-v('grad_y1');if(dx===0){put('res_grad','Garis vertikal; gradien tak hingga.');return;}put('res_grad',`<b>m = ${fmt(dy/dx,5)}</b>`)}
+function calcTriangleArea(){let x1=v('ar_x1'),y1=v('ar_y1'),x2=v('ar_x2'),y2=v('ar_y2'),x3=v('ar_x3'),y3=v('ar_y3');let A=Math.abs(x1*y2+y1*x3+x2*y3-y1*x2-x1*y3-y2*x3)/2;put('res_area',`<b>Luas = ${fmt(A,4)} satuan²</b>`)}
+function calcVector(){let x=v('vec_x'),y=v('vec_y'),mag=Math.hypot(x,y),ang=deg(Math.atan2(y,x));put('res_vec',`<b>|V| = ${fmt(mag,4)}</b><br>Arah dari sumbu x = ${fmt(ang,3)}°`)}
+function calcDot(){let dot=v('dot_ax')*v('dot_bx')+v('dot_ay')*v('dot_by');let ma=Math.hypot(v('dot_ax'),v('dot_ay')),mb=Math.hypot(v('dot_bx'),v('dot_by'));let cos=dot/(ma*mb);put('res_dot',`<b>A·B = ${fmt(dot,4)}</b><br>Sudut ≈ ${fmt(deg(Math.acos(Math.max(-1,Math.min(1,cos)))),3)}°`)}
+function calcResultant(){let Rx=v('res_f1x')+v('res_f2x')+v('res_f3x'),Ry=v('res_f1y')+v('res_f2y')+v('res_f3y');put('res_resultant',`<b>Rx = ${fmt(Rx,3)}</b><br><b>Ry = ${fmt(Ry,3)}</b><br><b>R = ${fmt(Math.hypot(Rx,Ry),3)}</b><br>Arah = ${fmt(deg(Math.atan2(Ry,Rx)),3)}°`)}
+function calcDet(){let det=v('det_a')*v('det_d')-v('det_b')*v('det_c');put('res_det',`<b>det(A) = ${fmt(det,4)}</b><br>${Math.abs(det)<1e-12?'Matriks singular/tidak punya invers.':'Matriks dapat diinvers.'}`)}
+function calcSystem2(){let a1=v('sp_a1'),b1=v('sp_b1'),c1=v('sp_c1'),a2=v('sp_a2'),b2=v('sp_b2'),c2=v('sp_c2');let D=a1*b2-a2*b1;if(Math.abs(D)<1e-12){put('res_sp','Determinan nol; sistem tidak memiliki solusi tunggal.');return;}let x=(c1*b2-c2*b1)/D,y=(a1*c2-a2*c1)/D;put('res_sp',`<b>x = ${fmt(x,5)}</b><br><b>y = ${fmt(y,5)}</b>`)}
+function calcMatVec(){let y1=v('mv_a11')*v('mv_x1')+v('mv_a12')*v('mv_x2'),y2=v('mv_a21')*v('mv_x1')+v('mv_a22')*v('mv_x2');put('res_mv',`<b>y1 = ${fmt(y1,4)}</b><br><b>y2 = ${fmt(y2,4)}</b>`)}
+function calcDerivativePower(){let val=v('der_a')*v('der_n')*Math.pow(v('der_x'),v('der_n')-1);put('res_der',`<b>dy/dx pada x = ${fmt(val,5)}</b>`)}
+function calcOptimization(){let a=v('opt_a'),b=v('opt_b'),c=v('opt_c');if(a===0){put('res_opt','a tidak boleh nol.');return;}let x=-b/(2*a),y=a*x*x+b*x+c;put('res_opt',`<b>x ekstrem = ${fmt(x,5)}</b><br><b>f(x) = ${fmt(y,5)}</b><br>${a>0?'Minimum':'Maksimum'}.`)}
+function calcFiniteDiff(){let x=v('fd_x'),h=v('fd_h');let val=(Math.pow(x+h,2)-Math.pow(x-h,2))/(2*h);put('res_fd',`<b>f'(x) numerik ≈ ${fmt(val,6)}</b><br>Nilai eksak untuk x² adalah ${fmt(2*x,6)}.`)}
+function calcIntegralPower(){let a=v('int_a'),n=v('int_n'),lo=v('int_l'),up=v('int_u');if(n===-1){put('res_int','Untuk n=-1, integral adalah a ln|x|.');return;}let F=x=>a*Math.pow(x,n+1)/(n+1);put('res_int',`<b>Integral tentu = ${fmt(F(up)-F(lo),6)}</b>`)}
+function calcTrapezoid(){let A=v('trap_h')/2*(v('trap_y0')+2*v('trap_y1')+2*v('trap_y2')+v('trap_y3'));put('res_trap',`<b>Luas pendekatan = ${fmt(A,5)}</b>`)}
+function calcCentroid(){let A1=v('cent_A1'),A2=v('cent_A2'),x=(A1*v('cent_x1')+A2*v('cent_x2'))/(A1+A2);put('res_cent',`<b>x̄ = ${fmt(x,5)}</b>`)}
+function calcODE1(){let y=v('ode_y0')*Math.exp(v('ode_k')*v('ode_t'));put('res_ode',`<b>y(t) = ${fmt(y,5)}</b>`)}
+function calcEuler(){let yn=v('eu_y'),k=v('eu_k'),h=v('eu_h');let yn1=yn+h*k*yn;put('res_eu',`<b>y berikutnya ≈ ${fmt(yn1,5)}</b>`)}
+function calcOsc(){let w=Math.sqrt(v('osc_k')/v('osc_m')),T=2*Math.PI/w;put('res_osc',`<b>ω = ${fmt(w,5)} rad/s</b><br><b>T = ${fmt(T,5)} s</b><br><b>f = ${fmt(1/T,5)} Hz</b>`)}
+function calcStats(){let arr=[v('st_x1'),v('st_x2'),v('st_x3'),v('st_x4'),v('st_x5')];let mean=arr.reduce((a,b)=>a+b,0)/arr.length;let sd=Math.sqrt(arr.reduce((s,x)=>s+Math.pow(x-mean,2),0)/(arr.length-1));put('res_stats',`<b>Rata-rata = ${fmt(mean,4)}</b><br><b>Standar deviasi sampel = ${fmt(sd,4)}</b>`)}
+function calcRegression2(){let x1=v('reg_x1'),y1=v('reg_y1'),x2=v('reg_x2'),y2=v('reg_y2'),xp=v('reg_xp');if(x2===x1){put('res_reg','x1 dan x2 tidak boleh sama.');return;}let m=(y2-y1)/(x2-x1),c=y1-m*x1,yp=m*xp+c;put('res_reg',`<b>m = ${fmt(m,5)}</b><br><b>c = ${fmt(c,5)}</b><br>Prediksi y(${fmt(xp,3)}) = <b>${fmt(yp,5)}</b>`)}
+function calcProbability(){let p=v('pr_a')*v('pr_b');put('res_pr',`<b>P(A∩B) = ${fmt(p,5)}</b>`)}
+function calcInterpolation(){let x1=v('intp_x1'),y1=v('intp_y1'),x2=v('intp_x2'),y2=v('intp_y2'),x=v('intp_x');if(x2===x1){put('res_intp','x1 dan x2 tidak boleh sama.');return;}let y=y1+(x-x1)*(y2-y1)/(x2-x1);put('res_intp',`<b>y = ${fmt(y,5)}</b>`)}
+function calcBisection(){let a=v('bis_a'),b=v('bis_b'),C=v('bis_C'),m=(a+b)/2,fa=a*a-C,fb=b*b-C,fm=m*m-C;put('res_bis',`<b>xm = ${fmt(m,6)}</b><br>f(a)=${fmt(fa,6)}, f(m)=${fmt(fm,6)}, f(b)=${fmt(fb,6)}<br>Pilih interval yang tetap mengapit akar.`)}
+function calcError(){let truev=v('err_true'),app=v('err_app');if(truev===0){put('res_err','Nilai benar tidak boleh nol untuk error relatif.');return;}let err=Math.abs(truev-app)/Math.abs(truev)*100;put('res_err',`<b>Error relatif = ${fmt(err,5)}%</b>`)}
+
+window.addEventListener('load',()=>{[
+calcLinear,calcQuadratic,calcLog,calcLinearFunction,calcPeak,calcExp,calcTrig,calcForceComp,calcSlope,calcDistance,calcGradient,calcTriangleArea,calcVector,calcDot,calcResultant,calcDet,calcSystem2,calcMatVec,calcDerivativePower,calcOptimization,calcFiniteDiff,calcIntegralPower,calcTrapezoid,calcCentroid,calcODE1,calcEuler,calcOsc,calcStats,calcRegression2,calcProbability,calcInterpolation,calcBisection,calcError
+].forEach(fn=>{try{fn()}catch(err){}})})
+</script>
+</body>
+</html>

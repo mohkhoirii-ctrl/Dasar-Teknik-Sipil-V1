@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dasar Mekanika Tanah Interaktif - Teknik Sipil</title>
+  <style>
+    :root{
+      --bg:#f5f3ee;
+      --card:#ffffff;
+      --ink:#24313f;
+      --muted:#607080;
+      --line:#d8d1c4;
+      --accent:#8b5e34;
+      --accent2:#2f6f73;
+      --accent3:#d18b2c;
+      --soft:#efe7d8;
+      --soft2:#e8f1ef;
+      --danger:#a04b3f;
+      --shadow:0 10px 25px rgba(37,38,40,.10);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(209,139,44,.14), transparent 34%),
+        radial-gradient(circle at 90% 10%, rgba(47,111,115,.12), transparent 30%),
+        var(--bg);
+      color:var(--ink);
+      line-height:1.55;
+    }
+
+    header{
+      padding:44px 24px 34px;
+      background:linear-gradient(135deg,#3b2b20,#80603e 48%,#2f6f73);
+      color:white;
+      position:relative;
+      overflow:hidden;
+    }
+
+    header:before{
+      content:"";
+      position:absolute;
+      width:520px;
+      height:520px;
+      right:-180px;
+      top:-250px;
+      border-radius:50%;
+      background:rgba(255,255,255,.12);
+    }
+
+    header:after{
+      content:"";
+      position:absolute;
+      width:260px;
+      height:260px;
+      left:-80px;
+      bottom:-120px;
+      border-radius:50%;
+      background:rgba(255,255,255,.08);
+    }
+
+    .hero{
+      max-width:1180px;
+      margin:auto;
+      position:relative;
+      z-index:2;
+    }
+
+    .eyebrow{
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      font-size:13px;
+      opacity:.9;
+      font-weight:700;
+    }
+
+    h1{
+      margin:10px 0 14px;
+      font-size:clamp(30px,5vw,54px);
+      line-height:1.05;
+    }
+
+    .subtitle{
+      max-width:920px;
+      font-size:18px;
+      opacity:.95;
+    }
+
+    .toolbar{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:26px;
+    }
+
+    .chip{
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.28);
+      padding:9px 13px;
+      border-radius:999px;
+      font-size:14px;
+      backdrop-filter:blur(8px);
+    }
+
+    main{
+      max-width:1180px;
+      margin:0 auto;
+      padding:28px 18px 60px;
+    }
+
+    nav{
+      margin-top:-26px;
+      position:relative;
+      z-index:5;
+    }
+
+    .navbox{
+      background:var(--card);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+      padding:16px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:10px;
+      border:1px solid rgba(0,0,0,.05);
+    }
+
+    .navbox a{
+      color:var(--ink);
+      text-decoration:none;
+      padding:10px 12px;
+      border-radius:12px;
+      background:var(--soft);
+      font-weight:650;
+      font-size:14px;
+    }
+
+    .navbox a:hover{background:#e1d1bd}
+
+    section{
+      margin-top:28px;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin:34px 0 15px;
+    }
+
+    .badge{
+      width:38px;
+      height:38px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:var(--accent);
+      color:white;
+      font-weight:800;
+      box-shadow:0 5px 12px rgba(139,94,52,.3);
+      flex:0 0 auto;
+    }
+
+    h2{
+      margin:0;
+      font-size:clamp(23px,3vw,34px);
+    }
+
+    .intro-card,.concept-card{
+      background:var(--card);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+
+    .concept-map{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      white-space:pre;
+      overflow:auto;
+      padding:18px;
+      background:#211a14;
+      color:#f5eee2;
+      border-radius:14px;
+      font-size:14px;
+      line-height:1.45;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+      gap:18px;
+    }
+
+    .formula-card{
+      background:var(--card);
+      border-radius:var(--radius);
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .card-head{
+      padding:18px 18px 12px;
+      background:linear-gradient(135deg,#fff,#f2eadf);
+      border-bottom:1px solid var(--line);
+    }
+
+    .card-head h3{
+      margin:0 0 6px;
+      font-size:21px;
+    }
+
+    .tag{
+      display:inline-block;
+      font-size:12px;
+      color:#fff;
+      background:var(--accent2);
+      border-radius:999px;
+      padding:4px 9px;
+      font-weight:700;
+    }
+
+    .card-body{
+      padding:16px 18px 18px;
+      flex:1;
+    }
+
+    .formula{
+      text-align:center;
+      font-size:23px;
+      font-weight:800;
+      color:#402b1b;
+      background:var(--soft);
+      border:1px solid #dfceb8;
+      padding:14px 8px;
+      border-radius:12px;
+      margin:8px 0 15px;
+      overflow-x:auto;
+    }
+
+    .desc{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin:12px 0;
+      font-size:14px;
+    }
+
+    th,td{
+      border:1px solid #e2d9ca;
+      padding:8px;
+      text-align:left;
+      vertical-align:top;
+    }
+
+    th{
+      background:#f0e5d5;
+      color:#382817;
+    }
+
+    .sketch{
+      background:#fbfaf7;
+      border:1px dashed #cfc4b3;
+      border-radius:14px;
+      padding:10px;
+      margin:12px 0 14px;
+      min-height:150px;
+      display:grid;
+      place-items:center;
+    }
+
+    svg{
+      max-width:100%;
+      height:auto;
+    }
+
+    .calc{
+      margin-top:14px;
+      padding:14px;
+      border-radius:14px;
+      background:var(--soft2);
+      border:1px solid #cfe0dc;
+    }
+
+    .calc h4{
+      margin:0 0 10px;
+      color:#234f52;
+      font-size:16px;
+    }
+
+    .inputs{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+      gap:10px;
+    }
+
+    label{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+      font-size:13px;
+      font-weight:650;
+      color:#385057;
+    }
+
+    input,select{
+      padding:9px 10px;
+      border:1px solid #bfd2ce;
+      border-radius:10px;
+      font-size:14px;
+      background:white;
+      color:var(--ink);
+      width:100%;
+    }
+
+    button{
+      margin-top:10px;
+      width:100%;
+      border:none;
+      padding:11px 14px;
+      border-radius:12px;
+      font-weight:800;
+      color:white;
+      background:linear-gradient(135deg,var(--accent2),#234f52);
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    button:hover{filter:brightness(.95)}
+
+    .result{
+      margin-top:10px;
+      background:#fff;
+      border:1px solid #cfe0dc;
+      border-radius:12px;
+      padding:10px;
+      min-height:42px;
+      font-size:14px;
+      color:#1f3d40;
+    }
+
+    .note{
+      font-size:13px;
+      color:#725b3f;
+      background:#fff8ea;
+      border:1px solid #ead8b7;
+      border-radius:12px;
+      padding:10px;
+      margin-top:10px;
+    }
+
+    .summary{
+      overflow-x:auto;
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:12px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(0,0,0,.06);
+    }
+
+    footer{
+      padding:28px 18px 45px;
+      color:var(--muted);
+      text-align:center;
+      font-size:14px;
+    }
+
+    .pillrow{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+
+    .mini-pill{
+      background:#f0e5d5;
+      color:#553c20;
+      border:1px solid #e1d0b8;
+      padding:6px 9px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    @media(max-width:520px){
+      main{padding:22px 12px 50px}
+      .grid{grid-template-columns:1fr}
+      .formula-card{border-radius:14px}
+      .concept-map{font-size:12px}
+      header{padding:34px 18px 30px}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div class="eyebrow">Teknik Sipil • Media Pembelajaran Interaktif</div>
+    <h1>Dasar Mekanika Tanah</h1>
+    <p class="subtitle">
+      Halaman interaktif ini menyajikan peta konsep, rumus-rumus utama, sketsa visual, dan contoh perhitungan dasar Mekanika Tanah untuk membantu mahasiswa memahami hubungan fase tanah, berat-volume, konsistensi, permeabilitas, rembesan, pemadatan, tegangan efektif, konsolidasi, kuat geser, dan daya dukung tanah.
+    </p>
+    <div class="toolbar">
+      <span class="chip">Rumus + Penjelasan</span>
+      <span class="chip">Sketsa Visual SVG</span>
+      <span class="chip">Kalkulator Interaktif</span>
+      <span class="chip">Responsif HP & Laptop</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<nav>
+  <div class="navbox">
+    <a href="#konsep">Peta Konsep</a>
+    <a href="#fase">1. Fase & Indeks Tanah</a>
+    <a href="#berat">2. Berat-Volume</a>
+    <a href="#atterberg">3. Atterberg</a>
+    <a href="#klasifikasi">4. Gradasi & Klasifikasi</a>
+    <a href="#permeabilitas">5. Permeabilitas</a>
+    <a href="#rembesan">6. Rembesan</a>
+    <a href="#pemadatan">7. Pemadatan</a>
+    <a href="#tegangan">8. Tegangan Efektif</a>
+    <a href="#konsolidasi">9. Konsolidasi</a>
+    <a href="#geser">10. Kuat Geser</a>
+    <a href="#dayadukung">11. Daya Dukung</a>
+  </div>
+</nav>
+
+<section id="intro">
+  <div class="intro-card">
+    <h2>Pengantar Dasar Mekanika Tanah</h2>
+    <p>
+      Mekanika tanah adalah cabang ilmu teknik sipil yang mempelajari perilaku tanah sebagai material rekayasa. Tanah tidak hanya dipandang sebagai media alami, tetapi juga sebagai material penopang fondasi, timbunan, tanggul, lereng, jalan, dinding penahan tanah, bendungan tanah, serta berbagai infrastruktur geoteknik lainnya.
+    </p>
+    <p>
+      Dalam mekanika tanah, mahasiswa perlu memahami bahwa sifat tanah sangat dipengaruhi oleh komposisi butiran, air, udara, kepadatan, permeabilitas, tegangan efektif, riwayat pembebanan, serta kuat geser. Karena itu, rumus-rumus dasar mekanika tanah tidak berdiri sendiri, melainkan saling terhubung mulai dari hubungan fase tanah hingga analisis stabilitas dan daya dukung.
+    </p>
+  </div>
+</section>
+
+<section id="konsep">
+  <div class="section-title"><div class="badge">0</div><h2>Peta Konsep Mekanika Tanah Dasar</h2></div>
+  <div class="concept-card">
+    <div class="concept-map">MEKANIKA TANAH DASAR
+│
+├── 1. Hubungan Fase dan Indeks Tanah
+│   ├── Kadar air
+│   ├── Angka pori
+│   ├── Porositas
+│   └── Derajat kejenuhan
+│
+├── 2. Berat-Volume Tanah
+│   ├── Berat isi basah
+│   ├── Berat isi kering
+│   ├── Berat isi jenuh
+│   └── Berat isi terendam
+│
+├── 3. Konsistensi Tanah Halus
+│   ├── Batas cair
+│   ├── Batas plastis
+│   ├── Indeks plastisitas
+│   └── Indeks cair
+│
+├── 4. Gradasi dan Klasifikasi Tanah
+│   ├── Distribusi ukuran butir
+│   ├── Koefisien keseragaman
+│   └── Koefisien gradasi
+│
+├── 5. Permeabilitas Tanah
+│   ├── Hukum Darcy
+│   ├── Gradien hidrolik
+│   └── Debit rembesan
+│
+├── 6. Rembesan dan Gaya Angkat
+│   ├── Tegangan efektif akibat rembesan
+│   ├── Gradien kritis
+│   └── Faktor keamanan piping
+│
+├── 7. Pemadatan Tanah
+│   ├── Berat isi kering
+│   ├── Kadar air optimum
+│   └── Derajat pemadatan
+│
+├── 8. Tegangan Total dan Tegangan Efektif
+│   ├── Tegangan total
+│   ├── Tekanan air pori
+│   └── Tegangan efektif
+│
+├── 9. Konsolidasi
+│   ├── Penurunan konsolidasi
+│   ├── Koefisien konsolidasi
+│   └── Waktu konsolidasi
+│
+├── 10. Kuat Geser Tanah
+│   ├── Kriteria Mohr-Coulomb
+│   ├── Tegangan normal efektif
+│   └── Parameter c dan φ
+│
+└── 11. Daya Dukung Fondasi Dangkal
+    ├── Terzaghi
+    ├── Faktor daya dukung
+    └── Daya dukung izin</div>
+  </div>
+</section>
+
+<section id="fase">
+  <div class="section-title"><div class="badge">1</div><h2>Hubungan Fase dan Indeks Tanah</h2></div>
+  <div class="grid">
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Fase Tanah</span><h3>Kadar Air</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="70" y="20" width="220" height="120" rx="8" fill="#f6efe3" stroke="#8b5e34" stroke-width="3"/>
+            <rect x="70" y="20" width="220" height="38" fill="#b8dbe0"/>
+            <rect x="70" y="58" width="220" height="82" fill="#c99b63"/>
+            <circle cx="110" cy="92" r="10" fill="#6b4a25"/>
+            <circle cx="150" cy="112" r="12" fill="#6b4a25"/>
+            <circle cx="210" cy="86" r="9" fill="#6b4a25"/>
+            <circle cx="248" cy="118" r="11" fill="#6b4a25"/>
+            <text x="305" y="44" font-size="14" fill="#2f6f73">Air</text>
+            <text x="305" y="105" font-size="14" fill="#6b4a25">Butiran tanah</text>
+          </svg>
+        </div>
+        <div class="formula">w = W<sub>w</sub> / W<sub>s</sub> × 100%</div>
+        <p class="desc">Kadar air adalah perbandingan berat air terhadap berat butiran tanah kering. Nilai ini sangat penting untuk memahami kondisi basah-kering tanah, pemadatan, konsistensi, dan perubahan volume.</p>
+        <table>
+          <tr><th>Simbol</th><th>Arti</th></tr>
+          <tr><td>w</td><td>Kadar air (%)</td></tr>
+          <tr><td>W<sub>w</sub></td><td>Berat air</td></tr>
+          <tr><td>W<sub>s</sub></td><td>Berat tanah kering</td></tr>
+        </table>
+        <div class="calc">
+          <h4>Kalkulator Kadar Air</h4>
+          <div class="inputs">
+            <label>Berat air Ww (g)<input id="w_Ww" type="number" value="18"></label>
+            <label>Berat tanah kering Ws (g)<input id="w_Ws" type="number" value="90"></label>
+          </div>
+          <button onclick="calcWaterContent()">Hitung</button>
+          <div class="result" id="res_w"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Fase Tanah</span><h3>Angka Pori</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="75" y="25" width="210" height="110" fill="#fbfaf7" stroke="#8b5e34" stroke-width="3" rx="8"/>
+            <circle cx="130" cy="80" r="32" fill="#9a6a3d"/>
+            <circle cx="210" cy="74" r="28" fill="#9a6a3d"/>
+            <circle cx="180" cy="112" r="23" fill="#9a6a3d"/>
+            <path d="M150 53 Q172 42 190 55 Q171 66 150 53" fill="#b8dbe0" opacity=".85"/>
+            <path d="M226 98 Q252 90 263 112 Q238 120 226 98" fill="#b8dbe0" opacity=".85"/>
+            <text x="103" y="147" font-size="13" fill="#6b4a25">V<sub>s</sub> = volume butiran</text>
+            <text x="205" y="147" font-size="13" fill="#2f6f73">V<sub>v</sub> = volume pori</text>
+          </svg>
+        </div>
+        <div class="formula">e = V<sub>v</sub> / V<sub>s</sub></div>
+        <p class="desc">Angka pori menyatakan perbandingan volume pori terhadap volume butiran padat. Tanah dengan angka pori besar umumnya lebih lepas dan lebih mudah mengalami penurunan.</p>
+        <table>
+          <tr><th>Simbol</th><th>Arti</th></tr>
+          <tr><td>e</td><td>Angka pori</td></tr>
+          <tr><td>V<sub>v</sub></td><td>Volume pori</td></tr>
+          <tr><td>V<sub>s</sub></td><td>Volume butiran padat</td></tr>
+        </table>
+        <div class="calc">
+          <h4>Kalkulator Angka Pori</h4>
+          <div class="inputs">
+            <label>Volume pori Vv (cm³)<input id="e_Vv" type="number" value="45"></label>
+            <label>Volume butiran Vs (cm³)<input id="e_Vs" type="number" value="75"></label>
+          </div>
+          <button onclick="calcVoidRatio()">Hitung</button>
+          <div class="result" id="res_e"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Fase Tanah</span><h3>Porositas</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="80" y="24" width="200" height="112" rx="8" fill="#f6efe3" stroke="#8b5e34" stroke-width="3"/>
+            <circle cx="125" cy="65" r="23" fill="#9a6a3d"/>
+            <circle cx="185" cy="67" r="21" fill="#9a6a3d"/>
+            <circle cx="232" cy="100" r="24" fill="#9a6a3d"/>
+            <circle cx="145" cy="111" r="25" fill="#9a6a3d"/>
+            <path d="M155 38 C175 28,201 31,213 47 C190 54,172 54,155 38Z" fill="#b8dbe0"/>
+            <path d="M98 93 C112 83,126 83,136 96 C121 106,108 106,98 93Z" fill="#b8dbe0"/>
+            <text x="126" y="150" font-size="13" fill="#2f6f73">Pori / volume total tanah</text>
+          </svg>
+        </div>
+        <div class="formula">n = V<sub>v</sub> / V × 100%</div>
+        <p class="desc">Porositas adalah persentase volume pori terhadap volume total tanah. Nilai porositas membantu menggambarkan kepadatan relatif dan kemampuan tanah menyimpan air.</p>
+        <div class="calc">
+          <h4>Kalkulator Porositas</h4>
+          <div class="inputs">
+            <label>Volume pori Vv (cm³)<input id="n_Vv" type="number" value="45"></label>
+            <label>Volume total V (cm³)<input id="n_V" type="number" value="120"></label>
+          </div>
+          <button onclick="calcPorosity()">Hitung</button>
+          <div class="result" id="res_n"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Fase Tanah</span><h3>Derajat Kejenuhan</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="70" y="25" width="220" height="110" rx="8" fill="#f6efe3" stroke="#8b5e34" stroke-width="3"/>
+            <rect x="70" y="70" width="220" height="65" fill="#b8dbe0" opacity=".75"/>
+            <circle cx="123" cy="78" r="25" fill="#9a6a3d"/>
+            <circle cx="196" cy="66" r="26" fill="#9a6a3d"/>
+            <circle cx="236" cy="110" r="23" fill="#9a6a3d"/>
+            <circle cx="155" cy="118" r="21" fill="#9a6a3d"/>
+            <text x="105" y="48" font-size="13" fill="#607080">Udara</text>
+            <text x="102" y="121" font-size="13" fill="#2f6f73">Air dalam pori</text>
+          </svg>
+        </div>
+        <div class="formula">S = V<sub>w</sub> / V<sub>v</sub> × 100%</div>
+        <p class="desc">Derajat kejenuhan menunjukkan berapa persen pori tanah yang terisi air. Tanah jenuh memiliki S mendekati 100%.</p>
+        <div class="calc">
+          <h4>Kalkulator Derajat Kejenuhan</h4>
+          <div class="inputs">
+            <label>Volume air Vw (cm³)<input id="s_Vw" type="number" value="30"></label>
+            <label>Volume pori Vv (cm³)<input id="s_Vv" type="number" value="45"></label>
+          </div>
+          <button onclick="calcSaturation()">Hitung</button>
+          <div class="result" id="res_s"></div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="berat">
+  <div class="section-title"><div class="badge">2</div><h2>Berat-Volume Tanah</h2></div>
+  <div class="grid">
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Berat Isi</span><h3>Berat Isi Basah</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="115" y="30" width="130" height="95" fill="#c99b63" stroke="#8b5e34" stroke-width="3" rx="8"/>
+            <line x1="115" y1="132" x2="245" y2="132" stroke="#24313f" stroke-width="2"/>
+            <text x="155" y="150" font-size="14" fill="#24313f">Volume V</text>
+            <text x="150" y="78" font-size="16" fill="white" font-weight="700">W total</text>
+            <path d="M260 45 l22 0 l-11 25 z" fill="#2f6f73"/>
+            <text x="287" y="55" font-size="13" fill="#2f6f73">berat</text>
+          </svg>
+        </div>
+        <div class="formula">γ = W / V</div>
+        <p class="desc">Berat isi basah adalah berat total tanah, termasuk air dan butiran, dibagi volume total tanah. Digunakan untuk menghitung tegangan total akibat berat sendiri tanah.</p>
+        <div class="calc">
+          <h4>Kalkulator Berat Isi Basah</h4>
+          <div class="inputs">
+            <label>Berat total W (kN)<input id="gamma_W" type="number" value="18"></label>
+            <label>Volume V (m³)<input id="gamma_V" type="number" value="1"></label>
+          </div>
+          <button onclick="calcGamma()">Hitung</button>
+          <div class="result" id="res_gamma"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Berat Isi</span><h3>Berat Isi Kering</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="85" y="36" width="95" height="90" rx="8" fill="#c99b63" stroke="#8b5e34" stroke-width="3"/>
+            <rect x="205" y="36" width="95" height="90" rx="8" fill="#b47d42" stroke="#8b5e34" stroke-width="3"/>
+            <path d="M185 78 h15" stroke="#24313f" stroke-width="3"/>
+            <path d="M195 68 l12 10 l-12 10" fill="none" stroke="#24313f" stroke-width="3"/>
+            <text x="99" y="145" font-size="13" fill="#2f6f73">tanah basah</text>
+            <text x="222" y="145" font-size="13" fill="#6b4a25">tanah kering</text>
+          </svg>
+        </div>
+        <div class="formula">γ<sub>d</sub> = γ / (1 + w)</div>
+        <p class="desc">Berat isi kering menyatakan berat butiran tanah kering per volume total. Rumus ini penting dalam kontrol pemadatan tanah.</p>
+        <div class="calc">
+          <h4>Kalkulator Berat Isi Kering</h4>
+          <div class="inputs">
+            <label>Berat isi basah γ (kN/m³)<input id="gammad_gamma" type="number" value="18.5"></label>
+            <label>Kadar air w (%)<input id="gammad_w" type="number" value="12"></label>
+          </div>
+          <button onclick="calcDryUnitWeight()">Hitung</button>
+          <div class="result" id="res_gammad"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Berat Isi</span><h3>Berat Isi Terendam</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="70" y="25" width="220" height="110" fill="#b8dbe0" opacity=".65" stroke="#2f6f73" stroke-width="2" rx="8"/>
+            <rect x="120" y="55" width="120" height="70" fill="#c99b63" stroke="#8b5e34" stroke-width="3" rx="8"/>
+            <path d="M100 45 C130 35,150 55,180 45 S235 35,265 45" fill="none" stroke="#2f6f73" stroke-width="3"/>
+            <text x="127" y="150" font-size="13" fill="#2f6f73">Tanah di bawah muka air</text>
+          </svg>
+        </div>
+        <div class="formula">γ′ = γ<sub>sat</sub> − γ<sub>w</sub></div>
+        <p class="desc">Berat isi terendam adalah berat efektif tanah ketika berada di bawah muka air. Nilai ini digunakan dalam analisis tegangan efektif tanah jenuh.</p>
+        <div class="calc">
+          <h4>Kalkulator Berat Isi Terendam</h4>
+          <div class="inputs">
+            <label>γsat (kN/m³)<input id="sub_gsat" type="number" value="20"></label>
+            <label>γw (kN/m³)<input id="sub_gw" type="number" value="9.81"></label>
+          </div>
+          <button onclick="calcSubmerged()">Hitung</button>
+          <div class="result" id="res_sub"></div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="atterberg">
+  <div class="section-title"><div class="badge">3</div><h2>Konsistensi Tanah Halus dan Batas Atterberg</h2></div>
+  <div class="grid">
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Atterberg</span><h3>Indeks Plastisitas</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <line x1="60" y1="92" x2="300" y2="92" stroke="#24313f" stroke-width="4"/>
+            <circle cx="110" cy="92" r="8" fill="#d18b2c"/><circle cx="210" cy="92" r="8" fill="#2f6f73"/>
+            <text x="85" y="75" font-size="13">PL</text>
+            <text x="199" y="75" font-size="13">LL</text>
+            <rect x="110" y="102" width="100" height="18" fill="#c99b63" opacity=".7"/>
+            <text x="125" y="136" font-size="13" fill="#6b4a25">daerah plastis</text>
+          </svg>
+        </div>
+        <div class="formula">PI = LL − PL</div>
+        <p class="desc">Indeks plastisitas adalah rentang kadar air saat tanah berperilaku plastis. Semakin tinggi PI, tanah umumnya semakin plastis dan potensial mengalami perubahan volume.</p>
+        <div class="calc">
+          <h4>Kalkulator PI</h4>
+          <div class="inputs">
+            <label>LL (%)<input id="pi_LL" type="number" value="55"></label>
+            <label>PL (%)<input id="pi_PL" type="number" value="25"></label>
+          </div>
+          <button onclick="calcPI()">Hitung</button>
+          <div class="result" id="res_pi"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Atterberg</span><h3>Indeks Cair</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <line x1="55" y1="105" x2="305" y2="105" stroke="#24313f" stroke-width="4"/>
+            <circle cx="100" cy="105" r="7" fill="#d18b2c"/><circle cx="235" cy="105" r="7" fill="#2f6f73"/>
+            <circle cx="175" cy="105" r="10" fill="#a04b3f"/>
+            <text x="90" y="88" font-size="13">PL</text>
+            <text x="225" y="88" font-size="13">LL</text>
+            <text x="166" y="80" font-size="13" fill="#a04b3f">w</text>
+            <text x="88" y="137" font-size="13" fill="#607080">Posisi kadar air alami terhadap batas plastis-cair</text>
+          </svg>
+        </div>
+        <div class="formula">LI = (w − PL) / PI</div>
+        <p class="desc">Indeks cair menunjukkan posisi kadar air alami terhadap batas plastis dan batas cair. Nilai LI tinggi menunjukkan tanah semakin lunak.</p>
+        <div class="calc">
+          <h4>Kalkulator LI</h4>
+          <div class="inputs">
+            <label>w alami (%)<input id="li_w" type="number" value="40"></label>
+            <label>PL (%)<input id="li_PL" type="number" value="25"></label>
+            <label>PI (%)<input id="li_PI" type="number" value="30"></label>
+          </div>
+          <button onclick="calcLI()">Hitung</button>
+          <div class="result" id="res_li"></div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="klasifikasi">
+  <div class="section-title"><div class="badge">4</div><h2>Gradasi dan Klasifikasi Tanah</h2></div>
+  <div class="grid">
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Gradasi</span><h3>Koefisien Keseragaman</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <line x1="55" y1="125" x2="310" y2="125" stroke="#24313f" stroke-width="2"/>
+            <line x1="55" y1="125" x2="55" y2="25" stroke="#24313f" stroke-width="2"/>
+            <path d="M70 118 C110 113,140 92,170 75 S240 45,300 36" fill="none" stroke="#2f6f73" stroke-width="4"/>
+            <line x1="142" y1="125" x2="142" y2="92" stroke="#d18b2c" stroke-dasharray="5 4" stroke-width="2"/>
+            <line x1="250" y1="125" x2="250" y2="45" stroke="#a04b3f" stroke-dasharray="5 4" stroke-width="2"/>
+            <text x="130" y="143" font-size="12">D10</text>
+            <text x="238" y="143" font-size="12">D60</text>
+            <text x="75" y="22" font-size="12">Lolos (%)</text>
+          </svg>
+        </div>
+        <div class="formula">C<sub>u</sub> = D<sub>60</sub> / D<sub>10</sub></div>
+        <p class="desc">Cu menunjukkan tingkat keseragaman ukuran butiran. Nilai Cu besar menunjukkan rentang ukuran butiran lebih lebar.</p>
+        <div class="calc">
+          <h4>Kalkulator Cu</h4>
+          <div class="inputs">
+            <label>D60 (mm)<input id="cu_D60" type="number" value="1.2"></label>
+            <label>D10 (mm)<input id="cu_D10" type="number" value="0.15"></label>
+          </div>
+          <button onclick="calcCu()">Hitung</button>
+          <div class="result" id="res_cu"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Gradasi</span><h3>Koefisien Gradasi</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <line x1="55" y1="125" x2="310" y2="125" stroke="#24313f" stroke-width="2"/>
+            <line x1="55" y1="125" x2="55" y2="25" stroke="#24313f" stroke-width="2"/>
+            <path d="M70 118 C110 113,140 92,175 72 S240 48,300 36" fill="none" stroke="#8b5e34" stroke-width="4"/>
+            <line x1="130" y1="125" x2="130" y2="98" stroke="#d18b2c" stroke-dasharray="5 4" stroke-width="2"/>
+            <line x1="185" y1="125" x2="185" y2="68" stroke="#2f6f73" stroke-dasharray="5 4" stroke-width="2"/>
+            <line x1="250" y1="125" x2="250" y2="45" stroke="#a04b3f" stroke-dasharray="5 4" stroke-width="2"/>
+            <text x="118" y="143" font-size="12">D10</text>
+            <text x="173" y="143" font-size="12">D30</text>
+            <text x="238" y="143" font-size="12">D60</text>
+          </svg>
+        </div>
+        <div class="formula">C<sub>c</sub> = D<sub>30</sub><sup>2</sup> / (D<sub>10</sub>D<sub>60</sub>)</div>
+        <p class="desc">Cc membantu menilai bentuk kurva gradasi dan apakah distribusi ukuran butir tergolong baik atau buruk.</p>
+        <div class="calc">
+          <h4>Kalkulator Cc</h4>
+          <div class="inputs">
+            <label>D30 (mm)<input id="cc_D30" type="number" value="0.45"></label>
+            <label>D10 (mm)<input id="cc_D10" type="number" value="0.15"></label>
+            <label>D60 (mm)<input id="cc_D60" type="number" value="1.2"></label>
+          </div>
+          <button onclick="calcCc()">Hitung</button>
+          <div class="result" id="res_cc"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="permeabilitas">
+  <div class="section-title"><div class="badge">5</div><h2>Permeabilitas Tanah</h2></div>
+  <div class="grid">
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Darcy</span><h3>Gradien Hidrolik</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="85" y="55" width="190" height="50" fill="#c99b63" stroke="#8b5e34" stroke-width="3" rx="5"/>
+            <path d="M55 78 h245" stroke="#2f6f73" stroke-width="4" marker-end="url(#arr1)"/>
+            <defs><marker id="arr1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2f6f73"/></marker></defs>
+            <line x1="95" y1="35" x2="95" y2="130" stroke="#24313f" stroke-width="2"/>
+            <line x1="265" y1="35" x2="265" y2="130" stroke="#24313f" stroke-width="2"/>
+            <text x="142" y="38" font-size="13">panjang aliran L</text>
+            <text x="75" y="148" font-size="13">Δh</text>
+          </svg>
+        </div>
+        <div class="formula">i = Δh / L</div>
+        <p class="desc">Gradien hidrolik adalah kehilangan tinggi energi per panjang lintasan aliran. Nilai ini mengontrol besar kecilnya kecepatan rembesan menurut hukum Darcy.</p>
+        <div class="calc">
+          <h4>Kalkulator Gradien Hidrolik</h4>
+          <div class="inputs">
+            <label>Δh (m)<input id="i_dh" type="number" value="1.5"></label>
+            <label>L (m)<input id="i_L" type="number" value="10"></label>
+          </div>
+          <button onclick="calcGradient()">Hitung</button>
+          <div class="result" id="res_i"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Darcy</span><h3>Debit Rembesan</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="90" y="40" width="170" height="80" rx="8" fill="#c99b63" stroke="#8b5e34" stroke-width="3"/>
+            <path d="M65 80 C115 65,140 95,185 80 S245 65,295 80" fill="none" stroke="#2f6f73" stroke-width="4" marker-end="url(#arr2)"/>
+            <defs><marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2f6f73"/></marker></defs>
+            <text x="125" y="140" font-size="13" fill="#2f6f73">Q = k i A</text>
+          </svg>
+        </div>
+        <div class="formula">Q = k i A</div>
+        <p class="desc">Hukum Darcy menyatakan debit rembesan sebanding dengan koefisien permeabilitas, gradien hidrolik, dan luas penampang aliran.</p>
+        <div class="calc">
+          <h4>Kalkulator Debit Rembesan</h4>
+          <div class="inputs">
+            <label>k (m/s)<input id="darcy_k" type="number" value="0.00001" step="0.000001"></label>
+            <label>i<input id="darcy_i" type="number" value="0.15" step="0.01"></label>
+            <label>A (m²)<input id="darcy_A" type="number" value="20"></label>
+          </div>
+          <button onclick="calcDarcy()">Hitung</button>
+          <div class="result" id="res_darcy"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="rembesan">
+  <div class="section-title"><div class="badge">6</div><h2>Rembesan dan Gaya Angkat</h2></div>
+  <div class="grid">
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Piping</span><h3>Gradien Kritis</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="60" y="50" width="240" height="70" fill="#c99b63" stroke="#8b5e34" stroke-width="3" rx="8"/>
+            <path d="M180 125 v-80" stroke="#2f6f73" stroke-width="4" marker-end="url(#arr3)"/>
+            <defs><marker id="arr3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2f6f73"/></marker></defs>
+            <text x="190" y="70" font-size="13" fill="#2f6f73">aliran ke atas</text>
+            <text x="110" y="143" font-size="13" fill="#6b4a25">risiko boiling/piping</text>
+          </svg>
+        </div>
+        <div class="formula">i<sub>cr</sub> = (G<sub>s</sub> − 1)/(1 + e)</div>
+        <p class="desc">Gradien kritis adalah gradien saat gaya rembesan ke atas dapat menghilangkan tegangan efektif tanah. Jika tercapai, tanah dapat mengalami boiling atau piping.</p>
+        <div class="calc">
+          <h4>Kalkulator Gradien Kritis</h4>
+          <div class="inputs">
+            <label>Gs<input id="icr_Gs" type="number" value="2.65" step="0.01"></label>
+            <label>e<input id="icr_e" type="number" value="0.65" step="0.01"></label>
+          </div>
+          <button onclick="calcIcr()">Hitung</button>
+          <div class="result" id="res_icr"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Piping</span><h3>Faktor Keamanan terhadap Piping</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="80" y="45" width="200" height="80" rx="8" fill="#c99b63" stroke="#8b5e34" stroke-width="3"/>
+            <path d="M130 120 C135 95,150 82,170 65" stroke="#2f6f73" stroke-width="4" fill="none" marker-end="url(#arr4)"/>
+            <path d="M220 120 C215 95,200 82,180 65" stroke="#2f6f73" stroke-width="4" fill="none" marker-end="url(#arr4)"/>
+            <defs><marker id="arr4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2f6f73"/></marker></defs>
+            <text x="116" y="143" font-size="13">Bandingkan i kritis dan i aktual</text>
+          </svg>
+        </div>
+        <div class="formula">FS = i<sub>cr</sub> / i</div>
+        <p class="desc">Faktor keamanan terhadap piping membandingkan gradien kritis dengan gradien aktual. Nilai FS lebih besar menunjukkan kondisi lebih aman.</p>
+        <div class="calc">
+          <h4>Kalkulator FS Piping</h4>
+          <div class="inputs">
+            <label>i kritis<input id="fsp_icr" type="number" value="1.0" step="0.01"></label>
+            <label>i aktual<input id="fsp_i" type="number" value="0.35" step="0.01"></label>
+          </div>
+          <button onclick="calcFSPiping()">Hitung</button>
+          <div class="result" id="res_fsp"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="pemadatan">
+  <div class="section-title"><div class="badge">7</div><h2>Pemadatan Tanah</h2></div>
+  <div class="grid">
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Compaction</span><h3>Derajat Pemadatan</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <line x1="55" y1="125" x2="310" y2="125" stroke="#24313f" stroke-width="2"/>
+            <line x1="55" y1="125" x2="55" y2="25" stroke="#24313f" stroke-width="2"/>
+            <path d="M70 115 C120 45,185 38,255 115" fill="none" stroke="#8b5e34" stroke-width="4"/>
+            <line x1="165" y1="125" x2="165" y2="45" stroke="#2f6f73" stroke-dasharray="5 4" stroke-width="2"/>
+            <text x="135" y="143" font-size="12">w optimum</text>
+            <text x="72" y="22" font-size="12">γd</text>
+            <text x="292" y="143" font-size="12">w</text>
+          </svg>
+        </div>
+        <div class="formula">RC = γ<sub>d field</sub> / γ<sub>d max</sub> × 100%</div>
+        <p class="desc">Derajat pemadatan digunakan untuk mengevaluasi apakah hasil pemadatan lapangan memenuhi persentase kepadatan maksimum laboratorium.</p>
+        <div class="calc">
+          <h4>Kalkulator Derajat Pemadatan</h4>
+          <div class="inputs">
+            <label>γd lapangan (kN/m³)<input id="rc_field" type="number" value="17.4"></label>
+            <label>γd max lab (kN/m³)<input id="rc_max" type="number" value="18.2"></label>
+          </div>
+          <button onclick="calcRC()">Hitung</button>
+          <div class="result" id="res_rc"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="tegangan">
+  <div class="section-title"><div class="badge">8</div><h2>Tegangan Total dan Tegangan Efektif</h2></div>
+  <div class="grid">
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Stress</span><h3>Tegangan Total</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="105" y="35" width="150" height="95" rx="5" fill="#c99b63" stroke="#8b5e34" stroke-width="3"/>
+            <path d="M180 20 v28" stroke="#24313f" stroke-width="4" marker-end="url(#arr5)"/>
+            <defs><marker id="arr5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#24313f"/></marker></defs>
+            <line x1="80" y1="130" x2="280" y2="130" stroke="#24313f" stroke-width="3"/>
+            <text x="125" y="150" font-size="13">kedalaman z</text>
+          </svg>
+        </div>
+        <div class="formula">σ = γ z</div>
+        <p class="desc">Tegangan total adalah tegangan akibat berat tanah di atas titik tinjauan. Pada tanah berlapis, tegangan total dihitung sebagai penjumlahan γ × tebal setiap lapisan.</p>
+        <div class="calc">
+          <h4>Kalkulator Tegangan Total</h4>
+          <div class="inputs">
+            <label>γ (kN/m³)<input id="sig_gamma" type="number" value="18"></label>
+            <label>z (m)<input id="sig_z" type="number" value="5"></label>
+          </div>
+          <button onclick="calcSigma()">Hitung</button>
+          <div class="result" id="res_sigma"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Stress</span><h3>Tegangan Efektif</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="90" y="35" width="180" height="95" rx="5" fill="#c99b63" stroke="#8b5e34" stroke-width="3"/>
+            <rect x="90" y="82" width="180" height="48" fill="#b8dbe0" opacity=".55"/>
+            <path d="M180 20 v28" stroke="#24313f" stroke-width="4" marker-end="url(#arr6)"/>
+            <path d="M235 130 v-28" stroke="#2f6f73" stroke-width="4" marker-end="url(#arr7)"/>
+            <defs>
+              <marker id="arr6" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#24313f"/></marker>
+              <marker id="arr7" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2f6f73"/></marker>
+            </defs>
+            <text x="145" y="150" font-size="13">σ' = σ − u</text>
+          </svg>
+        </div>
+        <div class="formula">σ′ = σ − u</div>
+        <p class="desc">Tegangan efektif adalah tegangan yang benar-benar dipikul oleh rangka butiran tanah. Konsep ini sangat penting karena kuat geser dan konsolidasi dikontrol oleh tegangan efektif.</p>
+        <div class="calc">
+          <h4>Kalkulator Tegangan Efektif</h4>
+          <div class="inputs">
+            <label>σ total (kPa)<input id="eff_sig" type="number" value="90"></label>
+            <label>u (kPa)<input id="eff_u" type="number" value="39.24"></label>
+          </div>
+          <button onclick="calcEffectiveStress()">Hitung</button>
+          <div class="result" id="res_eff"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="konsolidasi">
+  <div class="section-title"><div class="badge">9</div><h2>Konsolidasi Tanah</h2></div>
+  <div class="grid">
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Settlement</span><h3>Penurunan Konsolidasi Primer</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="120" y="25" width="120" height="24" fill="#666"/>
+            <rect x="95" y="50" width="170" height="75" fill="#c99b63" stroke="#8b5e34" stroke-width="3"/>
+            <path d="M180 18 v30" stroke="#24313f" stroke-width="4" marker-end="url(#arr8)"/>
+            <path d="M120 132 h120" stroke="#a04b3f" stroke-width="3" stroke-dasharray="7 4"/>
+            <text x="250" y="137" font-size="13" fill="#a04b3f">Sc</text>
+            <defs><marker id="arr8" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#24313f"/></marker></defs>
+          </svg>
+        </div>
+        <div class="formula">S<sub>c</sub> = C<sub>c</sub> H/(1+e<sub>0</sub>) log[(σ′<sub>0</sub>+Δσ)/σ′<sub>0</sub>]</div>
+        <p class="desc">Rumus ini digunakan untuk memperkirakan penurunan konsolidasi primer tanah lempung normally consolidated akibat penambahan beban.</p>
+        <div class="calc">
+          <h4>Kalkulator Penurunan Konsolidasi</h4>
+          <div class="inputs">
+            <label>Cc<input id="sc_Cc" type="number" value="0.25" step="0.01"></label>
+            <label>H (m)<input id="sc_H" type="number" value="4"></label>
+            <label>e0<input id="sc_e0" type="number" value="0.9" step="0.01"></label>
+            <label>σ'0 (kPa)<input id="sc_s0" type="number" value="80"></label>
+            <label>Δσ (kPa)<input id="sc_ds" type="number" value="60"></label>
+          </div>
+          <button onclick="calcSettlement()">Hitung</button>
+          <div class="result" id="res_sc"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Settlement</span><h3>Waktu Konsolidasi</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="100" y="45" width="160" height="75" fill="#c99b63" stroke="#8b5e34" stroke-width="3"/>
+            <path d="M180 45 v-24" stroke="#2f6f73" stroke-width="4" marker-end="url(#arr9)"/>
+            <path d="M180 120 v24" stroke="#2f6f73" stroke-width="4" marker-end="url(#arr9)"/>
+            <defs><marker id="arr9" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2f6f73"/></marker></defs>
+            <text x="202" y="88" font-size="13">drainase</text>
+            <text x="125" y="145" font-size="13">Hdr = lintasan drainase</text>
+          </svg>
+        </div>
+        <div class="formula">t = T<sub>v</sub> H<sub>dr</sub><sup>2</sup> / C<sub>v</sub></div>
+        <p class="desc">Waktu konsolidasi menunjukkan lamanya tanah mencapai derajat konsolidasi tertentu. Nilai Tv tergantung derajat konsolidasi yang diinginkan.</p>
+        <div class="calc">
+          <h4>Kalkulator Waktu Konsolidasi</h4>
+          <div class="inputs">
+            <label>Tv<input id="t_Tv" type="number" value="0.197" step="0.001"></label>
+            <label>Hdr (m)<input id="t_Hdr" type="number" value="2"></label>
+            <label>Cv (m²/tahun)<input id="t_Cv" type="number" value="1.5" step="0.01"></label>
+          </div>
+          <button onclick="calcConsolidationTime()">Hitung</button>
+          <div class="result" id="res_t"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="geser">
+  <div class="section-title"><div class="badge">10</div><h2>Kuat Geser Tanah</h2></div>
+  <div class="grid">
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Mohr-Coulomb</span><h3>Kuat Geser Efektif</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="95" y="55" width="170" height="55" fill="#c99b63" stroke="#8b5e34" stroke-width="3"/>
+            <path d="M125 50 h125" stroke="#a04b3f" stroke-width="4" marker-end="url(#arr10)"/>
+            <path d="M180 35 v30" stroke="#24313f" stroke-width="4" marker-end="url(#arr11)"/>
+            <defs>
+              <marker id="arr10" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a04b3f"/></marker>
+              <marker id="arr11" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#24313f"/></marker>
+            </defs>
+            <text x="120" y="135" font-size="13">τ = c′ + σ′ tan φ′</text>
+          </svg>
+        </div>
+        <div class="formula">τ = c′ + σ′ tan φ′</div>
+        <p class="desc">Kriteria Mohr-Coulomb menyatakan kuat geser tanah sebagai gabungan kohesi efektif dan komponen gesekan internal akibat tegangan normal efektif.</p>
+        <div class="calc">
+          <h4>Kalkulator Kuat Geser</h4>
+          <div class="inputs">
+            <label>c' (kPa)<input id="tau_c" type="number" value="10"></label>
+            <label>σ' (kPa)<input id="tau_sig" type="number" value="100"></label>
+            <label>φ' (derajat)<input id="tau_phi" type="number" value="30"></label>
+          </div>
+          <button onclick="calcShear()">Hitung</button>
+          <div class="result" id="res_tau"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="dayadukung">
+  <div class="section-title"><div class="badge">11</div><h2>Daya Dukung Fondasi Dangkal</h2></div>
+  <div class="grid">
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Foundation</span><h3>Daya Dukung Ultimit Terzaghi</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="115" y="30" width="130" height="22" fill="#666"/>
+            <path d="M180 15 v30" stroke="#24313f" stroke-width="4" marker-end="url(#arr12)"/>
+            <rect x="70" y="55" width="220" height="80" fill="#c99b63" stroke="#8b5e34" stroke-width="3"/>
+            <path d="M115 52 L80 125" stroke="#a04b3f" stroke-width="3"/>
+            <path d="M245 52 L280 125" stroke="#a04b3f" stroke-width="3"/>
+            <text x="112" y="150" font-size="13">zona keruntuhan geser</text>
+            <defs><marker id="arr12" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#24313f"/></marker></defs>
+          </svg>
+        </div>
+        <div class="formula">q<sub>ult</sub> = cN<sub>c</sub> + qN<sub>q</sub> + 0.5γBN<sub>γ</sub></div>
+        <p class="desc">Rumus Terzaghi digunakan untuk memperkirakan daya dukung ultimit fondasi dangkal. Komponen pertama berasal dari kohesi, kedua dari surcharge, dan ketiga dari berat tanah di bawah fondasi.</p>
+        <div class="calc">
+          <h4>Kalkulator Daya Dukung Ultimit</h4>
+          <div class="inputs">
+            <label>c (kPa)<input id="qu_c" type="number" value="15"></label>
+            <label>Nc<input id="qu_Nc" type="number" value="30"></label>
+            <label>q = γDf (kPa)<input id="qu_q" type="number" value="18"></label>
+            <label>Nq<input id="qu_Nq" type="number" value="18"></label>
+            <label>γ (kN/m³)<input id="qu_gamma" type="number" value="18"></label>
+            <label>B (m)<input id="qu_B" type="number" value="2"></label>
+            <label>Nγ<input id="qu_Ng" type="number" value="15"></label>
+          </div>
+          <button onclick="calcBearing()">Hitung</button>
+          <div class="result" id="res_qu"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="formula-card">
+      <div class="card-head"><span class="tag">Foundation</span><h3>Daya Dukung Izin</h3></div>
+      <div class="card-body">
+        <div class="sketch">
+          <svg viewBox="0 0 360 160">
+            <rect x="115" y="35" width="130" height="26" fill="#666"/>
+            <rect x="75" y="65" width="210" height="65" fill="#c99b63" stroke="#8b5e34" stroke-width="3"/>
+            <line x1="100" y1="80" x2="260" y2="80" stroke="#fff" stroke-dasharray="5 5" stroke-width="2"/>
+            <text x="125" y="145" font-size="13">q izin = q ult / FS</text>
+          </svg>
+        </div>
+        <div class="formula">q<sub>all</sub> = q<sub>ult</sub> / FS</div>
+        <p class="desc">Daya dukung izin adalah daya dukung ultimit yang telah dibagi faktor keamanan. Nilai inilah yang biasa digunakan sebagai batas aman tekanan fondasi.</p>
+        <div class="calc">
+          <h4>Kalkulator Daya Dukung Izin</h4>
+          <div class="inputs">
+            <label>qult (kPa)<input id="qall_qu" type="number" value="450"></label>
+            <label>FS<input id="qall_fs" type="number" value="3"></label>
+          </div>
+          <button onclick="calcAllowable()">Hitung</button>
+          <div class="result" id="res_qall"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="section-title"><div class="badge">Σ</div><h2>Ringkasan Rumus Utama Mekanika Tanah</h2></div>
+  <div class="summary">
+    <table>
+      <tr><th>No.</th><th>Kelompok</th><th>Rumus</th><th>Kegunaan</th></tr>
+      <tr><td>1</td><td>Fase tanah</td><td>w = Ww/Ws × 100%</td><td>Kadar air tanah</td></tr>
+      <tr><td>2</td><td>Fase tanah</td><td>e = Vv/Vs</td><td>Angka pori</td></tr>
+      <tr><td>3</td><td>Fase tanah</td><td>n = Vv/V × 100%</td><td>Porositas</td></tr>
+      <tr><td>4</td><td>Fase tanah</td><td>S = Vw/Vv × 100%</td><td>Derajat kejenuhan</td></tr>
+      <tr><td>5</td><td>Berat-volume</td><td>γ = W/V</td><td>Berat isi basah</td></tr>
+      <tr><td>6</td><td>Berat-volume</td><td>γd = γ/(1+w)</td><td>Berat isi kering</td></tr>
+      <tr><td>7</td><td>Berat-volume</td><td>γ′ = γsat − γw</td><td>Berat isi terendam</td></tr>
+      <tr><td>8</td><td>Atterberg</td><td>PI = LL − PL</td><td>Indeks plastisitas</td></tr>
+      <tr><td>9</td><td>Atterberg</td><td>LI = (w − PL)/PI</td><td>Indeks cair</td></tr>
+      <tr><td>10</td><td>Gradasi</td><td>Cu = D60/D10</td><td>Keseragaman butir</td></tr>
+      <tr><td>11</td><td>Gradasi</td><td>Cc = D30²/(D10D60)</td><td>Kelengkungan gradasi</td></tr>
+      <tr><td>12</td><td>Permeabilitas</td><td>i = Δh/L</td><td>Gradien hidrolik</td></tr>
+      <tr><td>13</td><td>Permeabilitas</td><td>Q = k i A</td><td>Debit rembesan</td></tr>
+      <tr><td>14</td><td>Piping</td><td>icr = (Gs − 1)/(1+e)</td><td>Gradien kritis</td></tr>
+      <tr><td>15</td><td>Pemadatan</td><td>RC = γd field/γd max × 100%</td><td>Derajat pemadatan</td></tr>
+      <tr><td>16</td><td>Tegangan</td><td>σ = γz</td><td>Tegangan total</td></tr>
+      <tr><td>17</td><td>Tegangan</td><td>σ′ = σ − u</td><td>Tegangan efektif</td></tr>
+      <tr><td>18</td><td>Konsolidasi</td><td>Sc = CcH/(1+e0) log[(σ′0+Δσ)/σ′0]</td><td>Penurunan primer</td></tr>
+      <tr><td>19</td><td>Kuat geser</td><td>τ = c′ + σ′ tanφ′</td><td>Kuat geser efektif</td></tr>
+      <tr><td>20</td><td>Fondasi</td><td>qult = cNc + qNq + 0.5γBNγ</td><td>Daya dukung ultimit</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <strong>Catatan pembelajaran:</strong> gunakan kalkulator ini untuk memahami konsep dasar. Untuk desain nyata, gunakan parameter hasil uji tanah yang tervalidasi, standar geoteknik yang berlaku, serta pertimbangan kondisi lapangan.
+</footer>
+</main>
+
+<script>
+  function val(id){ return parseFloat(document.getElementById(id).value); }
+  function put(id, html){ document.getElementById(id).innerHTML = html; }
+  function fmt(x, n=3){ return Number.isFinite(x) ? x.toLocaleString('id-ID',{maximumFractionDigits:n}) : 'Input tidak valid'; }
+  function safeDiv(a,b){ return b === 0 ? NaN : a/b; }
+  function deg2rad(d){ return d*Math.PI/180; }
+
+  function calcWaterContent(){
+    const r = safeDiv(val('w_Ww'), val('w_Ws'))*100;
+    put('res_w', `<b>w = ${fmt(r,2)}%</b><br>Kadar air tanah adalah ${fmt(r,2)}%.`);
+  }
+
+  function calcVoidRatio(){
+    const r = safeDiv(val('e_Vv'), val('e_Vs'));
+    put('res_e', `<b>e = ${fmt(r,3)}</b><br>Angka pori tanah sebesar ${fmt(r,3)}.`);
+  }
+
+  function calcPorosity(){
+    const r = safeDiv(val('n_Vv'), val('n_V'))*100;
+    put('res_n', `<b>n = ${fmt(r,2)}%</b><br>Porositas tanah sebesar ${fmt(r,2)}%.`);
+  }
+
+  function calcSaturation(){
+    const r = safeDiv(val('s_Vw'), val('s_Vv'))*100;
+    let note = r >= 95 ? "Tanah mendekati jenuh." : r < 50 ? "Tanah relatif belum jenuh." : "Tanah jenuh sebagian.";
+    put('res_s', `<b>S = ${fmt(r,2)}%</b><br>${note}`);
+  }
+
+  function calcGamma(){
+    const r = safeDiv(val('gamma_W'), val('gamma_V'));
+    put('res_gamma', `<b>γ = ${fmt(r,2)} kN/m³</b>`);
+  }
+
+  function calcDryUnitWeight(){
+    const gamma = val('gammad_gamma');
+    const w = val('gammad_w')/100;
+    const r = safeDiv(gamma, 1+w);
+    put('res_gammad', `<b>γd = ${fmt(r,2)} kN/m³</b>`);
+  }
+
+  function calcSubmerged(){
+    const r = val('sub_gsat') - val('sub_gw');
+    put('res_sub', `<b>γ′ = ${fmt(r,2)} kN/m³</b>`);
+  }
+
+  function calcPI(){
+    const r = val('pi_LL') - val('pi_PL');
+    put('res_pi', `<b>PI = ${fmt(r,2)}%</b><br>Rentang plastisitas tanah = ${fmt(r,2)}%.`);
+  }
+
+  function calcLI(){
+    const r = safeDiv(val('li_w') - val('li_PL'), val('li_PI'));
+    let note = r > 1 ? "Tanah cenderung sangat lunak/cair." : r < 0 ? "Kadar air di bawah batas plastis." : "Kadar air berada dalam rentang plastis.";
+    put('res_li', `<b>LI = ${fmt(r,3)}</b><br>${note}`);
+  }
+
+  function calcCu(){
+    const r = safeDiv(val('cu_D60'), val('cu_D10'));
+    put('res_cu', `<b>Cu = ${fmt(r,3)}</b><br>Semakin besar Cu, variasi ukuran butir semakin lebar.`);
+  }
+
+  function calcCc(){
+    const r = safeDiv(Math.pow(val('cc_D30'),2), val('cc_D10')*val('cc_D60'));
+    put('res_cc', `<b>Cc = ${fmt(r,3)}</b>`);
+  }
+
+  function calcGradient(){
+    const r = safeDiv(val('i_dh'), val('i_L'));
+    put('res_i', `<b>i = ${fmt(r,4)}</b>`);
+  }
+
+  function calcDarcy(){
+    const r = val('darcy_k') * val('darcy_i') * val('darcy_A');
+    put('res_darcy', `<b>Q = ${fmt(r,8)} m³/s</b><br>Setara sekitar ${fmt(r*86400,4)} m³/hari.`);
+  }
+
+  function calcIcr(){
+    const r = safeDiv(val('icr_Gs') - 1, 1 + val('icr_e'));
+    put('res_icr', `<b>icr = ${fmt(r,3)}</b>`);
+  }
+
+  function calcFSPiping(){
+    const r = safeDiv(val('fsp_icr'), val('fsp_i'));
+    let note = r >= 3 ? "Indikasi aman terhadap piping." : r >= 1.5 ? "Perlu evaluasi desain lebih lanjut." : "Berisiko terhadap piping/boiling.";
+    put('res_fsp', `<b>FS = ${fmt(r,2)}</b><br>${note}`);
+  }
+
+  function calcRC(){
+    const r = safeDiv(val('rc_field'), val('rc_max'))*100;
+    put('res_rc', `<b>RC = ${fmt(r,2)}%</b><br>Derajat pemadatan lapangan = ${fmt(r,2)}%.`);
+  }
+
+  function calcSigma(){
+    const r = val('sig_gamma') * val('sig_z');
+    put('res_sigma', `<b>σ = ${fmt(r,2)} kPa</b>`);
+  }
+
+  function calcEffectiveStress(){
+    const r = val('eff_sig') - val('eff_u');
+    put('res_eff', `<b>σ′ = ${fmt(r,2)} kPa</b><br>Tegangan ini dipikul oleh rangka butiran tanah.`);
+  }
+
+  function calcSettlement(){
+    const Cc = val('sc_Cc'), H = val('sc_H'), e0 = val('sc_e0'), s0 = val('sc_s0'), ds = val('sc_ds');
+    const r = (Cc*H/(1+e0))*Math.log10((s0+ds)/s0);
+    put('res_sc', `<b>Sc = ${fmt(r,4)} m</b><br>≈ ${fmt(r*100,2)} cm.`);
+  }
+
+  function calcConsolidationTime(){
+    const r = val('t_Tv') * Math.pow(val('t_Hdr'),2) / val('t_Cv');
+    put('res_t', `<b>t = ${fmt(r,3)} tahun</b><br>≈ ${fmt(r*12,1)} bulan.`);
+  }
+
+  function calcShear(){
+    const r = val('tau_c') + val('tau_sig') * Math.tan(deg2rad(val('tau_phi')));
+    put('res_tau', `<b>τ = ${fmt(r,2)} kPa</b>`);
+  }
+
+  function calcBearing(){
+    const c=val('qu_c'), Nc=val('qu_Nc'), q=val('qu_q'), Nq=val('qu_Nq'), gamma=val('qu_gamma'), B=val('qu_B'), Ng=val('qu_Ng');
+    const r = c*Nc + q*Nq + 0.5*gamma*B*Ng;
+    put('res_qu', `<b>qult = ${fmt(r,2)} kPa</b>`);
+  }
+
+  function calcAllowable(){
+    const r = safeDiv(val('qall_qu'), val('qall_fs'));
+    put('res_qall', `<b>qall = ${fmt(r,2)} kPa</b>`);
+  }
+
+  // Hitung otomatis saat halaman dibuka
+  window.addEventListener('load', () => {
+    [
+      calcWaterContent, calcVoidRatio, calcPorosity, calcSaturation,
+      calcGamma, calcDryUnitWeight, calcSubmerged, calcPI, calcLI,
+      calcCu, calcCc, calcGradient, calcDarcy, calcIcr, calcFSPiping,
+      calcRC, calcSigma, calcEffectiveStress, calcSettlement,
+      calcConsolidationTime, calcShear, calcBearing, calcAllowable
+    ].forEach(fn => { try { fn(); } catch(e){} });
+  });
+</script>
+</body>
+</html>

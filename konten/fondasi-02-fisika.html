@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Fisika Dasar Interaktif - Teknik Sipil</title>
+<style>
+:root{
+  --bg:#f5f7fb;--card:#fff;--ink:#22313d;--muted:#627280;--line:#dce3ec;
+  --accent:#315f8f;--accent2:#d1842d;--accent3:#2f7462;--soft:#eaf2fb;--soft2:#fff3e6;
+  --danger:#b4443d;--ok:#2f7462;--warn:#d1842d;--shadow:0 10px 25px rgba(25,45,72,.1);--radius:18px
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 7% 3%,rgba(49,95,143,.15),transparent 32%),radial-gradient(circle at 94% 2%,rgba(209,132,45,.16),transparent 30%),var(--bg);color:var(--ink);line-height:1.55}
+header{padding:46px 24px 34px;color:white;background:linear-gradient(135deg,#152d45,#315f8f 52%,#2f7462);position:relative;overflow:hidden}
+header:before{content:"";position:absolute;right:-140px;top:-190px;width:480px;height:480px;border-radius:50%;border:60px solid rgba(255,255,255,.10)}
+header:after{content:"";position:absolute;left:-80px;bottom:-130px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero{max-width:1240px;margin:auto;position:relative;z-index:2}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:13px;font-weight:800;opacity:.9}
+h1{margin:10px 0 14px;font-size:clamp(30px,5vw,54px);line-height:1.05}
+.subtitle{font-size:18px;max-width:1040px;opacity:.95}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:9px 13px;border-radius:999px;font-size:14px;font-weight:700}
+main{max-width:1240px;margin:0 auto;padding:28px 18px 60px}
+nav{margin-top:-26px;position:relative;z-index:5}
+.navbox{background:var(--card);box-shadow:var(--shadow);border-radius:var(--radius);padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;border:1px solid rgba(0,0,0,.05)}
+.navbox a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:12px;background:var(--soft);font-weight:750;font-size:14px}
+.navbox a:hover{background:#d9e6fa}
+section{margin-top:28px}
+.section-title{display:flex;align-items:center;gap:12px;margin:34px 0 15px}
+.badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:white;font-weight:900;box-shadow:0 5px 12px rgba(49,95,143,.28);flex:0 0 auto}
+h2{margin:0;font-size:clamp(23px,3vw,34px)}
+.intro-card,.concept-card{background:var(--card);border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.concept-map{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto;padding:18px;background:#172638;color:#eef7ff;border-radius:14px;font-size:14px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(335px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--radius);border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);overflow:hidden}
+.card-head{padding:18px 18px 12px;background:linear-gradient(135deg,#fff,#eef5fb);border-bottom:1px solid var(--line)}
+.card-head h3{margin:0 0 6px;font-size:21px}
+.tag{display:inline-block;font-size:12px;color:#fff;background:var(--accent2);border-radius:999px;padding:4px 9px;font-weight:800}
+.card-body{padding:16px 18px 18px}
+.formula{text-align:center;font-size:21px;font-weight:900;color:#214f76;background:var(--soft);border:1px solid #cfe0ef;padding:14px 8px;border-radius:12px;margin:8px 0 15px;overflow:auto}
+.desc{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid #dce3ec;padding:8px;text-align:left;vertical-align:top}
+th{background:#eaf2fb;color:#214f76}
+.sketch{background:#fbfdff;border:1px dashed #c9d4df;border-radius:14px;padding:10px;margin:12px 0 14px;min-height:145px;display:grid;place-items:center}
+svg{max-width:100%;height:auto}
+.calc{margin-top:14px;padding:14px;border-radius:14px;background:#eef7f5;border:1px solid #c9ddda}
+.calc h4{margin:0 0 10px;color:#2f5f58;font-size:16px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#4f5d62}
+input,select{padding:9px 10px;border:1px solid #c3d2d0;border-radius:10px;font-size:14px;background:white;color:var(--ink);width:100%}
+button{margin-top:10px;width:100%;border:none;padding:11px 14px;border-radius:12px;font-weight:900;color:white;background:linear-gradient(135deg,var(--accent3),#2d5f55);cursor:pointer;font-size:14px}
+button:hover{filter:brightness(.95)}
+.result{margin-top:10px;background:#fff;border:1px solid #ccddda;border-radius:12px;padding:10px;min-height:42px;font-size:14px;color:#2f5f58}
+.note{font-size:13px;color:#6b552e;background:#fff7e7;border:1px solid #ead8b7;border-radius:12px;padding:10px;margin-top:10px}
+.summary{overflow:auto;background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06)}
+footer{padding:28px 18px 45px;color:var(--muted);text-align:center;font-size:14px}
+@media(max-width:520px){main{padding:22px 12px 50px}.grid{grid-template-columns:1fr}.concept-map{font-size:12px}header{padding:34px 18px 30px}.formula{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+  <div class="eyebrow">Teknik Sipil • Media Pembelajaran Interaktif</div>
+  <h1>Fisika Dasar</h1>
+  <p class="subtitle">Media interaktif untuk memahami dasar fisika yang penting bagi teknik sipil: besaran dan satuan, vektor, kinematika, dinamika, gaya, usaha dan energi, momentum, rotasi, elastisitas, fluida, kalor, gelombang, listrik dasar, serta penerapannya pada struktur, hidrolika, geoteknik, transportasi, dan material.</p>
+  <div class="toolbar"><span class="chip">Mekanika</span><span class="chip">Energi</span><span class="chip">Fluida</span><span class="chip">Gelombang</span><span class="chip">Listrik Dasar</span></div>
+</div>
+</header>
+
+<main>
+<nav><div class="navbox">
+<a href="#konsep">Peta Konsep</a><a href="#satuan">1. Besaran</a><a href="#vektor">2. Vektor</a><a href="#kinematika">3. Kinematika</a><a href="#dinamika">4. Dinamika</a><a href="#energi">5. Energi</a><a href="#momentum">6. Momentum</a><a href="#rotasi">7. Rotasi</a><a href="#elastisitas">8. Elastisitas</a><a href="#fluida">9. Fluida</a><a href="#kalor">10. Kalor</a><a href="#gelombang">11. Gelombang</a><a href="#listrik">12. Listrik</a><a href="#ringkasan">Ringkasan</a>
+</div></nav>
+
+<section id="intro">
+<div class="intro-card">
+<h2>Pengantar Fisika Dasar untuk Teknik Sipil</h2>
+<p>Fisika dasar adalah landasan untuk memahami perilaku benda, gaya, energi, gerak, tekanan, aliran, panas, gelombang, dan listrik. Dalam teknik sipil, konsep fisika digunakan untuk menjelaskan mengapa struktur dapat berdiri, mengapa balok melendut, bagaimana air mengalir, bagaimana tanah memberikan tekanan lateral, bagaimana kendaraan bergerak, dan bagaimana material merespons beban.</p>
+<p>Mahasiswa teknik sipil perlu memahami fisika bukan sekadar sebagai kumpulan rumus, melainkan sebagai cara berpikir untuk menghubungkan fenomena nyata dengan model matematis. Konsep gaya dan keseimbangan menjadi dasar mekanika teknik; tekanan dan aliran menjadi dasar hidrolika; elastisitas menjadi dasar mekanika bahan; energi dan momentum membantu memahami tumbukan, getaran, serta respons dinamis struktur.</p>
+<div class="note"><b>Catatan:</b> kalkulator pada halaman ini dibuat untuk pembelajaran awal. Pastikan satuan konsisten dan hasil dicek kewajarannya sebelum digunakan dalam analisis teknik lanjutan.</div>
+</div>
+</section>
+
+<section id="konsep">
+<div class="section-title"><div class="badge">0</div><h2>Peta Konsep Fisika Dasar</h2></div>
+<div class="concept-card"><div class="concept-map">FISIKA DASAR UNTUK TEKNIK SIPIL
+│
+├── 1. Besaran, Satuan, dan Dimensi
+│   ├── Besaran pokok
+│   ├── Besaran turunan
+│   ├── Sistem SI
+│   ├── Konversi satuan
+│   └── Analisis dimensi
+│
+├── 2. Vektor dan Skalar
+│   ├── Besar dan arah
+│   ├── Komponen x-y
+│   ├── Resultan vektor
+│   ├── Dot product
+│   └── Aplikasi gaya
+│
+├── 3. Kinematika
+│   ├── Posisi
+│   ├── Kecepatan
+│   ├── Percepatan
+│   ├── Gerak lurus
+│   └── Gerak parabola
+│
+├── 4. Dinamika dan Hukum Newton
+│   ├── Gaya
+│   ├── Massa dan berat
+│   ├── ΣF = ma
+│   ├── Gesekan
+│   └── Keseimbangan
+│
+├── 5. Usaha, Energi, dan Daya
+│   ├── Usaha gaya
+│   ├── Energi kinetik
+│   ├── Energi potensial
+│   ├── Kekekalan energi
+│   └── Daya
+│
+├── 6. Momentum dan Impuls
+│   ├── Momentum linear
+│   ├── Impuls
+│   ├── Tumbukan
+│   └── Gaya rata-rata
+│
+├── 7. Rotasi dan Momen
+│   ├── Momen gaya
+│   ├── Momen inersia
+│   ├── Kecepatan sudut
+│   ├── Torsi
+│   └── Keseimbangan rotasi
+│
+├── 8. Elastisitas dan Deformasi
+│   ├── Tegangan
+│   ├── Regangan
+│   ├── Modulus elastisitas
+│   ├── Hukum Hooke
+│   └── Energi regangan
+│
+├── 9. Fluida
+│   ├── Massa jenis
+│   ├── Tekanan hidrostatik
+│   ├── Hukum Pascal
+│   ├── Gaya apung
+│   ├── Kontinuitas
+│   └── Bernoulli
+│
+├── 10. Kalor dan Termal
+│   ├── Suhu
+│   ├── Pemuaian
+│   ├── Kalor sensibel
+│   ├── Konduksi
+│   └── Tegangan termal
+│
+├── 11. Gelombang dan Getaran
+│   ├── Frekuensi
+│   ├── Periode
+│   ├── Cepat rambat
+│   ├── Getaran harmonik
+│   └── Resonansi
+│
+└── 12. Listrik Dasar
+    ├── Muatan
+    ├── Tegangan
+    ├── Arus
+    ├── Hambatan
+    ├── Hukum Ohm
+    └── Daya listrik</div></div>
+</section>
+
+<section id="satuan">
+<div class="section-title"><div class="badge">1</div><h2>Besaran, Satuan, dan Dimensi</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">SI</span><h3>Besaran Pokok dan Turunan</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<rect x="55" y="40" width="250" height="95" rx="12" fill="#eaf2fb" stroke="#315f8f" stroke-width="3"/>
+<text x="95" y="70" font-size="14" font-weight="700">m, kg, s, A, K, mol, cd</text>
+<line x1="90" y1="90" x2="270" y2="90" stroke="#d1842d" stroke-width="4"/>
+<text x="80" y="118" font-size="13">N = kg·m/s²</text><text x="195" y="118" font-size="13">Pa = N/m²</text>
+</svg></div>
+<p class="desc">Sistem SI menggunakan satuan pokok untuk membentuk satuan turunan seperti Newton, Pascal, Joule, Watt, dan lainnya.</p>
+<table><tr><th>Besaran</th><th>Satuan SI</th><th>Contoh teknik sipil</th></tr><tr><td>Panjang</td><td>m</td><td>Bentang, tinggi, tebal</td></tr><tr><td>Massa</td><td>kg</td><td>Massa material</td></tr><tr><td>Waktu</td><td>s</td><td>Durasi aliran/getaran</td></tr><tr><td>Gaya</td><td>N</td><td>Beban struktur</td></tr><tr><td>Tekanan</td><td>Pa</td><td>Tegangan, tekanan air/tanah</td></tr></table>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Unit</span><h3>Konversi Gaya</h3></div><div class="card-body">
+<div class="formula">1 kN = 1000 N</div>
+<p class="desc">Konversi satuan penting karena perhitungan teknik sering menggunakan N, kN, Pa, kPa, MPa, kg/m³, dan kN/m³.</p>
+<div class="calc"><h4>Kalkulator kN ke N</h4><div class="inputs"><label>Gaya (kN)<input id="unit_kn" type="number" value="25"></label></div><button onclick="calcKN()">Hitung</button><div class="result" id="res_kn"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Density</span><h3>Berat Jenis dari Massa Jenis</h3></div><div class="card-body">
+<div class="formula">γ = ρg</div>
+<p class="desc">Berat jenis atau berat volume digunakan untuk menghitung beban mati material, tekanan tanah, dan tekanan fluida.</p>
+<div class="calc"><h4>Kalkulator γ</h4><div class="inputs"><label>ρ (kg/m³)<input id="dens_rho" type="number" value="2400"></label><label>g (m/s²)<input id="dens_g" type="number" value="9.81"></label></div><button onclick="calcUnitWeight()">Hitung</button><div class="result" id="res_density"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="vektor">
+<div class="section-title"><div class="badge">2</div><h2>Vektor dan Resultan</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Vector</span><h3>Komponen Vektor</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170">
+<line x1="75" y1="130" x2="300" y2="130" stroke="#24313d"/>
+<line x1="75" y1="140" x2="75" y2="35" stroke="#24313d"/>
+<line x1="75" y1="130" x2="250" y2="55" stroke="#315f8f" stroke-width="5" marker-end="url(#v1)"/>
+<line x1="75" y1="130" x2="250" y2="130" stroke="#2f7462" stroke-dasharray="6 5"/>
+<line x1="250" y1="55" x2="250" y2="130" stroke="#d1842d" stroke-dasharray="6 5"/>
+<text x="145" y="120" font-size="13">Fx</text><text x="260" y="93" font-size="13">Fy</text>
+<defs><marker id="v1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#315f8f"/></marker></defs>
+</svg></div>
+<div class="formula">F<sub>x</sub> = F cosθ ; F<sub>y</sub> = F sinθ</div>
+<p class="desc">Vektor memiliki besar dan arah. Dalam struktur, gaya miring harus diuraikan menjadi komponen horizontal dan vertikal.</p>
+<div class="calc"><h4>Kalkulator Komponen Gaya</h4><div class="inputs"><label>F (kN)<input id="vec_F" type="number" value="100"></label><label>θ dari horizontal (°)<input id="vec_t" type="number" value="30"></label></div><button onclick="calcVecComp()">Hitung</button><div class="result" id="res_veccomp"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Resultant</span><h3>Resultan Dua Gaya Tegak Lurus</h3></div><div class="card-body">
+<div class="formula">R = √(F<sub>x</sub>² + F<sub>y</sub>²)</div>
+<p class="desc">Resultan menyederhanakan beberapa gaya menjadi satu gaya ekivalen.</p>
+<div class="calc"><h4>Kalkulator Resultan</h4><div class="inputs"><label>Fx (kN)<input id="res_Fx" type="number" value="30"></label><label>Fy (kN)<input id="res_Fy" type="number" value="40"></label></div><button onclick="calcResultant()">Hitung</button><div class="result" id="res_resultant"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Dot</span><h3>Usaha sebagai Dot Product</h3></div><div class="card-body">
+<div class="formula">W = F s cosθ</div>
+<p class="desc">Usaha terjadi jika gaya memiliki komponen searah perpindahan. Konsep ini penting untuk energi dan mekanika.</p>
+<div class="calc"><h4>Kalkulator Usaha oleh Gaya Miring</h4><div class="inputs"><label>F (N)<input id="work_F" type="number" value="100"></label><label>s (m)<input id="work_s" type="number" value="5"></label><label>θ (°)<input id="work_t" type="number" value="0"></label></div><button onclick="calcWorkDot()">Hitung</button><div class="result" id="res_workdot"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="kinematika">
+<div class="section-title"><div class="badge">3</div><h2>Kinematika: Gerak Benda</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Motion</span><h3>Gerak Lurus Berubah Beraturan</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170"><line x1="45" y1="120" x2="315" y2="120" stroke="#24313d" stroke-width="3"/><circle cx="85" cy="105" r="12" fill="#315f8f"/><circle cx="160" cy="105" r="12" fill="#d1842d"/><circle cx="265" cy="105" r="12" fill="#2f7462"/><path d="M85 85 h55 M160 85 h85" stroke="#888" stroke-dasharray="8 6"/><text x="110" y="75" font-size="13">v naik</text></svg></div>
+<div class="formula">s = v₀t + 1/2 at² ; v = v₀ + at</div>
+<p class="desc">Kinematika mempelajari gerak tanpa membahas penyebabnya. Konsep ini digunakan pada transportasi, gerak alat berat, dan dinamika sederhana.</p>
+<div class="calc"><h4>Kalkulator GLBB</h4><div class="inputs"><label>v0 (m/s)<input id="glbb_v0" type="number" value="0"></label><label>a (m/s²)<input id="glbb_a" type="number" value="2"></label><label>t (s)<input id="glbb_t" type="number" value="5"></label></div><button onclick="calcGLBB()">Hitung</button><div class="result" id="res_glbb"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Projectile</span><h3>Gerak Parabola</h3></div><div class="card-body">
+<div class="formula">R = v₀² sin(2θ)/g</div>
+<p class="desc">Gerak parabola menjelaskan lintasan benda yang dilempar. Prinsipnya berguna untuk drainase semprotan, material jatuh, dan ilustrasi gerak 2D.</p>
+<div class="calc"><h4>Kalkulator Jangkauan Parabola</h4><div class="inputs"><label>v0 (m/s)<input id="proj_v0" type="number" value="20"></label><label>θ (°)<input id="proj_t" type="number" value="45"></label><label>g (m/s²)<input id="proj_g" type="number" value="9.81"></label></div><button onclick="calcProjectile()">Hitung</button><div class="result" id="res_proj"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Braking</span><h3>Jarak Pengereman Sederhana</h3></div><div class="card-body">
+<div class="formula">s = v²/(2a)</div>
+<p class="desc">Jarak pengereman adalah konsep penting dalam transportasi dan keselamatan jalan.</p>
+<div class="calc"><h4>Kalkulator Jarak Pengereman</h4><div class="inputs"><label>v awal (km/jam)<input id="br_v" type="number" value="60"></label><label>perlambatan a (m/s²)<input id="br_a" type="number" value="3.4"></label></div><button onclick="calcBraking()">Hitung</button><div class="result" id="res_br"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="dinamika">
+<div class="section-title"><div class="badge">4</div><h2>Dinamika dan Hukum Newton</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Newton</span><h3>Hukum II Newton</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170"><rect x="130" y="80" width="100" height="50" rx="8" fill="#eaf2fb" stroke="#315f8f" stroke-width="3"/><line x1="230" y1="105" x2="300" y2="105" stroke="#d1842d" stroke-width="5" marker-end="url(#newton)"/><line x1="60" y1="132" x2="315" y2="132" stroke="#777"/><text x="250" y="92" font-size="13">F</text><defs><marker id="newton" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d1842d"/></marker></defs></svg></div>
+<div class="formula">ΣF = ma</div>
+<p class="desc">Percepatan benda sebanding dengan resultan gaya dan berbanding terbalik dengan massanya.</p>
+<div class="calc"><h4>Kalkulator Percepatan</h4><div class="inputs"><label>ΣF (N)<input id="new_F" type="number" value="500"></label><label>m (kg)<input id="new_m" type="number" value="100"></label></div><button onclick="calcNewton()">Hitung</button><div class="result" id="res_newton"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Weight</span><h3>Berat Benda</h3></div><div class="card-body">
+<div class="formula">W = mg</div>
+<p class="desc">Berat adalah gaya gravitasi pada massa. Dalam struktur, beban mati sering berasal dari berat sendiri material.</p>
+<div class="calc"><h4>Kalkulator Berat</h4><div class="inputs"><label>m (kg)<input id="wt_m" type="number" value="1000"></label><label>g (m/s²)<input id="wt_g" type="number" value="9.81"></label></div><button onclick="calcWeight()">Hitung</button><div class="result" id="res_weight"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Friction</span><h3>Gaya Gesek</h3></div><div class="card-body">
+<div class="formula">F<sub>gesek</sub> = μN</div>
+<p class="desc">Gesekan penting dalam stabilitas geser pondasi, dinding penahan tanah, rem kendaraan, dan interaksi permukaan.</p>
+<div class="calc"><h4>Kalkulator Gesekan</h4><div class="inputs"><label>μ<input id="fr_mu" type="number" value="0.5" step="0.01"></label><label>N normal (kN)<input id="fr_N" type="number" value="100"></label></div><button onclick="calcFriction()">Hitung</button><div class="result" id="res_friction"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Equilibrium</span><h3>Keseimbangan Translasi</h3></div><div class="card-body">
+<div class="formula">ΣF<sub>x</sub>=0 ; ΣF<sub>y</sub>=0</div>
+<p class="desc">Keseimbangan gaya adalah dasar analisis reaksi tumpuan, rangka batang, dan stabilitas struktur.</p>
+<div class="calc"><h4>Kalkulator Reaksi Balok Sederhana Beban Titik Tengah</h4><div class="inputs"><label>Beban P (kN)<input id="rx_P" type="number" value="100"></label></div><button onclick="calcSimpleReaction()">Hitung</button><div class="result" id="res_rx"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="energi">
+<div class="section-title"><div class="badge">5</div><h2>Usaha, Energi, dan Daya</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Kinetic</span><h3>Energi Kinetik</h3></div><div class="card-body">
+<div class="formula">E<sub>k</sub> = 1/2 mv²</div>
+<p class="desc">Energi kinetik bergantung pada massa dan kuadrat kecepatan. Konsep ini penting pada tumbukan, kendaraan, dan dinamika.</p>
+<div class="calc"><h4>Kalkulator Energi Kinetik</h4><div class="inputs"><label>m (kg)<input id="ek_m" type="number" value="1000"></label><label>v (m/s)<input id="ek_v" type="number" value="10"></label></div><button onclick="calcKinetic()">Hitung</button><div class="result" id="res_ek"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Potential</span><h3>Energi Potensial Gravitasi</h3></div><div class="card-body">
+<div class="formula">E<sub>p</sub> = mgh</div>
+<p class="desc">Energi potensial berkaitan dengan posisi terhadap elevasi acuan. Dalam hidrolika, konsep energi terkait head.</p>
+<div class="calc"><h4>Kalkulator Energi Potensial</h4><div class="inputs"><label>m (kg)<input id="ep_m" type="number" value="1000"></label><label>g (m/s²)<input id="ep_g" type="number" value="9.81"></label><label>h (m)<input id="ep_h" type="number" value="5"></label></div><button onclick="calcPotential()">Hitung</button><div class="result" id="res_ep"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Power</span><h3>Daya</h3></div><div class="card-body">
+<div class="formula">P = W/t</div>
+<p class="desc">Daya adalah laju melakukan usaha. Digunakan untuk pompa, alat berat, motor, dan sistem mekanik.</p>
+<div class="calc"><h4>Kalkulator Daya</h4><div class="inputs"><label>Usaha W (J)<input id="pow_W" type="number" value="10000"></label><label>waktu t (s)<input id="pow_t" type="number" value="20"></label></div><button onclick="calcPower()">Hitung</button><div class="result" id="res_power"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="momentum">
+<div class="section-title"><div class="badge">6</div><h2>Momentum dan Impuls</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Momentum</span><h3>Momentum Linear</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170"><circle cx="115" cy="105" r="25" fill="#315f8f"/><line x1="145" y1="105" x2="280" y2="105" stroke="#d1842d" stroke-width="5" marker-end="url(#mom)"/><text x="185" y="90" font-size="13">p = mv</text><defs><marker id="mom" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d1842d"/></marker></defs></svg></div>
+<div class="formula">p = mv</div>
+<p class="desc">Momentum adalah ukuran kuantitas gerak. Semakin besar massa dan kecepatan, semakin besar momentum.</p>
+<div class="calc"><h4>Kalkulator Momentum</h4><div class="inputs"><label>m (kg)<input id="mom_m" type="number" value="1000"></label><label>v (m/s)<input id="mom_v" type="number" value="10"></label></div><button onclick="calcMomentum()">Hitung</button><div class="result" id="res_mom"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Impulse</span><h3>Impuls dan Gaya Rata-Rata</h3></div><div class="card-body">
+<div class="formula">J = Δp = F<sub>avg</sub> Δt</div>
+<p class="desc">Impuls menjelaskan perubahan momentum selama selang waktu tertentu, misalnya tumbukan kendaraan atau beban impact.</p>
+<div class="calc"><h4>Kalkulator Gaya Rata-Rata Impact</h4><div class="inputs"><label>Δp (N·s)<input id="imp_dp" type="number" value="5000"></label><label>Δt (s)<input id="imp_dt" type="number" value="0.2"></label></div><button onclick="calcImpulse()">Hitung</button><div class="result" id="res_imp"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Collision</span><h3>Kecepatan Setelah Tumbukan Tak Lenting Sempurna</h3></div><div class="card-body">
+<div class="formula">v = (m₁v₁ + m₂v₂)/(m₁+m₂)</div>
+<p class="desc">Pada tumbukan tak lenting sempurna, dua benda bergerak bersama setelah tumbukan dan momentum total tetap.</p>
+<div class="calc"><h4>Kalkulator Tumbukan Tak Lenting</h4><div class="inputs"><label>m1 (kg)<input id="col_m1" type="number" value="1000"></label><label>v1 (m/s)<input id="col_v1" type="number" value="10"></label><label>m2 (kg)<input id="col_m2" type="number" value="500"></label><label>v2 (m/s)<input id="col_v2" type="number" value="0"></label></div><button onclick="calcCollision()">Hitung</button><div class="result" id="res_col"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="rotasi">
+<div class="section-title"><div class="badge">7</div><h2>Rotasi, Momen, dan Torsi</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Moment</span><h3>Momen Gaya</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170"><circle cx="105" cy="105" r="8" fill="#24313d"/><line x1="105" y1="105" x2="260" y2="105" stroke="#315f8f" stroke-width="6"/><path d="M260 70 v60" stroke="#d1842d" stroke-width="5" marker-end="url(#torq)"/><path d="M95 105 A55 55 0 0 1 145 55" fill="none" stroke="#b4443d" stroke-width="4"/><text x="170" y="95" font-size="13">r</text><defs><marker id="torq" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d1842d"/></marker></defs></svg></div>
+<div class="formula">M = F × r</div>
+<p class="desc">Momen gaya menyebabkan kecenderungan rotasi. Konsep ini sangat penting dalam mekanika teknik, balok, kolom, dan stabilitas.</p>
+<div class="calc"><h4>Kalkulator Momen Gaya</h4><div class="inputs"><label>F (kN)<input id="momg_F" type="number" value="50"></label><label>lengan r (m)<input id="momg_r" type="number" value="2"></label></div><button onclick="calcMomentForce()">Hitung</button><div class="result" id="res_momg"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Angular</span><h3>Kecepatan Sudut dan Kecepatan Linear</h3></div><div class="card-body">
+<div class="formula">v = ωr</div>
+<p class="desc">Hubungan ini digunakan pada rotasi roda, alat mekanik, dan gerak melingkar.</p>
+<div class="calc"><h4>Kalkulator v = ωr</h4><div class="inputs"><label>ω (rad/s)<input id="ang_w" type="number" value="10"></label><label>r (m)<input id="ang_r" type="number" value="0.5"></label></div><button onclick="calcAngular()">Hitung</button><div class="result" id="res_ang"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Inertia</span><h3>Momen Inersia Massa Titik</h3></div><div class="card-body">
+<div class="formula">I = mr²</div>
+<p class="desc">Momen inersia massa menyatakan ketahanan benda terhadap perubahan gerak rotasi.</p>
+<div class="calc"><h4>Kalkulator I Massa Titik</h4><div class="inputs"><label>m (kg)<input id="in_m" type="number" value="20"></label><label>r (m)<input id="in_r" type="number" value="2"></label></div><button onclick="calcMassInertia()">Hitung</button><div class="result" id="res_in"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="elastisitas">
+<div class="section-title"><div class="badge">8</div><h2>Elastisitas dan Deformasi</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Stress</span><h3>Tegangan Normal</h3></div><div class="card-body">
+<div class="formula">σ = P/A</div>
+<p class="desc">Tegangan adalah gaya per satuan luas. Konsep ini menjadi dasar mekanika bahan dan desain struktur.</p>
+<div class="calc"><h4>Kalkulator Tegangan</h4><div class="inputs"><label>P (kN)<input id="stress_P" type="number" value="100"></label><label>A (mm²)<input id="stress_A" type="number" value="2000"></label></div><button onclick="calcStress()">Hitung</button><div class="result" id="res_stress"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Hooke</span><h3>Hukum Hooke</h3></div><div class="card-body">
+<div class="formula">σ = Eε</div>
+<p class="desc">Pada daerah elastis, tegangan sebanding dengan regangan. E menunjukkan kekakuan material.</p>
+<div class="calc"><h4>Kalkulator Regangan</h4><div class="inputs"><label>σ (MPa)<input id="hook_sig" type="number" value="100"></label><label>E (MPa)<input id="hook_E" type="number" value="200000"></label></div><button onclick="calcHooke()">Hitung</button><div class="result" id="res_hook"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Spring</span><h3>Pegas Linear</h3></div><div class="card-body">
+<div class="formula">F = kx</div>
+<p class="desc">Model pegas digunakan untuk memahami elastisitas, pondasi elastis, isolator, dan model struktur sederhana.</p>
+<div class="calc"><h4>Kalkulator Pegas</h4><div class="inputs"><label>k (N/m)<input id="spring_k" type="number" value="20000"></label><label>x (mm)<input id="spring_x" type="number" value="10"></label></div><button onclick="calcSpring()">Hitung</button><div class="result" id="res_spring"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="fluida">
+<div class="section-title"><div class="badge">9</div><h2>Fluida Dasar</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Pressure</span><h3>Tekanan Hidrostatis</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170"><rect x="90" y="35" width="180" height="115" fill="#d8edff" stroke="#315f8f" stroke-width="3"/><line x1="90" y1="70" x2="270" y2="70" stroke="#2f74b5" stroke-width="4"/><line x1="120" y1="70" x2="120" y2="135" stroke="#d1842d" stroke-width="4" marker-end="url(#hp)"/><text x="130" y="108" font-size="13">h</text><defs><marker id="hp" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d1842d"/></marker></defs></svg></div>
+<div class="formula">p = ρgh = γh</div>
+<p class="desc">Tekanan air meningkat linier terhadap kedalaman. Ini penting untuk tangki, bendung, dinding basement, dan drainase.</p>
+<div class="calc"><h4>Kalkulator Tekanan Hidrostatis</h4><div class="inputs"><label>γ air (kN/m³)<input id="hyd_g" type="number" value="9.81"></label><label>h (m)<input id="hyd_h" type="number" value="3"></label></div><button onclick="calcHydroPressure()">Hitung</button><div class="result" id="res_hyd"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Continuity</span><h3>Kontinuitas Aliran</h3></div><div class="card-body">
+<div class="formula">Q = A v</div>
+<p class="desc">Debit adalah luas penampang aliran dikalikan kecepatan rata-rata.</p>
+<div class="calc"><h4>Kalkulator Debit</h4><div class="inputs"><label>A (m²)<input id="q_A" type="number" value="2"></label><label>v (m/s)<input id="q_v" type="number" value="1.5"></label></div><button onclick="calcDischarge()">Hitung</button><div class="result" id="res_q"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Buoyancy</span><h3>Gaya Apung Archimedes</h3></div><div class="card-body">
+<div class="formula">F<sub>b</sub> = ρgV = γV</div>
+<p class="desc">Gaya apung sama dengan berat fluida yang dipindahkan. Penting untuk struktur bawah air dan uplift.</p>
+<div class="calc"><h4>Kalkulator Gaya Apung</h4><div class="inputs"><label>γ fluida (kN/m³)<input id="buoy_g" type="number" value="9.81"></label><label>Volume terendam (m³)<input id="buoy_V" type="number" value="10"></label></div><button onclick="calcBuoyancy()">Hitung</button><div class="result" id="res_buoy"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Bernoulli</span><h3>Head Kecepatan</h3></div><div class="card-body">
+<div class="formula">h<sub>v</sub> = v²/(2g)</div>
+<p class="desc">Head kecepatan adalah energi kinetik per satuan berat fluida dalam persamaan Bernoulli.</p>
+<div class="calc"><h4>Kalkulator Head Kecepatan</h4><div class="inputs"><label>v (m/s)<input id="vh_v" type="number" value="3"></label><label>g (m/s²)<input id="vh_g" type="number" value="9.81"></label></div><button onclick="calcVelocityHead()">Hitung</button><div class="result" id="res_vh"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="kalor">
+<div class="section-title"><div class="badge">10</div><h2>Kalor dan Termal</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Expansion</span><h3>Pemuaian Panjang</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170"><rect x="75" y="80" width="160" height="28" fill="#eaf2fb" stroke="#315f8f" stroke-width="3"/><rect x="75" y="118" width="215" height="20" fill="#fff3e6" stroke="#d1842d" stroke-width="3"/><text x="115" y="70" font-size="13">L</text><text x="145" y="157" font-size="13">L + ΔL</text></svg></div>
+<div class="formula">ΔL = αLΔT</div>
+<p class="desc">Pemuaian temperatur penting untuk jembatan, rel, pipa, slab beton, dan sambungan dilatasi.</p>
+<div class="calc"><h4>Kalkulator Pemuaian</h4><div class="inputs"><label>α (/°C)<input id="exp_alpha" type="number" value="0.000012" step="0.000001"></label><label>L (m)<input id="exp_L" type="number" value="30"></label><label>ΔT (°C)<input id="exp_dT" type="number" value="40"></label></div><button onclick="calcThermalExpansion()">Hitung</button><div class="result" id="res_thermexp"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Heat</span><h3>Kalor Sensibel</h3></div><div class="card-body">
+<div class="formula">Q = mcΔT</div>
+<p class="desc">Kalor sensibel adalah energi yang diperlukan untuk mengubah suhu suatu benda tanpa perubahan fase.</p>
+<div class="calc"><h4>Kalkulator Kalor</h4><div class="inputs"><label>m (kg)<input id="heat_m" type="number" value="10"></label><label>c (J/kg°C)<input id="heat_c" type="number" value="4186"></label><label>ΔT (°C)<input id="heat_dT" type="number" value="20"></label></div><button onclick="calcHeat()">Hitung</button><div class="result" id="res_heat"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Conduction</span><h3>Konduksi Panas</h3></div><div class="card-body">
+<div class="formula">q = kAΔT/L</div>
+<p class="desc">Konduksi panas digunakan dalam fisika bangunan, kenyamanan termal, dan analisis transfer panas pada material.</p>
+<div class="calc"><h4>Kalkulator Laju Konduksi</h4><div class="inputs"><label>k (W/mK)<input id="cond_k" type="number" value="1.4"></label><label>A (m²)<input id="cond_A" type="number" value="10"></label><label>ΔT (K)<input id="cond_dT" type="number" value="15"></label><label>L (m)<input id="cond_L" type="number" value="0.2"></label></div><button onclick="calcConduction()">Hitung</button><div class="result" id="res_cond"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="gelombang">
+<div class="section-title"><div class="badge">11</div><h2>Gelombang dan Getaran</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Wave</span><h3>Cepat Rambat Gelombang</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170"><line x1="45" y1="90" x2="315" y2="90" stroke="#ddd"/><path d="M50 90 C80 40,110 140,140 90 S200 40,230 90 S290 140,320 90" fill="none" stroke="#315f8f" stroke-width="5"/><line x1="55" y1="140" x2="140" y2="140" stroke="#d1842d" stroke-width="3"/><text x="88" y="158" font-size="13">λ</text></svg></div>
+<div class="formula">v = fλ</div>
+<p class="desc">Gelombang membawa energi. Konsep gelombang penting pada getaran struktur, gelombang air, dan suara.</p>
+<div class="calc"><h4>Kalkulator Gelombang</h4><div class="inputs"><label>f (Hz)<input id="wave_f" type="number" value="2"></label><label>λ (m)<input id="wave_l" type="number" value="5"></label></div><button onclick="calcWave()">Hitung</button><div class="result" id="res_wave"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Vibration</span><h3>Getaran Pegas-Massa</h3></div><div class="card-body">
+<div class="formula">ω = √(k/m) ; T = 2π/ω</div>
+<p class="desc">Model satu derajat kebebasan menjadi dasar dinamika struktur dan respons gempa sederhana.</p>
+<div class="calc"><h4>Kalkulator Getaran SDOF</h4><div class="inputs"><label>k (N/m)<input id="vib_k" type="number" value="20000"></label><label>m (kg)<input id="vib_m" type="number" value="500"></label></div><button onclick="calcVibration()">Hitung</button><div class="result" id="res_vib"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Frequency</span><h3>Periode dan Frekuensi</h3></div><div class="card-body">
+<div class="formula">f = 1/T</div>
+<p class="desc">Frekuensi adalah jumlah siklus per detik, sedangkan periode adalah waktu satu siklus.</p>
+<div class="calc"><h4>Kalkulator Frekuensi</h4><div class="inputs"><label>Periode T (s)<input id="freq_T" type="number" value="0.5"></label></div><button onclick="calcFrequency()">Hitung</button><div class="result" id="res_freq"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="listrik">
+<div class="section-title"><div class="badge">12</div><h2>Listrik Dasar</h2></div>
+<div class="grid">
+<div class="card"><div class="card-head"><span class="tag">Ohm</span><h3>Hukum Ohm</h3></div><div class="card-body">
+<div class="sketch"><svg viewBox="0 0 360 170"><line x1="60" y1="85" x2="130" y2="85" stroke="#24313d" stroke-width="4"/><polyline points="130,85 145,65 160,105 175,65 190,105 205,65 220,85" fill="none" stroke="#d1842d" stroke-width="4"/><line x1="220" y1="85" x2="300" y2="85" stroke="#24313d" stroke-width="4"/><circle cx="60" cy="85" r="8" fill="#315f8f"/><circle cx="300" cy="85" r="8" fill="#315f8f"/><text x="150" y="130" font-size="13">resistor</text></svg></div>
+<div class="formula">V = I R</div>
+<p class="desc">Hukum Ohm menghubungkan tegangan, arus, dan hambatan. Penting untuk pemahaman instalasi dasar dan sistem monitoring.</p>
+<div class="calc"><h4>Kalkulator Hukum Ohm</h4><div class="inputs"><label>I (A)<input id="ohm_I" type="number" value="2"></label><label>R (Ω)<input id="ohm_R" type="number" value="10"></label></div><button onclick="calcOhm()">Hitung</button><div class="result" id="res_ohm"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Power</span><h3>Daya Listrik</h3></div><div class="card-body">
+<div class="formula">P = V I</div>
+<p class="desc">Daya listrik penting untuk estimasi kebutuhan energi pompa, lampu, alat, dan sistem monitoring proyek.</p>
+<div class="calc"><h4>Kalkulator Daya Listrik</h4><div class="inputs"><label>V (Volt)<input id="epow_V" type="number" value="220"></label><label>I (A)<input id="epow_I" type="number" value="5"></label></div><button onclick="calcElectricPower()">Hitung</button><div class="result" id="res_epow"></div></div>
+</div></div>
+
+<div class="card"><div class="card-head"><span class="tag">Energy</span><h3>Energi Listrik</h3></div><div class="card-body">
+<div class="formula">E = P t</div>
+<p class="desc">Energi listrik biasanya ditagihkan dalam kWh. Digunakan untuk menghitung konsumsi alat listrik.</p>
+<div class="calc"><h4>Kalkulator Energi Listrik</h4><div class="inputs"><label>Daya P (W)<input id="elen_P" type="number" value="1000"></label><label>waktu t (jam)<input id="elen_t" type="number" value="5"></label></div><button onclick="calcElectricEnergy()">Hitung</button><div class="result" id="res_elen"></div></div>
+</div></div>
+</div>
+</section>
+
+<section id="ringkasan">
+<div class="section-title"><div class="badge">Σ</div><h2>Ringkasan Rumus Fisika Dasar</h2></div>
+<div class="summary"><table>
+<tr><th>No.</th><th>Kelompok</th><th>Rumus</th><th>Kegunaan Teknik Sipil</th></tr>
+<tr><td>1</td><td>Satuan</td><td>1 kN = 1000 N</td><td>Konversi beban</td></tr>
+<tr><td>2</td><td>Berat jenis</td><td>γ=ρg</td><td>Beban mati, tekanan tanah/air</td></tr>
+<tr><td>3</td><td>Vektor</td><td>Fx=Fcosθ, Fy=Fsinθ</td><td>Komponen gaya</td></tr>
+<tr><td>4</td><td>Resultan</td><td>R=√(Fx²+Fy²)</td><td>Penggabungan gaya</td></tr>
+<tr><td>5</td><td>Kinematika</td><td>s=v0t+1/2at²</td><td>Gerak kendaraan/alat</td></tr>
+<tr><td>6</td><td>Kecepatan</td><td>v=v0+at</td><td>Perubahan gerak</td></tr>
+<tr><td>7</td><td>Newton</td><td>ΣF=ma</td><td>Dinamika struktur/benda</td></tr>
+<tr><td>8</td><td>Berat</td><td>W=mg</td><td>Beban gravitasi</td></tr>
+<tr><td>9</td><td>Gesekan</td><td>F=μN</td><td>Stabilitas geser</td></tr>
+<tr><td>10</td><td>Usaha</td><td>W=Fs cosθ</td><td>Energi mekanik</td></tr>
+<tr><td>11</td><td>Energi kinetik</td><td>Ek=1/2mv²</td><td>Dinamika dan impact</td></tr>
+<tr><td>12</td><td>Energi potensial</td><td>Ep=mgh</td><td>Head/elevasi</td></tr>
+<tr><td>13</td><td>Daya</td><td>P=W/t</td><td>Pompa dan alat berat</td></tr>
+<tr><td>14</td><td>Momentum</td><td>p=mv</td><td>Tumbukan dan impact</td></tr>
+<tr><td>15</td><td>Impuls</td><td>J=FΔt=Δp</td><td>Gaya rata-rata tumbukan</td></tr>
+<tr><td>16</td><td>Momen</td><td>M=Fr</td><td>Mekanika teknik</td></tr>
+<tr><td>17</td><td>Elastisitas</td><td>σ=P/A, σ=Eε</td><td>Mekanika bahan</td></tr>
+<tr><td>18</td><td>Fluida</td><td>p=γh</td><td>Tekanan hidrostatik</td></tr>
+<tr><td>19</td><td>Debit</td><td>Q=Av</td><td>Hidrolika</td></tr>
+<tr><td>20</td><td>Gaya apung</td><td>Fb=γV</td><td>Uplift dan struktur air</td></tr>
+<tr><td>21</td><td>Termal</td><td>ΔL=αLΔT</td><td>Sambungan dilatasi</td></tr>
+<tr><td>22</td><td>Gelombang</td><td>v=fλ</td><td>Gelombang dan getaran</td></tr>
+<tr><td>23</td><td>Getaran</td><td>ω=√(k/m)</td><td>Dinamika struktur dasar</td></tr>
+<tr><td>24</td><td>Listrik</td><td>V=IR, P=VI</td><td>Instalasi dan monitoring</td></tr>
+</table></div>
+</section>
+
+<footer><strong>Catatan:</strong> halaman ini adalah media pembelajaran dasar. Untuk aplikasi teknik lanjutan, gunakan model fisika yang sesuai, satuan konsisten, data material aktual, serta verifikasi hasil perhitungan.</footer>
+</main>
+
+<script>
+function e(id){return document.getElementById(id)}
+function v(id){return parseFloat(e(id).value)}
+function put(id,html){e(id).innerHTML=html}
+function fmt(x,n=4){return Number.isFinite(x)?x.toLocaleString('id-ID',{maximumFractionDigits:n}):'Input tidak valid'}
+function rad(d){return d*Math.PI/180}
+function deg(r){return r*180/Math.PI}
+
+function calcKN(){let N=v('unit_kn')*1000;put('res_kn',`<b>${fmt(v('unit_kn'),3)} kN = ${fmt(N,2)} N</b>`)}
+function calcUnitWeight(){let gamma=v('dens_rho')*v('dens_g')/1000;put('res_density',`<b>γ = ${fmt(gamma,4)} kN/m³</b>`)}
+
+function calcVecComp(){let F=v('vec_F'),t=rad(v('vec_t'));put('res_veccomp',`<b>Fx = ${fmt(F*Math.cos(t),3)} kN</b><br><b>Fy = ${fmt(F*Math.sin(t),3)} kN</b>`)}
+function calcResultant(){let Fx=v('res_Fx'),Fy=v('res_Fy'),R=Math.hypot(Fx,Fy),ang=deg(Math.atan2(Fy,Fx));put('res_resultant',`<b>R = ${fmt(R,3)} kN</b><br>Arah = ${fmt(ang,3)}° dari sumbu x.`)}
+function calcWorkDot(){let W=v('work_F')*v('work_s')*Math.cos(rad(v('work_t')));put('res_workdot',`<b>W = ${fmt(W,3)} J</b>`)}
+
+function calcGLBB(){let v0=v('glbb_v0'),a=v('glbb_a'),t=v('glbb_t'),s=v0*t+0.5*a*t*t,vf=v0+a*t;put('res_glbb',`<b>s = ${fmt(s,3)} m</b><br><b>v akhir = ${fmt(vf,3)} m/s</b>`)}
+function calcProjectile(){let R=Math.pow(v('proj_v0'),2)*Math.sin(2*rad(v('proj_t')))/v('proj_g');put('res_proj',`<b>Jangkauan R ≈ ${fmt(R,3)} m</b>`) }
+function calcBraking(){let vm=v('br_v')/3.6,s=vm*vm/(2*v('br_a'));put('res_br',`<b>v = ${fmt(vm,3)} m/s</b><br><b>jarak pengereman ≈ ${fmt(s,3)} m</b>`)}
+
+function calcNewton(){let a=v('new_F')/v('new_m');put('res_newton',`<b>a = ${fmt(a,4)} m/s²</b>`)}
+function calcWeight(){let W=v('wt_m')*v('wt_g');put('res_weight',`<b>W = ${fmt(W,3)} N</b><br>= ${fmt(W/1000,4)} kN.`)}
+function calcFriction(){let F=v('fr_mu')*v('fr_N');put('res_friction',`<b>F gesek = ${fmt(F,3)} kN</b>`)}
+function calcSimpleReaction(){let R=v('rx_P')/2;put('res_rx',`<b>RA = RB = ${fmt(R,3)} kN</b> untuk beban di tengah bentang.`)}
+
+function calcKinetic(){let E=0.5*v('ek_m')*Math.pow(v('ek_v'),2);put('res_ek',`<b>Ek = ${fmt(E,3)} J</b><br>= ${fmt(E/1000,3)} kJ.`)}
+function calcPotential(){let E=v('ep_m')*v('ep_g')*v('ep_h');put('res_ep',`<b>Ep = ${fmt(E,3)} J</b><br>= ${fmt(E/1000,3)} kJ.`)}
+function calcPower(){let P=v('pow_W')/v('pow_t');put('res_power',`<b>P = ${fmt(P,3)} W</b><br>= ${fmt(P/1000,4)} kW.`)}
+
+function calcMomentum(){let p=v('mom_m')*v('mom_v');put('res_mom',`<b>p = ${fmt(p,3)} kg·m/s</b>`)}
+function calcImpulse(){let F=v('imp_dp')/v('imp_dt');put('res_imp',`<b>F rata-rata = ${fmt(F,3)} N</b><br>= ${fmt(F/1000,4)} kN.`)}
+function calcCollision(){let vfinal=(v('col_m1')*v('col_v1')+v('col_m2')*v('col_v2'))/(v('col_m1')+v('col_m2'));put('res_col',`<b>v setelah tumbukan = ${fmt(vfinal,4)} m/s</b>`)}
+
+function calcMomentForce(){let M=v('momg_F')*v('momg_r');put('res_momg',`<b>M = ${fmt(M,3)} kNm</b>`)}
+function calcAngular(){let vel=v('ang_w')*v('ang_r');put('res_ang',`<b>v = ${fmt(vel,4)} m/s</b>`)}
+function calcMassInertia(){let I=v('in_m')*Math.pow(v('in_r'),2);put('res_in',`<b>I = ${fmt(I,4)} kg·m²</b>`)}
+
+function calcStress(){let sig=v('stress_P')*1000/v('stress_A');put('res_stress',`<b>σ = ${fmt(sig,4)} MPa</b>`)}
+function calcHooke(){let eps=v('hook_sig')/v('hook_E');put('res_hook',`<b>ε = ${fmt(eps,8)}</b><br>= ${fmt(eps*1e6,2)} microstrain.`)}
+function calcSpring(){let F=v('spring_k')*(v('spring_x')/1000);put('res_spring',`<b>F = ${fmt(F,4)} N</b>`)}
+
+function calcHydroPressure(){let p=v('hyd_g')*v('hyd_h');put('res_hyd',`<b>p = ${fmt(p,4)} kPa</b>`)}
+function calcDischarge(){let Q=v('q_A')*v('q_v');put('res_q',`<b>Q = ${fmt(Q,4)} m³/s</b><br>= ${fmt(Q*1000,2)} L/s.`)}
+function calcBuoyancy(){let Fb=v('buoy_g')*v('buoy_V');put('res_buoy',`<b>Fb = ${fmt(Fb,4)} kN</b>`)}
+function calcVelocityHead(){let hv=Math.pow(v('vh_v'),2)/(2*v('vh_g'));put('res_vh',`<b>hv = ${fmt(hv,5)} m</b>`)}
+
+function calcThermalExpansion(){let dL=v('exp_alpha')*v('exp_L')*v('exp_dT');put('res_thermexp',`<b>ΔL = ${fmt(dL,6)} m</b><br>= ${fmt(dL*1000,3)} mm.`)}
+function calcHeat(){let Q=v('heat_m')*v('heat_c')*v('heat_dT');put('res_heat',`<b>Q = ${fmt(Q,3)} J</b><br>= ${fmt(Q/1000,3)} kJ.`)}
+function calcConduction(){let q=v('cond_k')*v('cond_A')*v('cond_dT')/v('cond_L');put('res_cond',`<b>q = ${fmt(q,4)} W</b>`)}
+
+function calcWave(){let c=v('wave_f')*v('wave_l');put('res_wave',`<b>v = ${fmt(c,4)} m/s</b>`)}
+function calcVibration(){let omega=Math.sqrt(v('vib_k')/v('vib_m')),T=2*Math.PI/omega,f=1/T;put('res_vib',`<b>ω = ${fmt(omega,5)} rad/s</b><br><b>T = ${fmt(T,5)} s</b><br><b>f = ${fmt(f,5)} Hz</b>`)}
+function calcFrequency(){let f=1/v('freq_T');put('res_freq',`<b>f = ${fmt(f,5)} Hz</b>`)}
+
+function calcOhm(){let V=v('ohm_I')*v('ohm_R');put('res_ohm',`<b>V = ${fmt(V,4)} Volt</b>`)}
+function calcElectricPower(){let P=v('epow_V')*v('epow_I');put('res_epow',`<b>P = ${fmt(P,4)} W</b><br>= ${fmt(P/1000,4)} kW.`)}
+function calcElectricEnergy(){let kwh=v('elen_P')*v('elen_t')/1000;put('res_elen',`<b>E = ${fmt(kwh,4)} kWh</b><br>= ${fmt(kwh*3.6,4)} MJ.`)}
+
+window.addEventListener('load',()=>{[
+calcKN,calcUnitWeight,calcVecComp,calcResultant,calcWorkDot,calcGLBB,calcProjectile,calcBraking,calcNewton,calcWeight,calcFriction,calcSimpleReaction,calcKinetic,calcPotential,calcPower,calcMomentum,calcImpulse,calcCollision,calcMomentForce,calcAngular,calcMassInertia,calcStress,calcHooke,calcSpring,calcHydroPressure,calcDischarge,calcBuoyancy,calcVelocityHead,calcThermalExpansion,calcHeat,calcConduction,calcWave,calcVibration,calcFrequency,calcOhm,calcElectricPower,calcElectricEnergy
+].forEach(fn=>{try{fn()}catch(err){}})})
+</script>
+</body>
+</html>
